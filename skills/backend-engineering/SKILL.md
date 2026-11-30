@@ -2,7 +2,7 @@
 name: backend-engineering
 description: 后端工程通用规范与自适应工作流，覆盖 API/RPC/事件、服务分层、数据库与事务、缓存、外部集成、运行时安全、可观测性和测试交付。用于实现或审查后端/服务端变更。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、backend。
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # 后端工程
@@ -30,6 +30,7 @@ metadata:
 | Flyway 迁移命名、安全变更、兼容与回滚 | `references/flyway-migrations.md` |
 | 鉴权、密钥、外部系统、重试、任务、性能、配置、日志/指标/追踪 | `references/runtime-security-observability.md` |
 | Java、Spring、MyBatis、Dubbo 等项目栈 | `references/java-spring.md` |
+| 新增/修改 Spring Boot 接口、CRUD、分页、导出 | `references/springboot-generation.md` |
 | Spring 单元/切片/真实数据库测试、测试发现与覆盖率 | `references/spring-test-selection.md` |
 | 慢请求、吞吐下降、GC/线程池/数据库/RPC/消息积压 | `references/performance-diagnosis.md` |
 | 有实际行为的变更 | `references/testing-delivery.md` |
@@ -45,7 +46,7 @@ metadata:
 ## 不适用
 
 - 纯前端任务使用目标项目约定或全局前端能力；只做表结构设计用 `db-design`。
-- 新增接口的生成流程用 `springboot-backend-generator`；已有表生成全链路使用外部生成能力。
+- 新增 Spring Boot 接口的生成流程由本 Skill 的 `references/springboot-generation.md` 承担；已有表生成全链路使用外部生成能力。
 - 独立 Java/Spring 静态审查可用 `java-code-review`；其他后端技术栈仍使用本 Skill 的对应参考。
 
 ## 硬规则
