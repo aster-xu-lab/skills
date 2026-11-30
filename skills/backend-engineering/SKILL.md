@@ -1,0 +1,58 @@
+---
+name: backend-engineering
+description: 后端工程通用规范与自适应工作流，覆盖 API/RPC/事件、服务分层、数据库与事务、缓存、外部集成、运行时安全、可观测性和测试交付。用于实现或审查后端/服务端变更。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、backend。
+metadata:
+  version: "0.1.0"
+---
+
+# 后端工程
+
+先看清完整链路：`触发/传输 → 应用/领域 → 持久化 → 副作用`。按任务的实际风险，只加载需要的参考文件。
+
+## 工作流
+
+1. 定位请求入口、规则归属模块、数据/配置真值、必须保持的不变量、信任边界和失败模式。
+2. 明确输入输出、边界校验、鉴权、错误语义、幂等性、兼容性和运行时期望。
+3. 选择能保持模块边界与数据正确性的最小方案；复杂改动先形成可确认的计划。
+4. 复用项目既有模式，实现一个可测试的垂直切片。
+5. 审查正确性、并发、部分失败、安全、性能、兼容性和可运维性。
+6. 按风险选择验证证据，并在交付时说明未覆盖项。
+
+## 参考路由
+
+| 场景 | 读取 |
+| --- | --- |
+| 新模块、跨模块调用、重构、领域归属、同步/异步边界 | `references/architecture-boundaries.md` |
+| HTTP、RPC、事件、Webhook、Schema、公共 DTO、兼容性 | `references/api-contracts.md` |
+| 数据库、事务、迁移、缓存、搜索索引、并发、批处理 | `references/data-consistency.md` |
+| 重试、重复提交、消息重复、幂等键 | `references/idempotency.md` |
+| RFC 9457 错误体、异常映射、稳定错误码 | `references/problem-details.md` |
+| Flyway 迁移命名、安全变更、兼容与回滚 | `references/flyway-migrations.md` |
+| 鉴权、密钥、外部系统、重试、任务、性能、配置、日志/指标/追踪 | `references/runtime-security-observability.md` |
+| Java、Spring、MyBatis、Dubbo 等项目栈 | `references/java-spring.md` |
+| Spring 单元/切片/真实数据库测试、测试发现与覆盖率 | `references/spring-test-selection.md` |
+| 慢请求、吞吐下降、GC/线程池/数据库/RPC/消息积压 | `references/performance-diagnosis.md` |
+| 有实际行为的变更 | `references/testing-delivery.md` |
+| 需要独立编写单元测试 | `references/roles/test-writer.md` |
+| 公开 API 完成后补 JavaDoc | `references/roles/doc-writer.md` |
+
+不要默认读完所有参考。小改动只读直接相关的一份；常规改动通常再加测试参考；高风险改动只读被风险触及的参考。
+
+需要独立编写单元测试或 JavaDoc 时，读取 `references/roles/` 的简报，由通用子 Agent 执行；宿主有同名原生 Agent 时优先使用。
+
+本 Skill 可独立复制。安全敏感改动读取 `references/runtime-security-observability.md`，验证策略与结果状态读取 `references/testing-delivery.md`，并遵循目标项目约定。
+
+## 不适用
+
+- 纯前端任务使用目标项目约定或全局前端能力；只做表结构设计用 `db-design`。
+- 新增接口的生成流程用 `springboot-backend-generator`；已有表生成全链路使用外部生成能力。
+- 独立 Java/Spring 静态审查可用 `java-code-review`；其他后端技术栈仍使用本 Skill 的对应参考。
+
+## 硬规则
+
+- 对外契约与持久化模型分离；Controller / RPC provider 保持薄，只做协议转换、校验、鉴权和响应映射。（来源：分层架构通用约定）
+- 事务边界围绕一个业务一致性单元，而不是 Controller 或工具方法边界。（来源：Spring 事务语义）
+- 远端调用必须有明确超时；只对瞬时且幂等的操作重试，避免多层叠加重试。（来源：分布式调用通用实践）
+- 密钥、令牌、个人数据不得进入源码、日志、错误、测试夹具或报告。（来源：`references/runtime-security-observability.md`）
+- 无法证明的兼容性、性能或“恰好一次”结论，不得写成已确认。（来源：诚实汇报原则）
+- 行为变更必须能对应到验证证据；无法执行时明确标注 `verified_with_risk` 或 `blocked`。（来源：`references/testing-delivery.md` 结果状态）
