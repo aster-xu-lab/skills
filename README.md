@@ -59,7 +59,7 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 ## 许可证
 
-`codebase-quality`、`doc-governance`、`commit-history-review`、`skill-config-maintenance`、`ai-eval-and-cost`、`ci-cd-delivery` 与 `engineering-writing` 以 MIT 许可发布。`hexo-blog-post` 尚未指定开放源代码许可证，公开可读不代表授权第三方再分发。
+`codebase-quality`、`doc-governance`、`commit-history-review`、`skill-config-maintenance`、`ai-eval-and-cost`、`ci-cd-delivery` 与 `engineering-writing` 以 [MIT 许可](LICENSE-MIT) 发布。`hexo-blog-post` 尚未指定开放源代码许可证，公开可读不代表授权第三方再分发。
 
 ## 验证边界
 
