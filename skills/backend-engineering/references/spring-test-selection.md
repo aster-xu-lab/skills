@@ -10,6 +10,16 @@
 | 真实 HTTP 入口与序列化 | 实际服务/随机端口 + HTTP 客户端 | 仅 MockMvc 不证明网络、代理或部署入口 |
 | RPC/事件消费方兼容 | 契约测试 + 必要边界联调 | 只编译 DTO 不证明旧消费方可读取 |
 
+## 测试先行
+
+明确要求 TDD 或测试先行时，每轮只推进一个可观察的业务行为。
+
+1. **红**：从生产入口或可测试的公开接口编写该行为的断言。复用现有夹具，将真实网络或时钟等可变依赖隔离在既有接缝上。用项目命令运行，记录测试确实被发现且因目标行为缺失而失败。
+2. **绿**：做能满足这个断言的最小实现，复跑同一测试和受影响的正常路径。针对扣费、库存等副作用，覆盖应发生一次与应完全拒绝的场景。
+3. **重构**：在测试通过后整理职责，再跑原测试。若更改断言或夹具契约，说明它对应哪项已确认的行为变化。
+
+测试发现、编译与依赖错误分别修到可执行，再确认红灯。需要验证代理事务、真实 HTTP 或方言约束时，按上表升级测试层级，并记录宿主与环境前提。
+
 ## 单元测试骨架
 
 按实际类和框架替换；领域规则可以直接构造对象，只有外部依赖需隔离时才 Mock。断言输出和不变量，调用次数只在“不能执行副作用”等契约下有价值。
@@ -36,6 +46,6 @@ void cancel_rejects_shipped_order_without_releasing_stock() {
 
 核对 Surefire/Failsafe 或 Gradle task 的 include/exclude、profile 与实际测试数。Maven 常见单测在 `test`、Failsafe 集测在 `integration-test`/`verify`，只有项目真实绑定时才成立；零测试、skip 或只编译不可报告测试通过。
 
-JaCoCo `report` 生成报告，`check` 或项目等价任务才执行覆盖门禁；阈值来自项目约定。记录目标类/分支覆盖和关键行为断言，不默认所有项目必须 80%。失败测试的红绿复测见开发流程的调试参考。
+JaCoCo `report` 生成报告，`check` 或项目等价任务才执行覆盖门禁；阈值来自项目约定。记录目标类/分支覆盖和关键行为断言。针对小步红绿复测，保留同一命令及目标断言结果。
 
 方法参考：ECC [springboot-tdd](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-tdd/SKILL.md)、[springboot-verification](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-verification/SKILL.md)，commit `b38be6a7f6350964d59328b52f0624e1d1d552d1`，2026-10-31 中文重写；修正测试类型、发现和覆盖门禁的边界，未移植上游构建配置。

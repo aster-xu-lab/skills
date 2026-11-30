@@ -1,8 +1,8 @@
 ---
 name: backend-engineering
-description: 后端工程通用规范与自适应工作流，覆盖 API/RPC/事件、服务分层、数据库与事务、缓存、外部集成、运行时安全、可观测性和测试交付。用于实现或审查后端/服务端变更。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、backend。
+description: 后端工程通用规范与自适应工作流，覆盖模块与 API/RPC/事件契约设计、数据库与事务、缓存、外部集成、运行时安全、可观测性和故障恢复，以及 Spring 测试和 Spring AI 生产接入。用于设计、实现或审查服务端变更。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、线上故障恢复、Spring AI 生产接入、Spring 测试先行、backend、TDD。
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # 后端工程
@@ -22,16 +22,17 @@ metadata:
 
 | 场景 | 读取 |
 | --- | --- |
-| 新模块、跨模块调用、重构、领域归属、同步/异步边界 | `references/architecture-boundaries.md` |
+| 新模块、跨模块调用、重构、领域归属、同步/异步边界及影响实现的需求澄清 | `references/architecture-boundaries.md` |
 | HTTP、RPC、事件、Webhook、Schema、公共 DTO、兼容性 | `references/api-contracts.md` |
 | 数据库、事务、迁移、缓存、搜索索引、并发、批处理 | `references/data-consistency.md` |
 | 重试、重复提交、消息重复、幂等键 | `references/idempotency.md` |
 | RFC 9457 错误体、异常映射、稳定错误码 | `references/problem-details.md` |
 | Flyway 迁移命名、安全变更、兼容与回滚 | `references/flyway-migrations.md` |
-| 鉴权、密钥、外部系统、重试、任务、性能、配置、日志/指标/追踪 | `references/runtime-security-observability.md` |
+| 鉴权、密钥、外部系统、重试、任务、性能、配置、日志/指标/追踪、线上故障恢复 | `references/runtime-security-observability.md` |
 | Java、Spring、MyBatis、Dubbo 等项目栈 | `references/java-spring.md` |
+| Spring AI 模型、检索、工具调用的生产接入与安全验收 | `references/spring-ai-production.md` |
 | 新增/修改 Spring Boot 接口、CRUD、分页、导出 | `references/springboot-generation.md` |
-| Spring 单元/切片/真实数据库测试、测试发现与覆盖率 | `references/spring-test-selection.md` |
+| Spring 测试先行、单元/切片/真实数据库测试、测试发现与覆盖率 | `references/spring-test-selection.md` |
 | 慢请求、吞吐下降、GC/线程池/数据库/RPC/消息积压 | `references/performance-diagnosis.md` |
 | 有实际行为的变更 | `references/testing-delivery.md` |
 | 需要独立编写单元测试 | `references/roles/test-writer.md` |
