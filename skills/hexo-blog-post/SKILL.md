@@ -2,7 +2,7 @@
 name: hexo-blog-post
 description: 将当前项目或对话中的经验、技术分析和复盘整理成 Hexo 博客文章，支持文章草稿、构建预览与按授权发布；先定位目标站点并读取其 AGENTS.md 与配置，不硬编码具体站点规则。触发词：写博客、发到我的博客、Hexo 博客、blog post
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Hexo 博客投稿入口
@@ -22,3 +22,5 @@ metadata:
 需要独立主笔或审校视角时，按 `references/roles/` 的简报委派：主笔只写指定草稿，审校只读并输出可定位意见；宿主有同名原生 Agent 时优先使用。
 
 站点定位、配置字段、询问与写回规则见 `references/configuration.md`。配置放在用户级目录，不写入 Skill 安装目录。
+
+工程设计文档、RFC、ADR、复盘、runbook 等工程文档不走本入口，使用 `engineering-writing`。
