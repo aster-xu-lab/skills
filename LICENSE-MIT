@@ -3,12 +3,21 @@ MIT License
 本许可适用于以下目录及其内容：
 
 - skills/ai-eval-and-cost/
+- skills/backend-engineering/
 - skills/ci-cd-delivery/
 - skills/codebase-quality/
 - skills/commit-history-review/
+- skills/cross-host-project-rules/
+- skills/db-design/
+- skills/desktop-release/
+- skills/desktop-runtime/
 - skills/doc-governance/
 - skills/engineering-writing/
+- skills/java-code-review/
+- skills/java-tutor/
+- skills/memory-governance/
 - skills/skill-config-maintenance/
+- skills/systematic-debugging/
 
 Copyright (c) 2026 AsterXu Lab
 

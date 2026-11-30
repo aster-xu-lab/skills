@@ -22,6 +22,7 @@
 | [cross-host-project-rules](skills/cross-host-project-rules/SKILL.md) | 多宿主、多设备的项目 Agent 约定分层、迁移与生效验证 | 项目实际使用多个宿主或设备 |
 | [java-code-review](skills/java-code-review/SKILL.md) | Java/Spring 静态审查：正确性、安全、并发、事务与资源 | 目标项目有 Java/Spring 代码；只读审查不需要运行环境 |
 | [java-tutor](skills/java-tutor/SKILL.md) | 用 Java 类比解释 LLM/AI/Agent 概念；只做解释 | 无额外环境 |
+| [systematic-debugging](skills/systematic-debugging/SKILL.md) | 复现测试、构建与运行异常，定位失效边界，按授权止损和复测 | 运行验证使用目标项目的真实工具链；也支持基于代码片段或日志的只读诊断 |
 
 Skill 不包含本机路径。博客 Skill 使用时提供实际博客目录，或在已有博客工作区调用；站点定位可保存在本机用户级配置（`~/.config/aster-xu-lab/hexo-blog-post.json`，Windows 为 `%APPDATA%\aster-xu-lab\hexo-blog-post.json`），该配置不随 Skill 分发。文章格式、分类、配图与部署目标由站点约定决定。写作请求不自动授权源码推送、图床上传或公网部署。
 
@@ -71,6 +72,8 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 - `cross-host-project-rules` 提炼自个人多宿主、多设备实践；公开版替换了一处内部项目名，其余为通用分层与验证方法。
 - `java-code-review` 与 `java-tutor` 由 AsterXu Lab 维护；前者只做静态审查，后者只做概念解释。
 
+- `systematic-debugging` 由 AsterXu Lab 维护，参考 Superpowers 和 Addy Osmani 的固定版本。入口保留上游链接与来源说明。
+
 ## 许可证
 
 除 `hexo-blog-post` 外，本仓库的 Skill 均以 [MIT 许可](LICENSE-MIT) 发布。`hexo-blog-post` 尚未指定开放源代码许可证，公开可读不代表授权第三方再分发。
@@ -78,3 +81,5 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 ## 验证边界
 
 已完成公开内容适配、结构、引用与敏感内容检查；各 Skill 在真实项目中的效果、宿主自动路由与跨宿主行为尚未验证。配置维护在真实用户配置目录、Windows、dotfiles 软链与 Skill 管理工具的安装副本上尚未验证。公开包不含评测用例与夹具；发现不合适时以 `metadata.version` 迭代并重新同步，不把公开可读写成已验证。
+
+`systematic-debugging` 已完成配置传播和测试顺序依赖的隔离复测，并与外部调试流程做过选定用例的显式加载对照。当前可按试用版安装，自动路由与真实故障处置待验证。
