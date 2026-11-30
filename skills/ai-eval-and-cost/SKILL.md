@@ -2,7 +2,7 @@
 name: ai-eval-and-cost
 description: 设计或审查 LLM/AI 功能的评测体系与运行成本约束，覆盖评测集与基线、采纳率与成功率、回归门禁、token 成本与租户配额、降级与回退。适用于 Spring AI、LangChain4j 等 Java 服务；不做通用 prompt 调优、模型训练、单次 demo 效果确认或普通业务性能优化。触发词：AI 评测、eval、评测集、采纳率、成本管控、token 预算、配额、降级、回退、LLM 回归、ai eval、cost control。
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # AI 评测与成本治理
@@ -116,4 +116,5 @@ metadata:
 | token 用量、延迟、成本字段的采集与追踪 | `ai-observability` |
 | 租户解析、库/schema 隔离、租户上下文 | `multi-tenancy` |
 | 重试、退避、熔断的通用实现 | `resilience-retry` |
+| CI/CD 流水线门禁、制品晋级、灰度与发布回滚 | `ci-cd-delivery` |
 | 评测判定、回归门禁、预算与业务降级 | 本 Skill |

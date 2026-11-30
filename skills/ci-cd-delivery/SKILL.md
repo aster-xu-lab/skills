@@ -2,7 +2,7 @@
 name: ci-cd-delivery
 description: 设计或审查 CI/CD 交付流水线，覆盖质量门禁、测试分层、构建与制品、环境晋级、灰度发布、回滚与发布证据。适用于 Java/Spring 服务与桌面产物；不替代目标项目的流水线配置、云平台运维、桌面签名打包细节或单次手工发布。触发词：CI/CD、流水线、构建发布、质量门禁、制品、灰度、回滚、发布检查、ci pipeline、delivery pipeline。
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # CI/CD 交付流水线
@@ -107,4 +107,5 @@ Java/Spring 与桌面的差异读取 `references/java-and-desktop.md`。
 | 代码正确性、事务、安全审查 | `java-code-review` |
 | 单元测试写法与测试分层判断 | `backend-engineering` 的测试参考 |
 | 桌面打包、签名、安装、自动更新 | `desktop-release` |
+| AI 评测集、基线、回归门禁、token 成本与配额 | `ai-eval-and-cost` |
 | 构建、门禁、晋级、灰度与回滚设计 | 本 Skill |
