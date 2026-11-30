@@ -57,7 +57,7 @@
     "skills/engineering-writing/references/changelog-and-contracts.md": "929c1882c2a378d556c81592f5f7683a16e6aaafa7500ed5279db4aed1b2c6e5",
     "skills/engineering-writing/references/design-doc-and-rfc.md": "ab996532199af8256474bcc448c4fc872afe547b4e04f9393acccccd87e493a4",
     "skills/engineering-writing/references/postmortem-and-runbook.md": "e8933630f4d57bc68018a87dc1fdd198f7406fa86fed7a0ac1aca3af7d929313",
-    "skills/backend-engineering/SKILL.md": "60c1bd6954ad3cbaf7e4568743ef5f1af166fe10079a2016079a8f7043746b3c",
+    "skills/backend-engineering/SKILL.md": "3eda6d8853d62fc0ac68f4bb0c544179ff66a67fdae9bf107467d04e91264195",
     "skills/backend-engineering/references/api-contracts.md": "2dc515cf5e04f6af0da576057676153f07fb1281c72b4fdd929d6431185ed20f",
     "skills/backend-engineering/references/architecture-boundaries.md": "0b0fbbe8e73bf8f653c07ab03ed75923b7970a05bf95bdf65772219d97d98e12",
     "skills/backend-engineering/references/data-consistency.md": "55ca263ca2fb1bbc2662f091e38241e329ebca0db2713418aa92d2fbea3615ba",
@@ -88,7 +88,8 @@
     "skills/desktop-runtime/references/lifecycle-and-verification.md": "3489be05b57206acfad9b621a53daee42c90c884428dcb06507b188c95441401",
     "skills/java-code-review/SKILL.md": "bfbd92839686f21f71abdf364c5f0394051aa40a7eb564def68442874749a6b3",
     "skills/java-tutor/SKILL.md": "f23539ce02830ab829c18f26e292791662a6c1013e13ee2022e47417b9ad1c6a",
-    "skills/memory-governance/SKILL.md": "9f672793e577e72e77e5e0ff4be9947c1988dcbca843d69836bca4882764051a"
+    "skills/memory-governance/SKILL.md": "9f672793e577e72e77e5e0ff4be9947c1988dcbca843d69836bca4882764051a",
+    "skills/backend-engineering/references/springboot-generation.md": "76683e3def3dd82d66283098df1a33ddd04ec2437cccd5b2ca1eb373be1d2c1b"
   },
   "files": {
     "skills/hexo-blog-post/SKILL.md": "c67a5ee666121454b1f3e472df4d2f8cb56fc5b8bfac71aeacb837b4ab9731da",
@@ -129,7 +130,7 @@
     "skills/engineering-writing/references/changelog-and-contracts.md": "929c1882c2a378d556c81592f5f7683a16e6aaafa7500ed5279db4aed1b2c6e5",
     "skills/engineering-writing/references/design-doc-and-rfc.md": "ab996532199af8256474bcc448c4fc872afe547b4e04f9393acccccd87e493a4",
     "skills/engineering-writing/references/postmortem-and-runbook.md": "e8933630f4d57bc68018a87dc1fdd198f7406fa86fed7a0ac1aca3af7d929313",
-    "skills/backend-engineering/SKILL.md": "60c1bd6954ad3cbaf7e4568743ef5f1af166fe10079a2016079a8f7043746b3c",
+    "skills/backend-engineering/SKILL.md": "3eda6d8853d62fc0ac68f4bb0c544179ff66a67fdae9bf107467d04e91264195",
     "skills/backend-engineering/references/api-contracts.md": "2dc515cf5e04f6af0da576057676153f07fb1281c72b4fdd929d6431185ed20f",
     "skills/backend-engineering/references/architecture-boundaries.md": "0b0fbbe8e73bf8f653c07ab03ed75923b7970a05bf95bdf65772219d97d98e12",
     "skills/backend-engineering/references/data-consistency.md": "55ca263ca2fb1bbc2662f091e38241e329ebca0db2713418aa92d2fbea3615ba",
@@ -160,7 +161,8 @@
     "skills/desktop-runtime/references/lifecycle-and-verification.md": "3489be05b57206acfad9b621a53daee42c90c884428dcb06507b188c95441401",
     "skills/java-code-review/SKILL.md": "bfbd92839686f21f71abdf364c5f0394051aa40a7eb564def68442874749a6b3",
     "skills/java-tutor/SKILL.md": "f23539ce02830ab829c18f26e292791662a6c1013e13ee2022e47417b9ad1c6a",
-    "skills/memory-governance/SKILL.md": "9f672793e577e72e77e5e0ff4be9947c1988dcbca843d69836bca4882764051a"
+    "skills/memory-governance/SKILL.md": "9f672793e577e72e77e5e0ff4be9947c1988dcbca843d69836bca4882764051a",
+    "skills/backend-engineering/references/springboot-generation.md": "76683e3def3dd82d66283098df1a33ddd04ec2437cccd5b2ca1eb373be1d2c1b"
   },
   "adaptations": [
     "原创正本；评测用例与夹具不公开",
@@ -197,7 +199,7 @@
     "skill:ai-eval-and-cost": "ed7a16a40e4caaec07e49a6c0e822a0717673dbd3909fc9d74efbb7ab6e41c33",
     "skill:ci-cd-delivery": "a5caf5c011a965d1c5f23a98a37b1c0efab8cd7965a19aed3cbf06511108d137",
     "skill:engineering-writing": "20368a5583280e81811919c606b17437a6d4e5f3d708046fdcbdd49a16e837be",
-    "skill:backend-engineering": "732ea1dde06db9b7355d834220f8e10b3286c7f68d88abd5a36a6959c483dbc4",
+    "skill:backend-engineering": "09730bc9083dee8f98fa20b9c00aaeb526fa5bf84f1b15252453a276cb280595",
     "skill:cross-host-project-rules": "c2083f0f3ece83c2b0dba700089b3ef7a0618b7f924294d51164c475122de090",
     "skill:db-design": "dbb5b126a86ea69919b61416eefbfcab5a16e9fcb4f048b7c8c9c346f664e530",
     "skill:desktop-release": "1394efd42e787bb6019b261c1c8c30dc75da51886e91a2c3fc0d43c77f55caad",
@@ -215,7 +217,7 @@
     "skill:ai-eval-and-cost": "cba2fbb55d607b5c7efaf3bc75b87858c080a7965726e3a815af95374a32b141",
     "skill:ci-cd-delivery": "3038423481ae90bbc962ac702d7264cf2f9b5f37559544d0c9681d27db7ab3d6",
     "skill:engineering-writing": "ad2cb14e489ceba46c5d47431d6b5b191f7869eb64ae00e3a38ca8d8b9010d14",
-    "skill:backend-engineering": "25a0a56d399b4a15c3ba56107f89bfee70e36f3ac42c49963e4b4757bc75ae39",
+    "skill:backend-engineering": "457506d2687d3a60d0dfc057f275a2f615d6f476c8dd940ba4b949f927f2bb08",
     "skill:cross-host-project-rules": "c41bebae060623802ff5d983ae926eb9ee150e43a2b1589a5898b15b8bea9c20",
     "skill:db-design": "72b4222260576838bb374e245177231279640a537aa592475120e847fc85d370",
     "skill:desktop-release": "fc899f1e95efd507aa3ce3204f9182016a4e9535d3cef7e75b5d80af735ebe65",
@@ -233,7 +235,7 @@
     "skill:ai-eval-and-cost": "0.1.1",
     "skill:ci-cd-delivery": "0.1.0",
     "skill:engineering-writing": "0.1.0",
-    "skill:backend-engineering": "0.1.0",
+    "skill:backend-engineering": "0.2.0",
     "skill:cross-host-project-rules": "0.0.1",
     "skill:db-design": "0.1.0",
     "skill:desktop-release": "0.1.0",

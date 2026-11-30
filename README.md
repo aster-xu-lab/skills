@@ -14,7 +14,7 @@
 | [ai-eval-and-cost](skills/ai-eval-and-cost/SKILL.md) | LLM 功能的评测集、基线、回归门禁、token 成本归因、租户配额与降级回退 | 目标项目有 AI 调用链与可运行的评测环境；成本口径以实际账单与 SDK 为准 |
 | [ci-cd-delivery](skills/ci-cd-delivery/SKILL.md) | CI/CD 质量门禁、制品不可变、环境晋级、灰度与回滚 | 目标项目已有构建与发布链；不替代具体 CI 厂商配置 |
 | [engineering-writing](skills/engineering-writing/SKILL.md) | 设计文档、RFC、ADR、事故复盘、runbook、变更日志与契约文档的骨架与规则 | 已有或新建文档目录；按授权写入指定文件 |
-| [backend-engineering](skills/backend-engineering/SKILL.md) | 后端接口、服务、任务、事件、数据库、缓存与集成的规范与风险判断 | 目标项目有可运行的后端工程；不绑定具体框架版本 |
+| [backend-engineering](skills/backend-engineering/SKILL.md) | 后端接口、服务、任务、事件、数据库、缓存与集成的规范、风险判断与 Spring Boot 接口生成 | 目标项目有可运行的后端工程；不绑定具体框架版本 |
 | [db-design](skills/db-design/SKILL.md) | 表结构、字段、索引、DDL 与 migration 设计；默认展示 SQL 后确认落盘 | 目标项目有 DDL/migration 目录；执行数据库需单独授权 |
 | [memory-governance](skills/memory-governance/SKILL.md) | 记忆分类、隐私边界、冲突处理、忘记与规则进化 | 使用宿主提供的记忆机制；不绑定具体存储 |
 | [desktop-runtime](skills/desktop-runtime/SKILL.md) | 桌面主进程、preload、IPC、侧车任务、取消、恢复与资源释放 | 目标项目有桌面运行链；不预设 Electron 版本 |
@@ -64,7 +64,7 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 - `ai-eval-and-cost` 由 AsterXu Lab 维护；面向 LLM 功能的评测、成本归因、配额与降级回退，不绑定具体模型厂商或评测框架。
 - `ci-cd-delivery` 提炼自 Addy Osmani 与 Superpowers 的固定版本；只提炼门禁、制品、晋级与回滚的判断方法，不复制上游 YAML 或命令。上游均为 MIT 许可。
 - `engineering-writing` 提炼自 riekelt/technical-writer 的固定版本；只提炼中文工程写作骨架与规则，不复制上游正文。上游为 MIT 许可。
-- `backend-engineering` 提炼自个人后端工程规范，并参考 Superpowers、ECC 与 spring-boot-skills 的固定版本；只提炼判断方法与工作流，不复制上游正文。上游均为 MIT 许可。
+- `backend-engineering` 提炼自个人后端工程规范，并参考 Superpowers、ECC 与 spring-boot-skills 的固定版本；只提炼判断方法与工作流，不复制上游正文。Spring Boot 接口生成流程融合自原 `springboot-backend-generator` 个人快照。上游均为 MIT 许可。
 - `db-design` 提炼自项目表设计实践并通用化，不包含项目前缀、表名或内部路径。
 - `memory-governance` 提炼自个人记忆路由与规则进化实践；不绑定具体宿主的记忆存储。
 - `desktop-runtime` 与 `desktop-release` 由 AsterXu Lab 从桌面集成、发布与产物验证经验提炼；不绑定具体打包器或更新服务。
