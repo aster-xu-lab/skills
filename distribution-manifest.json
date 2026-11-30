@@ -16,7 +16,8 @@
     "skill:java-code-review",
     "skill:java-tutor",
     "skill:memory-governance",
-    "skill:skill-config-maintenance"
+    "skill:skill-config-maintenance",
+    "skill:systematic-debugging"
   ],
   "source_files": {
     "skills/hexo-blog-post/SKILL.md": "f627c6398b909d70a6fb289c7dd74a2c757b25acc70cd9d3114a0a279e1a4b60",
@@ -90,7 +91,11 @@
     "skills/java-tutor/SKILL.md": "19cfc3bd6be11587ccdb43c1a9db88f2866bfd5b86fbd52e4e4ea0d0f9d59d80",
     "skills/memory-governance/SKILL.md": "9f672793e577e72e77e5e0ff4be9947c1988dcbca843d69836bca4882764051a",
     "skills/backend-engineering/references/springboot-generation.md": "76683e3def3dd82d66283098df1a33ddd04ec2437cccd5b2ca1eb373be1d2c1b",
-    "skills/java-tutor/references/learning-paths.md": "5304587c7151bb29ce454ba6b639ddd007ba7dac7261c694e452940348d18ec8"
+    "skills/java-tutor/references/learning-paths.md": "5304587c7151bb29ce454ba6b639ddd007ba7dac7261c694e452940348d18ec8",
+    "skills/systematic-debugging/SKILL.md": "38eb1da2a3a5196d7de31c94577ca6caa1bd690e6cc9de6a8cfb36e9f2ea78c0",
+    "skills/systematic-debugging/references/evidence-at-boundaries.md": "a49fa61f0a30fe514eff7e348ea994d20b33464147b4a5d00c6a304c3aa8a7e8",
+    "skills/systematic-debugging/references/recovery-and-verification.md": "7c4b2360b67e53b86b6cf53785eae2f9c8a7f058ab93bff7a89273606eb166a9",
+    "skills/systematic-debugging/references/reproduce-and-localize.md": "4413f7e4bf5bb5300e6f98932067712fa28334681bc8a4633f6d2bcf70d5de77"
   },
   "files": {
     "skills/hexo-blog-post/SKILL.md": "f627c6398b909d70a6fb289c7dd74a2c757b25acc70cd9d3114a0a279e1a4b60",
@@ -164,7 +169,11 @@
     "skills/java-tutor/SKILL.md": "19cfc3bd6be11587ccdb43c1a9db88f2866bfd5b86fbd52e4e4ea0d0f9d59d80",
     "skills/memory-governance/SKILL.md": "9f672793e577e72e77e5e0ff4be9947c1988dcbca843d69836bca4882764051a",
     "skills/backend-engineering/references/springboot-generation.md": "76683e3def3dd82d66283098df1a33ddd04ec2437cccd5b2ca1eb373be1d2c1b",
-    "skills/java-tutor/references/learning-paths.md": "5304587c7151bb29ce454ba6b639ddd007ba7dac7261c694e452940348d18ec8"
+    "skills/java-tutor/references/learning-paths.md": "5304587c7151bb29ce454ba6b639ddd007ba7dac7261c694e452940348d18ec8",
+    "skills/systematic-debugging/SKILL.md": "38eb1da2a3a5196d7de31c94577ca6caa1bd690e6cc9de6a8cfb36e9f2ea78c0",
+    "skills/systematic-debugging/references/evidence-at-boundaries.md": "a49fa61f0a30fe514eff7e348ea994d20b33464147b4a5d00c6a304c3aa8a7e8",
+    "skills/systematic-debugging/references/recovery-and-verification.md": "7c4b2360b67e53b86b6cf53785eae2f9c8a7f058ab93bff7a89273606eb166a9",
+    "skills/systematic-debugging/references/reproduce-and-localize.md": "4413f7e4bf5bb5300e6f98932067712fa28334681bc8a4633f6d2bcf70d5de77"
   },
   "adaptations": [
     "原创正本；评测用例与夹具不公开",
@@ -190,7 +199,8 @@
     "用 Java 类比解释 LLM/AI 概念；只做解释，不改代码",
     "记忆分类、隐私边界与规则进化方法；不绑定具体宿主的记忆存储",
     "显式调用；默认只读；删除需逐文件确认、先归档并保留备份",
-    "不清理 Skill 管理工具的数据库、应用缓存或 dotfiles"
+    "不清理 Skill 管理工具的数据库、应用缓存或 dotfiles",
+    "中文自有调试方法，参照固定版本核对覆盖面"
   ],
   "source_packages": {
     "skill:codebase-quality": "727df3ea379f7c7a077cfb9339676f05686d438b86ade9c877030273ddbdbdf5",
@@ -208,7 +218,8 @@
     "skill:desktop-runtime": "90b2409f0d48f33531a9fd9b14f296c7de3397dd9b692ccd1c5faa647c9757fd",
     "skill:java-code-review": "50c2a29e8ae188ed8c1713f630ce8cecb85f8f9b74f26490080fc9076e201c3a",
     "skill:java-tutor": "ca571706fe6967a5b0c1422a6a757894dbd16a31d0b502ab07d2c4399a93ba5c",
-    "skill:memory-governance": "36562ab933204864dab24950a61dcf76cbe9018385f033c5a62f02ffe0272ef5"
+    "skill:memory-governance": "36562ab933204864dab24950a61dcf76cbe9018385f033c5a62f02ffe0272ef5",
+    "skill:systematic-debugging": "0d8ac87fe78727e4df787a525bcfd9416dc0d0c8b3b91b81c981cf649b923e67"
   },
   "reviews": {
     "skill:codebase-quality": "846562ceed6e740e1ee5711873b345902c3f1733bf693426879fbd7fa41e407c",
@@ -226,7 +237,8 @@
     "skill:desktop-runtime": "b7b17e68b8dea99d704a968f66f92c4524ef125b7b70047aa70d65af6bee3dc8",
     "skill:java-code-review": "1108491afa197786399517a177ffd704b411fe8b391f98c856b1366fd8f86248",
     "skill:java-tutor": "26bd5e994f36b5fcbd8187cd4b5a296ee23850fe4246e49e1eeecfb3470c7eb9",
-    "skill:memory-governance": "2b71a9540cfa614857de2a696f327e276defe31b3120da91da5e27ce1aa09ab5"
+    "skill:memory-governance": "2b71a9540cfa614857de2a696f327e276defe31b3120da91da5e27ce1aa09ab5",
+    "skill:systematic-debugging": "e7a577e565f5b10baddf885a83ec179df507f9890f7abb2b17e23e8e1eb5fbb9"
   },
   "versions": {
     "skill:codebase-quality": "0.2.0",
@@ -244,6 +256,7 @@
     "skill:desktop-runtime": "0.1.0",
     "skill:java-code-review": "0.0.1",
     "skill:java-tutor": "0.1.0",
-    "skill:memory-governance": "0.0.1"
+    "skill:memory-governance": "0.0.1",
+    "skill:systematic-debugging": "0.1.1"
   }
 }
