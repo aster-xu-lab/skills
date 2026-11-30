@@ -14,11 +14,11 @@
 | [ai-eval-and-cost](skills/ai-eval-and-cost/SKILL.md) | LLM 功能的评测集、基线、回归门禁、token 成本归因、租户配额与降级回退 | 目标项目有 AI 调用链与可运行的评测环境；成本口径以实际账单与 SDK 为准 |
 | [ci-cd-delivery](skills/ci-cd-delivery/SKILL.md) | CI/CD 质量门禁、制品不可变、环境晋级、灰度与回滚 | 目标项目已有构建与发布链；不替代具体 CI 厂商配置 |
 | [engineering-writing](skills/engineering-writing/SKILL.md) | 设计文档、RFC、ADR、事故复盘、runbook、变更日志与契约文档的骨架与规则 | 已有或新建文档目录；按授权写入指定文件 |
-| [backend-engineering](skills/backend-engineering/SKILL.md) | 后端接口、服务、任务、事件、数据库、缓存与集成的规范、风险判断与 Spring Boot 接口生成 | 目标项目有可运行的后端工程；不绑定具体框架版本 |
+| [backend-engineering](skills/backend-engineering/SKILL.md) | 后端模块与接口设计、Spring Boot 接口生成、Spring 测试先行、Spring AI 生产接入与故障恢复 | 实现与运行验证使用目标项目的实际框架版本和工程环境 |
 | [db-design](skills/db-design/SKILL.md) | 表结构、字段、索引、DDL 与 migration 设计；默认展示 SQL 后确认落盘 | 目标项目有 DDL/migration 目录；执行数据库需单独授权 |
 | [memory-governance](skills/memory-governance/SKILL.md) | 记忆分类、隐私边界、冲突处理、忘记与规则进化 | 使用宿主提供的记忆机制；不绑定具体存储 |
-| [desktop-runtime](skills/desktop-runtime/SKILL.md) | 桌面主进程、preload、IPC、侧车任务、取消、恢复与资源释放 | 目标项目有桌面运行链；不预设 Electron 版本 |
-| [desktop-release](skills/desktop-release/SKILL.md) | 桌面打包、签名、安装、自动更新与版本发布 | 目标项目有真实打包链与平台设备 |
+| [desktop-runtime](skills/desktop-runtime/SKILL.md) | 桌面主进程、preload、IPC、侧车任务、取消、恢复与资源释放，可按需配合 `systematic-debugging` | 目标项目有桌面运行链，使用项目实际 Electron 版本 |
+| [desktop-release](skills/desktop-release/SKILL.md) | 桌面打包、签名与版本发布，覆盖新装、核心业务和从旧版更新的端到端验收 | 目标项目有实际安装包、受支持的平台设备和更新渠道 |
 | [cross-host-project-rules](skills/cross-host-project-rules/SKILL.md) | 多宿主、多设备的项目 Agent 约定分层、迁移与生效验证 | 项目实际使用多个宿主或设备 |
 | [java-code-review](skills/java-code-review/SKILL.md) | Java/Spring 静态审查：正确性、安全、并发、事务与资源 | 目标项目有 Java/Spring 代码；只读审查不需要运行环境 |
 | [java-tutor](skills/java-tutor/SKILL.md) | 用 Java 类比解释 LLM/AI/Agent 概念；只做解释 | 无额外环境 |
