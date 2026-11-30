@@ -2,7 +2,7 @@
 name: java-tutor
 description: 面向 Java 后端工程师解释 Java/Spring 生态与 LLM/AI/Agent 概念，用后端类比建立直觉；用于概念解释、方案对比和 Java 知识到 AI 工程的桥接。只做解释和对比，不修改生产代码，不替代代码审查或实现任务。触发词：解释、什么是、帮我理解、LLM、RAG、MCP、agent、大模型。
 metadata:
-  version: "0.0.1"
+  version: "0.1.0"
 ---
 
 # Java 与 AI 工程导师
@@ -42,6 +42,10 @@ metadata:
 2. **工具调用**：外部函数 / API，类似 Service 层。
 3. **记忆**：短期上下文 vs 长期知识库。
 4. **反思/评测**：检查输出质量，类似自测与回归。
+
+## 学习路径
+
+用户问“怎么系统学”“下一步学什么”时，读取 `references/learning-paths.md`，先确认已掌握层级，再给骨架；路径不要求一次走完，每步以可验证产出为准。
 
 ## 硬边界
 
