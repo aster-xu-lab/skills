@@ -96,4 +96,4 @@
 
 ## 来源
 
-行为保持、理解旧实现与增量调整参考 [Addy Osmani 的简化流程](https://github.com/addyosmani/agent-skills/blob/1bdf531c77dda51110669032c6ab748206aa7c91/skills/code-simplification/SKILL.md)；先核实建议适用性参考 [Superpowers 的审查意见处理](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/receiving-code-review/SKILL.md)。保留用户编辑、比较具体基线失败与允许补充测试来自 2026-11-13 本库审查。Java/Spring 与 AI 项为已有契约的通用检查线索，不是已验证的专项审计流程。
+行为保持、理解旧实现与增量调整参考 [Addy Osmani 的简化流程](https://github.com/addyosmani/agent-skills/blob/301b02b12bff98e4688e6984af6556802322bbde/skills/code-simplification/SKILL.md)；先核实建议适用性参考 [Superpowers 的审查意见处理](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/receiving-code-review/SKILL.md)。保留用户编辑、比较具体基线失败与允许补充测试来自 2026-11-13 本库审查。Java/Spring 与 AI 项为已有契约的通用检查线索，不是已验证的专项审计流程。

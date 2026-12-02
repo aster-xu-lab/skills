@@ -99,4 +99,4 @@
 
 ## 来源与适用边界
 
-接口知识、内部接缝和删除测试参考 [Matt Pocock 的深模块设计](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/codebase-design/SKILL.md)。理解旧抽象存在原因、避免过度内联参考 [Addy Osmani 的简化流程](https://github.com/addyosmani/agent-skills/blob/1bdf531c77dda51110669032c6ab748206aa7c91/skills/code-simplification/SKILL.md)。三次规则、变化原因与状态副本的条件化来自 2026-11-13 本库审查及通用设计依据；这些均是判据，不自动授予修改、删除或新增接口的权限。
+接口知识、内部接缝和删除测试参考 [Matt Pocock 的深模块设计](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/codebase-design/SKILL.md)。理解旧抽象存在原因、避免过度内联参考 [Addy Osmani 的简化流程](https://github.com/addyosmani/agent-skills/blob/301b02b12bff98e4688e6984af6556802322bbde/skills/code-simplification/SKILL.md)。三次规则、变化原因与状态副本的条件化来自 2026-11-13 本库审查及通用设计依据；这些均是判据，不自动授予修改、删除或新增接口的权限。
