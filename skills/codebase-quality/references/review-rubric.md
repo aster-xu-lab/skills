@@ -91,4 +91,4 @@
 
 ## 来源
 
-审查反证、既有缺陷与新增回归区分、允许零发现，参考 [Addy Osmani 的质量审查](https://github.com/addyosmani/agent-skills/blob/1bdf531c77dda51110669032c6ab748206aa7c91/skills/code-review-and-quality/SKILL.md)；设计决策与热点范围参考 [Matt Pocock 的架构审查](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md)。只提炼判断方法，不继承其自动委派、文件写入或发布动作。覆盖记录来自 2026-11-13 本库审查。其余判据采用通用软件设计依据，适用性以项目约定为准。
+审查反证、既有缺陷与新增回归区分、允许零发现，参考 [Addy Osmani 的质量审查](https://github.com/addyosmani/agent-skills/blob/301b02b12bff98e4688e6984af6556802322bbde/skills/code-review-and-quality/SKILL.md)；设计决策与热点范围参考 [Matt Pocock 的架构审查](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md)。只提炼判断方法，不继承其自动委派、文件写入或发布动作。覆盖记录来自 2026-11-13 本库审查。其余判据采用通用软件设计依据，适用性以项目约定为准。

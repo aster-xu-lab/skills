@@ -1,8 +1,8 @@
 ---
 name: java-code-review
-description: 审查 Java/Spring 后端代码的正确性、安全、并发、事务、资源与可维护性；用于编写或修改后端代码后、提交前、交付前审查。只审查 Java/Spring 后端代码，不替代运行时验证；纯前端、文档或 SQL 设计审查不适用。触发词：Java 代码审查、Spring review、code review、审查 diff、帮我看看代码、有没有问题。
+description: 审查 Java/Spring 后端代码的正确性、安全、并发、事务、资源与可维护性；用于编写或修改后端代码后、提交前、交付前审查。只审查 Java/Spring 后端代码，不替代运行时验证；单个 diff 或单文件用本 Skill，全库或模块级质量审查走 codebase-quality；纯前端、文档或 SQL 设计审查不适用。触发词：Java 代码审查、Spring review、code review、审查 diff、帮我看看代码、有没有问题。
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
 ---
 
 # Java/Spring 代码审查

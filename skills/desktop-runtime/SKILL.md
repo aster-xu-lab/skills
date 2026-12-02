@@ -1,8 +1,8 @@
 ---
 name: desktop-runtime
-description: 实现或排查桌面应用的主进程、preload、IPC 与 Python/其他侧车进程协作，覆盖协议、任务生命周期、取消、崩溃恢复、背压和资源释放；纯页面样式或打包发布使用对应工程 Skill。触发词：Electron IPC、preload、侧车进程、Python worker、桌面进程、取消任务、进程泄漏、desktop runtime、sidecar。
+description: 实现或排查桌面应用的主进程、preload、IPC 与 Python/其他侧车进程协作，覆盖协议、任务生命周期、取消、崩溃恢复、背压和资源释放；纯页面样式或打包发布使用对应工程 Skill。触发词：Electron IPC、preload、侧车进程、Python worker、桌面进程、取消任务、进程泄漏、主进程崩溃、窗口未响应、白屏、卡死、render-process-gone、崩溃无恢复、desktop runtime、sidecar。
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # 桌面进程与 IPC

@@ -1,8 +1,8 @@
 ---
 name: ci-cd-delivery
-description: 设计或审查 CI/CD 交付流水线，覆盖质量门禁、测试分层、构建与制品、环境晋级、灰度发布、回滚与发布证据。适用于 Java/Spring 服务与桌面产物；不替代目标项目的流水线配置、云平台运维、桌面签名打包细节或单次手工发布。触发词：CI/CD、流水线、构建发布、质量门禁、制品、灰度、回滚、发布检查、ci pipeline、delivery pipeline。
+description: 设计、审查或排查 CI/CD 交付流水线，覆盖质量门禁、测试分层、构建与制品、环境晋级、灰度发布、回滚与发布证据；也用于解答 Jenkinsfile、pipeline 触发等 CI/CD 概念与流水线未执行问题。适用于 Java/Spring 服务与桌面产物；不替代目标项目的流水线配置、云平台运维、桌面签名打包细节或单次手工发布。触发词：CI/CD、Jenkinsfile、Jenkins pipeline、流水线、流水线没跑、pipeline 配置、构建发布、质量门禁、制品、灰度、回滚、发布检查、ci pipeline、delivery pipeline。
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # CI/CD 交付流水线
