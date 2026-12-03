@@ -11,9 +11,15 @@ from pathlib import Path
 DEFAULT_REGISTRY = Path(__file__).resolve().parent.parent / 'references' / 'config-registry.json'
 
 
-def config_root(value):
+def config_root(value, platform=None):
     if value:
         return Path(value).expanduser()
+    platform = os.name if platform is None else platform
+    if platform == 'nt':
+        base = os.environ.get('APPDATA')
+        if base and Path(base).is_absolute():
+            return Path(base) / 'aster-xu-lab'
+        return Path.home() / 'AppData' / 'Roaming' / 'aster-xu-lab'
     base = os.environ.get('XDG_CONFIG_HOME')
     if base and Path(base).is_absolute():
         return Path(base) / 'aster-xu-lab'
