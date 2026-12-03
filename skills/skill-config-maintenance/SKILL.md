@@ -1,9 +1,9 @@
 ---
 name: skill-config-maintenance
-description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 ~/.config/aster-xu-lab 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不以普通读取复刻审计。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
+description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 macOS/Linux `~/.config/aster-xu-lab` 或 Windows `%APPDATA%\aster-xu-lab` 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不以普通读取复刻审计。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
 disable-model-invocation: true
 metadata:
-  version: "0.0.3"
+  version: "0.0.4"
 ---
 
 # Skill 外置配置审计与清理

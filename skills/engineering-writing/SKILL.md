@@ -2,7 +2,7 @@
 name: engineering-writing
 description: 撰写工程设计文档、RFC、ADR/决策记录、事故复盘、runbook、变更日志与契约文档，强调结论先行、事实与提议分离、成本与收益并列、可执行动作与留痕。不用于文档漂移修复、冗余精简或既有文档审计（走 doc-governance），也不替代博客写作。触发词：设计文档、RFC、ADR、决策记录、事故复盘、postmortem、runbook、变更日志、技术写作、design doc、tech writing。
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # 工程文档写作
@@ -24,7 +24,7 @@ metadata:
 不适用：
 
 - 文档漂移修复、冗余精简、权威边界治理（走 `doc-governance`）。
-- 已装 `documentation-and-adrs` 覆盖的通用 ADR 与文档漂移检查；本 Skill 补充中文工程文档骨架，不重复其规则。
+- 宿主已装同类 ADR 能力时优先使用；本 Skill 补充中文工程文档骨架，不重复其规则。
 - 博客、公众号等对外内容（走 `hexo-blog-post`）。
 - 营销文案、UI 文案、纯翻译。
 
@@ -84,7 +84,7 @@ metadata:
 | 场景 | 使用 |
 | --- | --- |
 | 文档漂移、冗余、权威边界、索引治理 | `doc-governance` |
-| 通用 ADR 与“文档是否过期”的检查 | 已装 `documentation-and-adrs` |
+| 通用 ADR 与“文档是否过期”的检查 | 宿主已装的同类能力；没有时用本 Skill 的 ADR 骨架 |
 | 对外博客文章 | `hexo-blog-post` |
 | 从零写工程文档、复盘、runbook、契约 | 本 Skill |
 

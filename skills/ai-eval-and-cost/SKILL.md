@@ -2,7 +2,7 @@
 name: ai-eval-and-cost
 description: 设计或审查 LLM/AI 功能的评测体系与运行成本约束，覆盖评测集与基线、采纳率与成功率、回归门禁、token 成本与租户配额、降级与回退。适用于 Spring AI、LangChain4j 等 Java 服务；不做通用 prompt 调优、模型训练、单次 demo 效果确认或普通业务性能优化。触发词：AI 评测、eval、评测集、采纳率、成本管控、token 预算、配额、降级、回退、LLM 回归、ai eval、cost control。
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # AI 评测与成本治理
@@ -73,20 +73,11 @@ metadata:
 
 ### 步骤 4：成本与配额
 
-读取 `references/cost-and-quota.md`。先建立归因，再设预算：
-
-- 每请求、每功能、每租户的 token 与费用。
-- 输入/输出/缓存 token 分开；重试与工具调用计入真实成本。
-- 硬上限触发什么（拒绝、降级、排队），软告警发给谁。
-- 配额与限流按租户隔离，不能靠全局总量掩盖单租户滥用。
+读取 `references/cost-and-quota.md`。先归因，再设预算：覆盖每请求/功能/租户的 token 与费用，硬上限与软告警分开，配额按租户隔离。
 
 ### 步骤 5：降级与回退
 
-读取 `references/degrade-and-rollback.md`。触发条件、降级层级、恢复条件和开关必须一起定义：
-
-- 超时/错误率/限流/预算超限 → 小模型、规则、缓存、人工队列或明确失败。
-- 提示、模型、索引与配置版本化，能一键回退。
-- 回退恢复的是旧行为，不等于修复了根因。
+读取 `references/degrade-and-rollback.md`。触发条件、降级层级、恢复条件和开关一起定义；回退恢复旧行为，不等于修复根因。
 
 ### 步骤 6：交付证据
 
