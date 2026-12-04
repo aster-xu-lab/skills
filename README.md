@@ -10,8 +10,10 @@
 | [codebase-quality](skills/codebase-quality/SKILL.md) | 全库或模块级的代码质量审查、重复逻辑判断、边界拆分与分步重构 | 目标项目可运行的检查命令；只读审查不需要额外环境 |
 | [doc-governance](skills/doc-governance/SKILL.md) | 文档漂移修复、冗余精简与文档索引、权威边界检查 | 已有文档体系的目标项目；无额外运行环境 |
 | [commit-history-review](skills/commit-history-review/SKILL.md) | 已提交 Git 历史的窗口、增量与单提交回顾；输出质量评估、启示与延伸动作 | 目标仓库的 Git 历史；只读审查不需要额外环境 |
+| [project-evidence-mining](skills/project-evidence-mining/SKILL.md) | 从仓库、提交、文档与测试中取证，提炼可归属、数字可追溯的经历条目候选；只读，结果由本人确认 | 目标仓库有提交历史、文档与测试记录；只读取证 |
 | [skill-config-maintenance](skills/skill-config-maintenance/SKILL.md) | 审计并安全清理公开分发 Skill 的外置配置；显式调用、默认只读，删除需归档与确认 | 目标机器有 `aster-xu-lab` 配置目录；无额外运行环境 |
 | [ai-eval-and-cost](skills/ai-eval-and-cost/SKILL.md) | LLM 功能的评测集、基线、回归门禁、token 成本归因、租户配额与降级回退 | 目标项目有 AI 调用链与可运行的评测环境；成本口径以实际账单与 SDK 为准 |
+| [ai-review-and-adjudication](skills/ai-review-and-adjudication/SKILL.md) | AI 输出的人工复核与裁决：自动采用、转人工与拒绝的分流，字段级裁决与采纳指标 | 目标项目有 AI 输出与人工复核环节；不替代具体业务权限 |
 | [ci-cd-delivery](skills/ci-cd-delivery/SKILL.md) | CI/CD 质量门禁、制品不可变、环境晋级、灰度与回滚 | 目标项目已有构建与发布链；不替代具体 CI 厂商配置 |
 | [engineering-writing](skills/engineering-writing/SKILL.md) | 设计文档、RFC、ADR、事故复盘、runbook、变更日志与契约文档的骨架与规则 | 已有或新建文档目录；按授权写入指定文件 |
 | [backend-engineering](skills/backend-engineering/SKILL.md) | 后端模块与接口设计、Spring Boot 接口生成、Spring 测试先行、Spring AI 生产接入与故障恢复 | 实现与运行验证使用目标项目的实际框架版本和工程环境 |
@@ -26,7 +28,7 @@
 
 Skill 不包含本机路径。博客 Skill 使用时提供实际博客目录，或在已有博客工作区调用；站点定位可保存在本机用户级配置（`~/.config/aster-xu-lab/hexo-blog-post.json`，Windows 为 `%APPDATA%\aster-xu-lab\hexo-blog-post.json`），该配置不随 Skill 分发。文章格式、分类、配图与部署目标由站点约定决定。写作请求不自动授权源码推送、图床上传或公网部署。
 
-审查与文档治理 Skill 默认只读：前者输出带证据的问题清单，后者区分「已确认漂移」与「待确认缺口」。提交历史回顾同样只读，输出审查快照、逐提交发现、启示与延伸动作，不自动修复或提交。配置维护 Skill 也默认只读，删除必须逐文件确认并先归档。四者在用户明确授权后才修改，且保留原验证基线与已有编辑。`engineering-writing` 是写作类 Skill，只在用户指定的文档路径创建或修改文件，不改既有业务代码。
+审查与文档治理 Skill 默认只读：前者输出带证据的问题清单，后者区分「已确认漂移」与「待确认缺口」。提交历史回顾同样只读，输出审查快照、逐提交发现、启示与延伸动作，不自动修复或提交。配置维护 Skill 也默认只读，删除必须逐文件确认并先归档。这些 Skill 在用户明确授权后才修改，且保留原验证基线与已有编辑。`project-evidence-mining` 同样只读取证，输出经历条目候选，由本人确认后才可使用；`ai-review-and-adjudication` 用于设计 AI 输出的人工复核与字段级裁决，不自动采用、提交或对外发布。`engineering-writing` 是写作类 Skill，只在用户指定的文档路径创建或修改文件，不改既有业务代码。
 
 ## 配置管理
 
@@ -69,7 +71,9 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 - `db-design` 提炼自项目表设计实践并通用化，不包含项目前缀、表名或内部路径。
 - `memory-governance` 提炼自个人记忆路由与规则进化实践；不绑定具体宿主的记忆存储。
 - `desktop-runtime` 与 `desktop-release` 由 AsterXu Lab 从桌面集成、发布与产物验证经验提炼；不绑定具体打包器或更新服务。
-- `cross-host-project-rules` 提炼自个人多宿主、多设备实践；公开版替换了一处内部项目名，其余为通用分层与验证方法。
+- `cross-host-project-rules` 提炼自个人多宿主、多设备实践；来源标注已通用化，不含内部项目名，其余为通用分层与验证方法。
+- `ai-review-and-adjudication` 由 AsterXu Lab 维护；规则取自个人复核工具的做法记录，不包含项目名称、内部路径或真实个人数据。
+- `project-evidence-mining` 由 AsterXu Lab 维护；取证流程与量化口径来自个人履历维护规则，只输出候选，由本人确认。
 - `java-code-review` 与 `java-tutor` 由 AsterXu Lab 维护；前者只做静态审查，后者只做概念解释。
 
 - `systematic-debugging` 由 AsterXu Lab 维护，参考 Superpowers 和 Addy Osmani 的固定版本。入口保留上游链接与来源说明。
@@ -80,6 +84,6 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 ## 验证边界
 
-已完成公开内容适配、结构、引用与敏感内容检查；除下文说明外，各 Skill 在真实项目中的效果、宿主自动路由与跨宿主行为尚未验证。配置维护在真实用户配置目录、Windows、dotfiles 软链与 Skill 管理工具的安装副本上尚未验证。公开包不含评测用例与夹具；发现不合适时以 `metadata.version` 迭代并重新同步，不把公开可读写成已验证。
+已完成公开内容适配、结构、引用与敏感内容检查；除下文说明外，各 Skill 在真实项目中的效果、宿主自动路由与跨宿主行为尚未验证。配置维护在真实用户配置目录、Windows、dotfiles 软链与 Skill 管理工具的安装副本上尚未验证。公开包不含评测用例与测试样例；发现不合适时以 `metadata.version` 迭代并重新同步，不把公开可读写成已验证。
 
-`systematic-debugging` 已完成配置传播和测试顺序依赖的隔离复测，并与外部调试流程做过选定用例的显式加载对照；2026-12-02 在 Claude Code 宿主完成一条该触发、一条不该触发的路由用例。当前可按试用版安装，跨宿主路由与真实故障处置待验证。
+`systematic-debugging` 已完成配置传播和测试顺序依赖的隔离复测，并与外部调试流程做过选定用例的显式加载对照；2026-12-02 与 2026-12-03 在 Claude Code 宿主完成正反路由用例。当前可按试用版安装，跨宿主路由与真实故障处置待验证。
