@@ -17,6 +17,7 @@
 | [ci-cd-delivery](skills/ci-cd-delivery/SKILL.md) | CI/CD 质量门禁、制品不可变、环境晋级、灰度与回滚 | 目标项目已有构建与发布链；不替代具体 CI 厂商配置 |
 | [engineering-writing](skills/engineering-writing/SKILL.md) | 设计文档、RFC、ADR、事故复盘、runbook、变更日志与契约文档的骨架与规则 | 已有或新建文档目录；按授权写入指定文件 |
 | [frontend-engineering](skills/frontend-engineering/SKILL.md) | 前端页面、组件、表单、状态与前后端联调，按原型验收；覆盖 Vue/React 等实现 | 目标项目的前端工程环境；可见验收使用项目实际启动方式 |
+| [requirement-delivery-planning](skills/requirement-delivery-planning/SKILL.md) | 把迭代说明/PRD 转成多仓库改动计划：范围、影响面、方案对比、任务拆分与对外汇报 | 已有需求说明与原型；实现按端使用对应工程 Skill |
 | [backend-engineering](skills/backend-engineering/SKILL.md) | 后端模块与接口设计、Spring Boot 接口生成、Spring 测试先行、Spring AI 生产接入与故障恢复 | 实现与运行验证使用目标项目的实际框架版本和工程环境 |
 | [db-design](skills/db-design/SKILL.md) | 表结构、字段、索引、DDL 与 migration 设计；默认展示 SQL 后确认落盘 | 目标项目有 DDL/migration 目录；执行数据库需单独授权 |
 | [memory-governance](skills/memory-governance/SKILL.md) | 记忆分类、隐私边界、冲突处理、忘记与规则进化 | 使用宿主提供的记忆机制；不绑定具体存储 |
@@ -70,6 +71,7 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 - `engineering-writing` 提炼自 riekelt/technical-writer 的固定版本；只提炼中文工程写作骨架与规则，不复制上游正文。上游为 MIT 许可。
 - `backend-engineering` 提炼自个人后端工程规范，并参考 Superpowers、ECC 与 spring-boot-skills 的固定版本；只提炼判断方法与工作流，不复制上游正文。Spring Boot 接口生成流程融合自原 `springboot-backend-generator` 个人快照。上游均为 MIT 许可。
 - `frontend-engineering` 由 AsterXu Lab 维护，参考 ECC 与 awesome-claude-skills 的固定版本；只提炼交互验收与测试方法，不复制上游正文。ECC 为 MIT 许可；awesome-claude-skills 根 README 声明 Apache-2.0，只引用入口链接，未移植正文。
+- `requirement-delivery-planning` 由 AsterXu Lab 维护；来自个人多仓库需求梳理实践，已通用化，不含项目名称、内部路径或真实排期。
 - `db-design` 提炼自项目表设计实践并通用化，不包含项目前缀、表名或内部路径。
 - `memory-governance` 提炼自个人记忆路由与规则进化实践；不绑定具体宿主的记忆存储。
 - `desktop-runtime` 与 `desktop-release` 由 AsterXu Lab 从桌面集成、发布与产物验证经验提炼；不绑定具体打包器或更新服务。
