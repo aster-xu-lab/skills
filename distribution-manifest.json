@@ -13,6 +13,7 @@
     "skill:desktop-runtime",
     "skill:doc-governance",
     "skill:engineering-writing",
+    "skill:frontend-engineering",
     "skill:hexo-blog-post",
     "skill:java-code-review",
     "skill:java-tutor",
@@ -102,7 +103,16 @@
     "skills/ai-review-and-adjudication/SKILL.md": "6648db606e58f522ea80feab832c337b3345db0ded6c4617c143e2d0c287b497",
     "skills/ai-review-and-adjudication/references/review-flow-patterns.md": "9d96b68938a3d9a277bac6a8364c80055f0a0ef82ee5c1b820800635c8e723d6",
     "skills/project-evidence-mining/SKILL.md": "fcf12050dd24a3b14b647b393fe3f801d9dd02cfec11121afd1bef0380383473",
-    "skills/project-evidence-mining/references/evidence-rubric-and-output.md": "7f9b31af3bb02076c5ea0f64e63435a5e6d40172e7c8862c3586b78a4a57d2bc"
+    "skills/project-evidence-mining/references/evidence-rubric-and-output.md": "7f9b31af3bb02076c5ea0f64e63435a5e6d40172e7c8862c3586b78a4a57d2bc",
+    "skills/frontend-engineering/SKILL.md": "6a997908a2a31db7d5d16ce1c54821fab847d60270b85e84ab4e53a4ee458aad",
+    "skills/frontend-engineering/references/accessibility-responsive-i18n.md": "10d2690ca4d8e694383946ca3e4be124c53e11732500a9c0a649709bb0c0f546",
+    "skills/frontend-engineering/references/architecture-data-flow.md": "867295363b1160ccaf9cd53bbe81817317877f7109d0000ec040b3d3cfdd3a53",
+    "skills/frontend-engineering/references/browser-acceptance.md": "0e313f535b73fb70a805c41763a828f50c871f07706eda495d50f44f46f877a1",
+    "skills/frontend-engineering/references/experience-states.md": "e1129d472a01f0e6f065557e97c05ecb03e8ec947b42315b7d8fc9bd3c1d9f7f",
+    "skills/frontend-engineering/references/framework-guidelines.md": "2a8229bcbd0dcb29987cf1dd91d19749f727acb8ecd63f8fe7eb135664d3bba0",
+    "skills/frontend-engineering/references/integration-acceptance.md": "57bf412b6dda917748060bd9111f2c7c7bf552eabc9768b31c9b65e649efad2d",
+    "skills/frontend-engineering/references/performance-security-observability.md": "8b3d92e3671e0670b35c25dcaea5708fcfc2dc7ca0e129505a6007c8817f7ec0",
+    "skills/frontend-engineering/references/testing-delivery.md": "a99cf532739c8651b93c408241ac0da24985c3f7bbe9c6b25b5a484003bbcdbc"
   },
   "files": {
     "skills/hexo-blog-post/SKILL.md": "e90f8e6b559218dd12675ff0aad6776bcce7cedc6cdb735952ffdae3d5ca1986",
@@ -185,7 +195,16 @@
     "skills/ai-review-and-adjudication/SKILL.md": "6648db606e58f522ea80feab832c337b3345db0ded6c4617c143e2d0c287b497",
     "skills/ai-review-and-adjudication/references/review-flow-patterns.md": "9d96b68938a3d9a277bac6a8364c80055f0a0ef82ee5c1b820800635c8e723d6",
     "skills/project-evidence-mining/SKILL.md": "fcf12050dd24a3b14b647b393fe3f801d9dd02cfec11121afd1bef0380383473",
-    "skills/project-evidence-mining/references/evidence-rubric-and-output.md": "7f9b31af3bb02076c5ea0f64e63435a5e6d40172e7c8862c3586b78a4a57d2bc"
+    "skills/project-evidence-mining/references/evidence-rubric-and-output.md": "7f9b31af3bb02076c5ea0f64e63435a5e6d40172e7c8862c3586b78a4a57d2bc",
+    "skills/frontend-engineering/SKILL.md": "6a997908a2a31db7d5d16ce1c54821fab847d60270b85e84ab4e53a4ee458aad",
+    "skills/frontend-engineering/references/accessibility-responsive-i18n.md": "10d2690ca4d8e694383946ca3e4be124c53e11732500a9c0a649709bb0c0f546",
+    "skills/frontend-engineering/references/architecture-data-flow.md": "867295363b1160ccaf9cd53bbe81817317877f7109d0000ec040b3d3cfdd3a53",
+    "skills/frontend-engineering/references/browser-acceptance.md": "0e313f535b73fb70a805c41763a828f50c871f07706eda495d50f44f46f877a1",
+    "skills/frontend-engineering/references/experience-states.md": "e1129d472a01f0e6f065557e97c05ecb03e8ec947b42315b7d8fc9bd3c1d9f7f",
+    "skills/frontend-engineering/references/framework-guidelines.md": "2a8229bcbd0dcb29987cf1dd91d19749f727acb8ecd63f8fe7eb135664d3bba0",
+    "skills/frontend-engineering/references/integration-acceptance.md": "57bf412b6dda917748060bd9111f2c7c7bf552eabc9768b31c9b65e649efad2d",
+    "skills/frontend-engineering/references/performance-security-observability.md": "8b3d92e3671e0670b35c25dcaea5708fcfc2dc7ca0e129505a6007c8817f7ec0",
+    "skills/frontend-engineering/references/testing-delivery.md": "a99cf532739c8651b93c408241ac0da24985c3f7bbe9c6b25b5a484003bbcdbc"
   },
   "adaptations": [
     "原创正本；评测用例与夹具不公开",
@@ -206,6 +225,7 @@
     "只公开检查清单与流程；评测用例引用私有夹具，不公开",
     "来源标注已通用化，不含原项目名称与内部路径",
     "提炼中文工程写作骨架，未复制上游正文",
+    "通用前端工程规范，恢复为现行资产并适配 Vue 3 + TypeScript",
     "博客目录由使用者提供或从工作区定位",
     "第三方入口不依赖私有资产库",
     "Java/Spring 静态审查清单；只读，不修改代码",
@@ -235,7 +255,8 @@
     "skill:memory-governance": "f7dc25f488c3ccd486420af7552a984d1835b030621480ebd68fcf979577370d",
     "skill:systematic-debugging": "246e47cb8fb7b061f8cd568691c15d5a5ca54a40a8381cb07449d1ddee85eaaf",
     "skill:ai-review-and-adjudication": "6084cf7b9fa461291f0a69c3e59d14c183b783cc273e3dbf4db7f6c0049a8f45",
-    "skill:project-evidence-mining": "3aee791231c540fce5b736003eea3c5c9437234f3c471da9caf4d0330fa8d1e0"
+    "skill:project-evidence-mining": "3aee791231c540fce5b736003eea3c5c9437234f3c471da9caf4d0330fa8d1e0",
+    "skill:frontend-engineering": "605e194ebad179ad897363b33505c8f85c429e128dbd1ed3fae04d4b5d2aaac6"
   },
   "reviews": {
     "skill:codebase-quality": "3f702a88437dc990b12c4609d746730ad521ceb67c4353417652fb86b0c80910",
@@ -256,7 +277,8 @@
     "skill:memory-governance": "2b71a9540cfa614857de2a696f327e276defe31b3120da91da5e27ce1aa09ab5",
     "skill:systematic-debugging": "e7a577e565f5b10baddf885a83ec179df507f9890f7abb2b17e23e8e1eb5fbb9",
     "skill:ai-review-and-adjudication": "3d0b0f888135e0c0f580ad1c162d63cd3b414a02990733fb6e0fa33c4af4df63",
-    "skill:project-evidence-mining": "2d01f46cb3d397f68e97ce0780d0e4151e63d5b990034b7931f32366aafd720e"
+    "skill:project-evidence-mining": "2d01f46cb3d397f68e97ce0780d0e4151e63d5b990034b7931f32366aafd720e",
+    "skill:frontend-engineering": "26153333ed69c38e8df87f3a94d7f0ae6f7ebf38be0e363c96f44a835329c91c"
   },
   "versions": {
     "skill:codebase-quality": "0.2.3",
@@ -277,6 +299,7 @@
     "skill:memory-governance": "0.0.4",
     "skill:systematic-debugging": "0.1.5",
     "skill:ai-review-and-adjudication": "0.1.0",
-    "skill:project-evidence-mining": "0.1.0"
+    "skill:project-evidence-mining": "0.1.0",
+    "skill:frontend-engineering": "0.1.0"
   }
 }
