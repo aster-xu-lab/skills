@@ -49,19 +49,17 @@ CREATE TABLE `t_order` (
 -- 初始化数据
 -- ============================================================
 
-BEGIN;
-
+-- 依赖 `code` 上的唯一索引
 INSERT INTO `t_order_status` (`code`, `name`, `sort`, `create_by`, `create_time`) VALUES
 (1, '待支付', 1, 0, NOW()),
 (2, '已支付', 2, 0, NOW()),
 (3, '已发货', 3, 0, NOW()),
 (4, '已完成', 4, 0, NOW()),
-(5, '已取消', 5, 0, NOW());
-
-COMMIT;
+(5, '已取消', 5, 0, NOW())
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `sort` = VALUES(`sort`);
 ```
 
-初始化语句应可重复执行（`INSERT ... ON DUPLICATE KEY UPDATE` 或先查后插），除非项目明确要求一次性脚本。
+初始化语句应可重复执行：依赖唯一键使用 `INSERT ... ON DUPLICATE KEY UPDATE`，除非项目明确要求一次性脚本。不要先查后插，并发或重复执行时会插入重复数据；`INSERT IGNORE` 会把其他错误也降为警告，不作默认选择。MySQL 8.0.20 起 `VALUES()` 写法已弃用，目标版本支持时可改用行别名（`... AS new ON DUPLICATE KEY UPDATE name = new.name`）。
 
 ### 写入步骤
 
@@ -85,12 +83,12 @@ COMMIT;
 
 ### 查找数据库配置（按优先级，找到即停止）
 
-1. 项目本地配置：`bootstrap.yml`、`application.yml/.yaml/.properties`、`{name}-portal.yml` 中的 `spring.datasource`。
-2. 配置中心：Nacos / Apollo / Consul 等，读取 bootstrap 中的连接信息后拉取共享配置；变量引用要找到注释或环境变量中的实际值。
-3. 环境变量文件：`.env`、`.env.local` 中的 `DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USER`、`DB_PASSWORD`。
+1. 项目本地配置：`bootstrap.yml`、`application.yml/.yaml/.properties` 等文件中的 `spring.datasource`。
+2. 配置中心：Nacos / Apollo / Consul 等，只按 bootstrap 中的连接信息定位目标库。
+3. 环境变量文件：`.env`、`.env.local` 中的 `DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USER`。
 4. 交互输入：以上都拿不到完整信息时，让用户输入。
 
-多个候选配置时列出让用户选择，不自行猜测。
+只收集 host、port、库名和用户。密码、令牌等密钥不读取取值，也不从注释、环境变量或配置中心还原。多个候选配置时列出让用户选择，不自行猜测。
 
 ### 解析与确认
 
@@ -103,17 +101,21 @@ COMMIT;
   Port：3306
   DB：app_db
   User：root
-  Password：****
+  Password：由本机凭据提供，未读取
 
 确认连接并执行？(y/n)
 ```
 
-密码不得写入文件、日志或对话记录。
+密码不得写入文件、日志、命令行参数或对话记录。
 
 ### 执行
 
 ```bash
-mysql -h {host} -P {port} -u {user} -p{password} {database} < {sqlfile}
+# 用户已用 mysql_config_editor 配置 login-path 时，密码不出现在命令行
+mysql --login-path={name} {database} < {sqlfile}
+
+# 否则把命令交给用户在本机终端执行，-p 后不带值，由客户端交互读取密码
+mysql -h {host} -P {port} -u {user} -p {database} < {sqlfile}
 ```
 
 ### 结果

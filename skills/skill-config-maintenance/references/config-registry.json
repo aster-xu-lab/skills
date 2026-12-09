@@ -4,7 +4,7 @@
     "hexo-blog-post": {
       "file": "hexo-blog-post.json",
       "schema_version": 1,
-      "description": "Hexo 站点定位与发布默认值",
+      "description": "Hexo 站点定位",
       "reset": "删除文件；下次使用时重新选择站点，不影响博客仓库内容"
     },
     "commit-history-review": {

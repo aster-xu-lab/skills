@@ -2,7 +2,7 @@
 name: db-design
 description: 数据库表设计规范。当需要设计或变更表结构、编写 DDL/migration、确定字段/索引/注释，或为某类业务数据落库建模时使用。覆盖业务表与关系表，包含命名、字段、索引、注释与初始化数据；落盘需当前任务单独确认。根据已有表生成 Java 全链路代码不适用，走外部生成能力。触发词：建表、DDL、表结构设计、Schema 设计、数据库设计、migration、字段设计、索引设计、db design。
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # 数据库表设计规范
@@ -10,6 +10,8 @@ metadata:
 用户需求：
 
 $ARGUMENTS
+
+若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
 若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 

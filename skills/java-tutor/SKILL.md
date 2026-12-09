@@ -1,8 +1,8 @@
 ---
 name: java-tutor
-description: 面向 Java 后端工程师解释 Java/Spring、后端基础设施（中间件、CI/CD、APM 等）与 LLM/AI/Agent 概念，用调用链、部署层次和后端类比建立直觉；用于概念解释、方案对比、学习路径与 Java 知识到 AI 工程的桥接。只做解释和对比，不修改生产代码，不替代代码审查、排障或实现任务。触发词：解释、什么是、帮我理解、中间件、Jenkins、APM、CMDB、LLM、RAG、MCP、agent、大模型、学习路径、学习计划、怎么系统学。
+description: 面向 Java 后端工程师解释 Java/Spring、后端基础设施（中间件、CI/CD、APM 等）与 LLM/AI/Agent 概念，用调用链、部署层次和后端类比建立直觉；用于概念解释、方案对比、学习路径与 Java 知识到 AI 工程的桥接。只做解释和对比，不修改生产代码，不替代代码审查、排障或实现任务；解释当前代码、报错或故障不适用，RAG/MCP 的实际接入、流水线排查分别走对应工程 Skill。触发词：概念解释、什么是、帮我理解、原理、中间件、Jenkins、APM、CMDB、LLM、RAG、MCP、agent、大模型、学习路径、学习计划、怎么系统学。
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Java 与 AI 工程导师
@@ -28,7 +28,7 @@ metadata:
 | Tool / Function Calling | RPC：模型选择方法并给出参数，你的代码执行 |
 | Agent Loop | `while (!done) { think(); act(); observe(); }` |
 | RAG | 先查检索服务，把结果拼进上下文再调用模型 |
-| Context Window | 单次请求可见的全部内容，类似 session 作用域 |
+| Context Window | 单次请求可见的全部内容，类似一次 HTTP 请求体的大小上限；跨轮次的“记忆”要靠调用方每次重新放进去 |
 | Embedding | 文本到高维向量的映射，用于相似度检索 |
 | MCP | 面向模型工具调用的标准协议，类似 JDBC 统一数据访问 |
 | 评测（Eval） | 回归测试 + 指标基线，不是一次性人工试用 |

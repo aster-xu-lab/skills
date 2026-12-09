@@ -2,7 +2,7 @@
 name: desktop-release
 description: 准备和验证桌面应用的打包产物、平台资源、签名、安装启动与自动更新，区分构建、上传、版本发布和撤回，按目标项目真实发布链进行端到端验收。触发词：桌面打包、安装包、Electron 发布、自动更新、签名、公证、升级验证、安装后冒烟、desktop release、auto update。
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # 桌面打包与更新发布

@@ -22,6 +22,7 @@
 2. **匹配关键词**：对照上表确定表名
 3. **一对多关系**：从属实体作为前缀，如 `user_address`（用户地址）
 4. **多对多关系**：使用关系表格式 `xxx_xxx_rel`
+5. **避开保留字**：`order`、`group`、`desc`、`key` 等 MySQL 保留字不能直接作表名或字段名；选择无前缀时改用 `order_info` 等非保留名称，或沿用项目约定。
 
 ### 无法推导时的处理
 
@@ -129,13 +130,13 @@ rg -n "CREATE TABLE" "${DDL_DIR}"
 
 ```sql
 -- ✅ 正确
-`status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '状态（1-正常、2-禁用、3-待审核）'
+`status` tinyint NOT NULL DEFAULT '1' COMMENT '状态（1-正常、2-禁用、3-待审核）'
 `deleted` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否删除（0-未删除、1-已删除）'
-`device_type` tinyint(1) DEFAULT NULL COMMENT '设备类型（1-PC、2-安卓、3-iOS、4-H5）'
+`device_type` tinyint DEFAULT NULL COMMENT '设备类型（1-PC、2-安卓、3-iOS、4-H5）'
 COMMENT='用户表'
 
 -- ❌ 错误
-`status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '状态'
+`status` tinyint NOT NULL DEFAULT '1' COMMENT '状态'
 `deleted` tinyint(1) NOT NULL DEFAULT '0' COMMENT '删除标记'
 COMMENT='用户表，存储用户基本信息'
 ```

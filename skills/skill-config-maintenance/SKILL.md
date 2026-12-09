@@ -1,9 +1,9 @@
 ---
 name: skill-config-maintenance
-description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 macOS/Linux `~/.config/aster-xu-lab` 或 Windows `%APPDATA%\aster-xu-lab` 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不以普通读取复刻审计。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
+description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 macOS/Linux `${XDG_CONFIG_HOME:-~/.config}/aster-xu-lab` 或 Windows `%APPDATA%\aster-xu-lab` 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不以普通读取复刻审计。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
 disable-model-invocation: true
 metadata:
-  version: "0.0.4"
+  version: "0.0.5"
 ---
 
 # Skill 外置配置审计与清理
@@ -11,6 +11,8 @@ metadata:
 用户需求：
 
 $ARGUMENTS
+
+若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
 本 Skill 只在用户显式调用时使用，不自动扫描或删除配置。只有用户明确点名 `skill-config-maintenance`，或明确要求审计 `aster-xu-lab` 外置配置时才进入流程；“看看配置目录、顺便清理”这类泛化请求不视为显式调用，先询问是否要执行审计，不读取配置目录、不运行脚本、不删除。Skill 调用被宿主拒绝时同样停止，不以普通文件读取复刻审计。
 
@@ -66,7 +68,7 @@ python3 scripts/audit-configs.py --root <配置目录> --installed-root <已安�
 
 | 脚本状态 | 报告标签 | 处理 |
 | --- | --- | --- |
-| `ok` | 已登记且已安装 | 默认保留 |
+| `ok` | 传了 `--installed-root`：已登记且已安装；未传：已登记（未检查安装） | 默认保留；未检查安装时不能据此判断孤立与否 |
 | `orphan` | 孤立候选 | 可能是卸载残留；用户确认后可清理 |
 | `unknown` | 未登记 | 只报告，不自动删除 |
 | `invalid` | JSON 损坏 | 报告；用户决定备份后删除或修复 |
@@ -87,11 +89,12 @@ python3 scripts/audit-configs.py --root <配置目录> --installed-root <已安�
 
 ```bash
 python3 scripts/audit-configs.py \
+  --installed-root <已安装 Skill 目录> \
   --archive-dir <归档目录> \
   --delete --file <文件名> --yes
 ```
 
-   归档目录使用独立目录；同名文件已存在时脚本拒绝移动，不会覆盖旧备份。
+   必须传 `--installed-root`：不传时脚本无法区分孤立配置，会把所有已登记文件按“已安装”拒删；不要为此改用 `--force`。归档目录使用独立目录；同名文件已存在时脚本拒绝移动，不会覆盖旧备份。
 4. 已安装 Skill 的配置需要额外加 `--force`，并在命令前再次向用户确认。
 5. 软链配置不自动删除；提示用户用 dotfiles 管理方式处理。
 6. 删除后复跑审计，输出清理记录与剩余状态。
@@ -108,7 +111,7 @@ python3 scripts/audit-configs.py \
 
 | 文件 | 状态 | 权限 | 说明 |
 | --- | --- | --- | --- |
-| <name>.json | 已登记且已安装 / 孤立候选 / 未登记 / JSON 损坏 / schema 不匹配 / 软链 | 600 / 其他 | <原因> |
+| <name>.json | 已登记且已安装 / 已登记（未检查安装） / 孤立候选 / 未登记 / JSON 损坏 / schema 不匹配 / 软链 | 600 / 其他 | <原因> |
 
 ## 清理记录
 

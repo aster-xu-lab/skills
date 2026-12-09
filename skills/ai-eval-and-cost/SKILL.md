@@ -1,8 +1,8 @@
 ---
 name: ai-eval-and-cost
-description: 设计或审查 LLM/AI 功能的评测体系与运行成本约束，覆盖评测集与基线、采纳率与成功率、回归门禁、token 成本与租户配额、降级与回退。适用于 Spring AI、LangChain4j 等 Java 服务；不做通用 prompt 调优、模型训练、单次 demo 效果确认或普通业务性能优化。触发词：AI 评测、eval、评测集、采纳率、成本管控、token 预算、配额、降级、回退、LLM 回归、ai eval、cost control。
+description: 设计或审查 LLM/AI 功能的评测体系与运行成本约束，覆盖评测集与基线、采纳率与成功率、回归门禁、token 成本与租户配额、降级与回退。适用于 Spring AI、LangChain4j 等 Java 服务；不做通用 prompt 调优、模型训练、单次 demo 效果确认、普通业务性能优化或非 AI 服务的降级；转人工后的复核与裁决走 ai-review-and-adjudication。触发词：AI 评测、LLM eval、评测集、采纳率、AI 成本管控、token 预算、租户配额、LLM 降级、模型回退、LLM 回归、ai eval、cost control。
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # AI 评测与成本治理
@@ -108,4 +108,5 @@ metadata:
 | 租户解析、库/schema 隔离、租户上下文 | `multi-tenancy` |
 | 重试、退避、熔断的通用实现 | `resilience-retry` |
 | CI/CD 流水线门禁、制品晋级、灰度与发布回滚 | `ci-cd-delivery` |
+| 降级进入人工队列后的复核分流、字段级裁决与采纳记录 | `ai-review-and-adjudication` |
 | 评测判定、回归门禁、预算与业务降级 | 本 Skill |

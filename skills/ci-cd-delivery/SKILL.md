@@ -1,8 +1,8 @@
 ---
 name: ci-cd-delivery
-description: 设计、审查或排查 CI/CD 交付流水线，覆盖质量门禁、测试分层、构建与制品、环境晋级、灰度发布、回滚与发布证据；也用于解答 Jenkinsfile、pipeline 触发等 CI/CD 概念与流水线未执行问题。适用于 Java/Spring 服务与桌面产物；不替代目标项目的流水线配置、云平台运维、桌面签名打包细节或单次手工发布。触发词：CI/CD、Jenkinsfile、Jenkins pipeline、流水线、流水线没跑、pipeline 配置、构建发布、质量门禁、制品、灰度、回滚、发布检查、ci pipeline、delivery pipeline。
+description: 设计、审查或排查 CI/CD 交付流水线，覆盖质量门禁、测试分层、构建与制品、环境晋级、灰度发布、回滚与发布证据；也用于排查流水线未触发、未执行或阶段被跳过。适用于 Java/Spring 服务与桌面产物；不替代目标项目的流水线配置、云平台运维、桌面签名打包细节或单次手工发布；纯概念解释走 java-tutor，CI 中测试失败的根因定位走 systematic-debugging。触发词：CI/CD、Jenkinsfile、Jenkins pipeline、流水线、流水线没跑、pipeline 配置、构建发布、质量门禁、制品、灰度、回滚、发布检查、ci pipeline、delivery pipeline。
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 # CI/CD 交付流水线
@@ -20,6 +20,7 @@ metadata:
 - 灰度、金丝雀、蓝绿、特性开关与回滚设计。
 - 发布前检查、发布证据矩阵与失败分级。
 - 审查“CI 绿了但线上出问题”的流程缺口。
+- 排查“改了 Jenkinsfile / 流水线配置但没跑”“推送后流水线没触发”“阶段被跳过”。
 
 不适用：
 
@@ -88,6 +89,7 @@ Java/Spring 与桌面的差异读取 `references/java-and-desktop.md`。
 | 场景 | 读取 |
 | --- | --- |
 | 门禁分层、测试选择、缓存、flaky | `references/pipeline-gates.md` |
+| 流水线未触发、未执行、阶段被跳过 | `references/pipeline-gates.md` 的“流水线未触发或未执行” |
 | 制品不可变、版本、配置与密钥 | `references/artifacts-and-promotion.md` |
 | 灰度、蓝绿、金丝雀、回滚与证据 | `references/release-and-rollback.md` |
 | Java/Spring 与桌面产物差异 | `references/java-and-desktop.md` |
@@ -105,6 +107,8 @@ Java/Spring 与桌面的差异读取 `references/java-and-desktop.md`。
 | 场景 | 使用 |
 | --- | --- |
 | 代码正确性、事务、安全审查 | `java-code-review` |
+| CI/CD、Jenkins 等概念解释 | `java-tutor` |
+| CI 中某个测试或构建失败的根因定位 | `systematic-debugging` |
 | 单元测试写法与测试分层判断 | `backend-engineering` 的测试参考 |
 | 桌面打包、签名、安装、自动更新 | `desktop-release` |
 | AI 评测集、基线、回归门禁、token 成本与配额 | `ai-eval-and-cost` |

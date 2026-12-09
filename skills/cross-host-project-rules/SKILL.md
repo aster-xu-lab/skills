@@ -2,7 +2,7 @@
 name: cross-host-project-rules
 description: 跨宿主（Claude Code、Cursor、Codex 等）与跨设备（macOS、Windows 等）维护项目级 Agent 约定的方法：判断哪些规则共享、哪些按宿主或按设备各写一份，并验证每个宿主的实际生效。适用于 AGENTS.md / CLAUDE.md / .cursor/rules / 项目 Skill 的分层、迁移与漂移治理；单一宿主的项目、纯文档漂移修复与个人 Skill 分发不走此流程。触发词：跨宿主、跨设备、跨端、多 Agent 约定、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
 metadata:
-  version: "0.0.4"
+  version: "0.0.5"
 ---
 
 # 跨宿主与跨设备的项目约定

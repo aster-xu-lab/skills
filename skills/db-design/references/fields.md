@@ -7,7 +7,7 @@
 | 内容 | MySQL 示例 | 判断依据 |
 | --- | --- | --- |
 | 主键、关联 ID | bigint、char(36) 等 | 沿用主键生成策略；关联字段类型、符号位与目标键一致 |
-| 布尔、状态 | boolean、tinyint、int | 根据真实取值域选择；tinyint(1) 不限制只能存 0/1 |
+| 布尔、状态 | boolean、tinyint、int | 根据真实取值域选择；`tinyint(1)` 只用于 0/1 布尔，多值状态用 `tinyint`。MySQL Connector/J 默认 `tinyInt1isBit=true`，会把 `tinyint(1)` 读成布尔值 |
 | 字符串 | varchar(N) | N 按最大真实输入及索引字节限制确定 |
 | 金额 | decimal(M,D) | 精度、币种和舍入规则明确，不用 float/double |
 | 时间 | datetime、timestamp | 明确时区、精度与范围；沿用应用序列化约定 |

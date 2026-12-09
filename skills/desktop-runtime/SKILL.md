@@ -2,7 +2,7 @@
 name: desktop-runtime
 description: 实现或排查桌面应用的主进程、preload、IPC 与 Python/其他侧车进程协作，覆盖协议、任务生命周期、取消、崩溃恢复、背压和资源释放；纯页面样式或打包发布使用对应工程 Skill。触发词：Electron IPC、preload、侧车进程、Python worker、桌面进程、取消任务、进程泄漏、主进程崩溃、窗口未响应、白屏、卡死、render-process-gone、崩溃无恢复、desktop runtime、sidecar。
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 # 桌面进程与 IPC
@@ -14,7 +14,7 @@ metadata:
 1. 定位进程启动与关闭归属、开发/打包资源路径、协议与版本、任务状态及持久化来源。
 2. 明确消息字段、关联 ID、截止时间、取消与终态；先画实际链路再修改，不仅看渲染层类型声明。
 3. 在拥有状态的层实现最小变更，覆盖断连、重入、重启、本地持久化迁移和进度/结果到达顺序。
-4. 按 [生命周期与验收](references/lifecycle-and-verification.md) 验证原始失败、正常路径与资源释放；只跑 Web 页面不能证明主进程或侧车行为。
+4. 按 [生命周期与验收](references/lifecycle-and-verification.md) 验证原始失败、正常路径与资源释放；只跑 Web 页面不能证明主进程或侧车行为。白屏、卡死、渲染进程崩溃先按其中“白屏、卡死与渲染进程崩溃”一节区分进程。
 
 ## 保持的不变量
 
