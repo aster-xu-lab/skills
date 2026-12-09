@@ -7,7 +7,7 @@
 | 需求关键词 | 推导表名 | 示例 |
 |------------|----------|------|
 | 用户、账户、登录 | `user` / `account` | 用户表 → `user` |
-| 订单、交易、购买 | `order` | 订单表 → `order` |
+| 订单、交易、购买 | `order_info` / `order_item` | 订单表 → `order_info`（`order` 为保留字，见推导逻辑第 5 条） |
 | 商品、产品、SKU | `product` / `sku` | 商品表 → `product` |
 | 角色、权限、菜单 | `role` / `permission` / `menu` | 角色表 → `role` |
 | 配置、字典、参数 | `config` / `dict` | 配置表 → `config` |

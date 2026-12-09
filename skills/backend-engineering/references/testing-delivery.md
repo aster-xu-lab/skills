@@ -38,7 +38,7 @@ Java/Spring 测试按 [测试选择](spring-test-selection.md) 区分单元、�
 - 将 schema/数据发布与不可逆清理分开。
 - 仅在具备归属方、默认状态、可观测性、过期时间和移除计划时才使用功能开关（feature flag）。
 - 定义部署前检查、部署后信号、中止阈值以及回滚/前滚（roll-forward）归属。
-- 当所需基础设施或契约消费方不可用时，不要称后端变更已验证；应报告 `verified_with_risk` 或 `blocked`，并说明确切缺口。
+- 当所需基础设施或契约消费方不可用时，不要称后端变更已验证；必需环境或工具不可用标 `blocked`，已执行但存在非阻断缺口标 `verified_with_risk`，并说明确切缺口。
 
 在最终验证报告中，将每一项受保护的不变量与已批准的影响映射到相应证据。
 
@@ -50,3 +50,4 @@ Java/Spring 测试按 [测试选择](spring-test-selection.md) 区分单元、�
 - `verified_with_risk`：核心验收通过，但存在明确的非阻断缺口。
 - `failed`：验证实际失败，需说明失败项与原因。
 - `blocked`：必需环境、权限、数据或工具不可用。
+- 三态映射：`verified` 对应已验证、`verified_with_risk` 对应有限验证、`blocked` 对应阻塞；`failed` 表示实际失败，修复后重验，不进入结论统计。修改时同步 `frontend-engineering` 的测试与交付参考三态定义。

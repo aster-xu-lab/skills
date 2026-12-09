@@ -2,7 +2,7 @@
 name: db-design
 description: 数据库表设计规范。当需要设计或变更表结构、编写 DDL/migration、确定字段/索引/注释，或为某类业务数据落库建模时使用。覆盖业务表与关系表，包含命名、字段、索引、注释与初始化数据；落盘需当前任务单独确认。根据已有表生成 Java 全链路代码不适用，走外部生成能力。触发词：建表、DDL、表结构设计、Schema 设计、数据库设计、migration、字段设计、索引设计、db design。
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # 数据库表设计规范
@@ -10,8 +10,6 @@ metadata:
 用户需求：
 
 $ARGUMENTS
-
-若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
 若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
@@ -61,6 +59,8 @@ $ARGUMENTS
 - 新表：默认非破坏性 `CREATE TABLE`；同名表已存在时检查并报告冲突。
 - 现有表：生成增量 `ALTER TABLE` / migration，说明历史数据默认值、回填、锁表影响与修复路径。
 - 重建表：只有明确授权重建及数据处理方案后才生成 `DROP`；不能把“建表”推断为“删表重建”。MySQL DDL 的隐式提交不能靠 `BEGIN/ROLLBACK` 撤销。（来源：MySQL Reference Manual，Statements That Cause an Implicit Commit；2026-10-26 模板评审）
+
+迁移文件命名、执行顺序、兼容与回滚由 `backend-engineering` 负责；设计 SQL 落到 migration 时按该 Skill 检查，不在本 Skill 复制。
 
 表类型：
 

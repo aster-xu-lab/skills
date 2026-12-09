@@ -2,7 +2,7 @@
 name: frontend-engineering
 description: 前端工程规范与自适应工作流，覆盖用户旅程、交互状态、组件与状态归属、Vue/React 界面实现、表单校验、请求时序、可访问性、响应式、国际化、性能、安全、前后端联调与可见验收。用于实现或审查浏览器/桌面端界面。纯后端接口、数据库、桌面主进程/IPC 与纯视觉风格设计不适用。触发词：前端、页面、组件、表单、弹窗、列表、路由、状态管理、样式、Vue、Vue3、Vite、TypeScript、element-plus、接口对接、前后端联调、可访问性、响应式、前端安全、frontend。
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # 前端工程

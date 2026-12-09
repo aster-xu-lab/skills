@@ -4,6 +4,8 @@
 
 路径按本 Skill 的外置配置约定：
 
+> 通用读写、隐私、跨设备与清理规则以仓库 `DISTRIBUTION.md` 的“Skill 外置配置约定”为权威，修改时同步；本文件只维护本 Skill 的字段结构与差异。
+
 - macOS / Linux：`${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab/commit-history-review.json`
 - Windows：`%APPDATA%\aster-xu-lab\commit-history-review.json`
 
@@ -39,7 +41,7 @@
 
 ### 审查快照
 
-必须放在最前。复核脚本依赖这个位置与字段名：
+必须放在最前。后续复核与延续审查依赖这个位置与字段名：
 
 - 仓库：绝对路径。
 - HEAD：完整或短 SHA + 分支。
