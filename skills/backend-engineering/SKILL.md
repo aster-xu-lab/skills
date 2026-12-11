@@ -2,7 +2,7 @@
 name: backend-engineering
 description: 后端工程通用规范与自适应工作流，覆盖模块与 API/RPC/事件契约设计、数据库与事务、缓存、外部集成、运行时安全、可观测性和故障恢复，以及 Spring 测试和 Spring AI 生产接入。用于设计、实现或审查服务端变更。纯前端页面、组件、状态与样式问题不适用。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、线上故障恢复、Spring AI 生产接入、Spring 测试先行、backend、Spring TDD。
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
 ---
 
 # 后端工程

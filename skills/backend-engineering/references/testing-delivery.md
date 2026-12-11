@@ -49,5 +49,5 @@ Java/Spring 测试按 [测试选择](spring-test-selection.md) 区分单元、�
 - `verified`：所有验收项和已批准影响都有证据。
 - `verified_with_risk`：核心验收通过，但存在明确的非阻断缺口。
 - `failed`：验证实际失败，需说明失败项与原因。
-- `blocked`：必需环境、权限、数据或工具不可用。
+- `blocked`：核心验收没有实际执行，或必需环境、权限、数据、工具不可用。
 - 三态映射：`verified` 对应已验证、`verified_with_risk` 对应有限验证、`blocked` 对应阻塞；`failed` 表示实际失败，修复后重验，不进入结论统计。修改时同步 `frontend-engineering` 的测试与交付参考三态定义。
