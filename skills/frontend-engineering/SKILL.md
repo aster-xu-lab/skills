@@ -2,7 +2,7 @@
 name: frontend-engineering
 description: 前端工程规范与自适应工作流，覆盖用户旅程、交互状态、组件与状态归属、Vue/React 界面实现、表单校验、请求时序、可访问性、响应式、国际化、性能、安全、前后端联调与可见验收。用于实现或审查浏览器/桌面端界面。纯后端接口、数据库、桌面主进程/IPC 与纯视觉风格设计不适用。触发词：前端、页面、组件、表单、弹窗、列表、路由、状态管理、样式、Vue、Vue3、Vite、TypeScript、element-plus、接口对接、前后端联调、可访问性、响应式、前端安全、frontend。
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # 前端工程
@@ -40,7 +40,7 @@ metadata:
 
 ## 硬规则
 
-- 控件必须有可观察结果；不得出现静默执行、含义不明的全局 loading、成功提示但状态未同步、失败后用户不知道是否已执行。（来源：交互设计通用约定）
+- 控件必须有可观察结果；不得静默执行，不得出现含义不明的全局 loading、与状态未同步的成功提示，也不得让用户在失败后无从判断是否已执行。（来源：交互设计通用约定）
 - 保留路由、状态边界和设计 token；新增样式优先复用既有 token。（来源：前端工程通用约定）
 - 每个异步界面都要考虑 loading / disabled / empty / success / error / recovery。（来源：前端工程通用约定）
 - 鉴权必须在服务端执行；浏览器端隐藏按钮不是权限控制。（来源：`references/performance-security-observability.md`）

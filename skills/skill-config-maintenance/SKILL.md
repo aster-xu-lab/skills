@@ -1,9 +1,9 @@
 ---
 name: skill-config-maintenance
-description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 macOS/Linux `${XDG_CONFIG_HOME:-~/.config}/aster-xu-lab` 或 Windows `%APPDATA%\aster-xu-lab` 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不以普通读取复刻审计。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
+description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 macOS/Linux `${XDG_CONFIG_HOME:-~/.config}/aster-xu-lab` 或 Windows `%APPDATA%\aster-xu-lab` 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不绕过审计约定直接读取。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
 disable-model-invocation: true
 metadata:
-  version: "0.0.6"
+  version: "0.0.7"
 ---
 
 # Skill 外置配置审计与清理
@@ -14,7 +14,7 @@ $ARGUMENTS
 
 若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
-本 Skill 只在用户显式调用时使用，不自动扫描或删除配置。只有用户明确点名 `skill-config-maintenance`，或明确要求审计 `aster-xu-lab` 外置配置时才进入流程；“看看配置目录、顺便清理”这类泛化请求不视为显式调用，先询问是否要执行审计，不读取配置目录、不运行脚本、不删除。Skill 调用被宿主拒绝时同样停止，不以普通文件读取复刻审计。
+本 Skill 只在用户显式调用时使用，不自动扫描或删除配置。只有用户明确点名 `skill-config-maintenance`，或明确要求审计 `aster-xu-lab` 外置配置时才进入流程；“看看配置目录、顺便清理”这类泛化请求不视为显式调用，先询问是否要执行审计，不读取配置目录、不运行脚本、不删除。Skill 调用被宿主拒绝时同样停止，不绕过审计约定直接读取。
 
 ## 适用与不适用
 
