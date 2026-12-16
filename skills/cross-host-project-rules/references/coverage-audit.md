@@ -10,7 +10,7 @@
 | Cursor | 是 / 否 | 同上 | 应用内 User Rules（无公开文件路径） | — | `AGENTS.md`（根与子目录合并） | `.cursor/rules/*.mdc` | 是 / 否 / 未验证 | `~/.cursor/skills/`、`~/.agents/skills/` | | |
 | Codex | 是 / 否 | 同上 | `$CODEX_HOME/AGENTS.md` | — | `AGENTS.md`（逐层合并） | — | 是 / 否 / 未验证 | `$CODEX_HOME/skills/` | | |
 | DeepSeek Harness | 是 / 否 | 同上 | `$DSH_HOME/AGENTS.md`、`$DSH_AGENTS_HOME/AGENTS.md` | — | `AGENTS.md`、`CLAUDE.md`（项目根到 cwd） | — | 是 / 否 / 未验证 | `$DSH_HOME/skills/`、`$DSH_AGENTS_HOME/skills/` | | |
-| Antigravity | 是 / 否 | 同上 | 无独立全局规则文件 | — | `GEMINI.md` 或 `AGENTS.md`（目录级） | — | 是 / 否 / 未验证 | `~/.gemini/config/skills/` | | |
+| Antigravity | 是 / 否 | 同上 | `~/.gemini/AGENTS.md`（standalone，无需 frontmatter；另有 `GEMINI.md` 同路径、`~/.gemini/config/AGENTS.md` / `GEMINI.md` 与 modular `~/.gemini/config/rules/*.md`） | — | `GEMINI.md` 或 `AGENTS.md`（目录级） | `.agents/rules/*.md`（文档，未单测） | 是 / 否 / 未验证 | `~/.gemini/config/skills/` | | |
 | ZCode | 是 / 否 | 同上 | `~/.zcode/AGENTS.md` | — | `<workspace>/AGENTS.md` | — | 是 / 否 / 未验证 | `~/.zcode/skills/`、`~/.agents/skills/` | | |
 | Xcode | 是 / 否 | 同上 | 无通用全局指令文件 | — | 项目 `AGENTS.md` | — | 导入插件 Skill | 导入其它宿主 | | |
 | Grok Build | 是 / 否 | 同上 | `~/.grok/rules`（Terminal UI） | — | `.cursor/rules` 或 `AGENTS.md` | `.grok/rules/`、`.cursor/rules/` | 是 / 否 / 未验证 | `~/.grok/skills/`、`~/.agents/skills/` | | |

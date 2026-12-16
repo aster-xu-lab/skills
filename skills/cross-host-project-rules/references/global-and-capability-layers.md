@@ -21,7 +21,7 @@
 
 - **正本**：工具无关的 Markdown，按上面四层分别维护；一层一个正本，正文不复制。
 - **正本位置**：优先沿用使用者已有位置（dotfiles、资产库、笔记库），其次由用户明确指定；都没有才建议一个默认目录并询问一次。正文用 `<source_root>` 占位符，绝对路径只进本机留痕或配置指针。
-- **位置指针**：需要跨会话缓存时，按 DISTRIBUTION 的外置配置约定放 `~/.config/aster-xu-lab/<skill-name>.json`（Windows 为 `%APPDATA%`），并在 `skill-config-maintenance` 的 `config-registry.json` 登记 filename、schema_version 与 reset；该文件只存指针，不存规则正文。
+- **位置指针**：本流程不默认在 `~/.config/aster-xu-lab/` 下新建规则正本目录；仅当某个独立工具或公开 Skill 确实需要跨会话缓存路径指针且经用户确认时，才按 DISTRIBUTION 的外置配置约定保存（macOS/Linux `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab/<skill-name>.json`，Windows `%APPDATA%\aster-xu-lab\<skill-name>.json`），并在 `skill-config-maintenance` 的 `config-registry.json` 登记 `filename`、`schema_version` 与 `reset`；该文件只存指针，不存规则正文。
 - **个人全局**：一份 `global.md`，生成到各宿主用户级入口；头部记录源路径、内容哈希、生成日期与 `current_org`；不手改生成物。
 - **组织**：按组织一份 `org-<name>.md`，标 `status: current | historical`；本机保存，不进 git，不逐仓复制。用户级入口只写「当前组织 + 组织文件路径 + 适用条件」。
 - **项目层**：项目根 `AGENTS.md` 是唯一权威；宿主专属机制放适配文件，只写指针与差异。

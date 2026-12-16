@@ -1,8 +1,8 @@
 ---
 name: cross-host-project-rules
-description: 跨宿主（Claude Code、Cursor、Codex 等）维护 Agent 约定的方法：判定规则属于个人全局、组织或单仓库项目，还是绑定到某个设备，区分定义类上下文与能力类资产，并验证每个宿主的实际生效。个人全局只处理同机多宿主的入口漂移；跨设备一致性在项目与组织层由仓库版本控制承担。适用于 AGENTS.md / CLAUDE.md / .cursor/rules / 项目 Skill / 用户级入口的分层、迁移与漂移治理；单一宿主且单设备的项目、纯文档漂移修复与个人 Skill 分发不走此流程。触发词：跨宿主、跨设备、跨端、多 Agent 约定、全局规则、组织规则、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
+description: 跨宿主（Claude Code、Cursor、Codex 等）维护 Agent 约定：判定个人全局、组织、单仓库或设备四层归属，区分定义层（正本 + 生成）与能力层（统一安装），并验证实际生效。单宿主单设备、纯文档漂移或个人 Skill 分发不适用。触发词：跨宿主、跨设备、跨端、多 Agent 约定、全局规则、组织规则、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
 metadata:
-  version: "0.2.1"
+  version: "0.2.4"
 ---
 
 # 跨宿主与跨设备的项目约定

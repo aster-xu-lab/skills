@@ -2,7 +2,7 @@
 
 用于步骤 3 与流程 A。本表是**核对线索，不是规则**：发现路径与字段会随版本变化，执行前按当前宿主实际行为复核。
 
-核对日期：2026-12-11。证据级别：**[实测]** 本机导出模型可见 prompt、解码安装包、读取宿主内建文档或观察实际目录；**[文档]** 厂商官方文档；**[推断]** 二进制字符串或代码符号，未运行验证。证据不足的单元格保留「待确认」，不写推断为结论。
+核对日期：2026-12-16（Antigravity 2.41.1 全局规则实测；其余条目为 2026-12-11）。证据级别：**[实测]** 本机导出模型可见 prompt、解码安装包、读取宿主内建文档或观察实际目录；**[文档]** 厂商官方文档；**[推断]** 二进制字符串或代码符号，未运行验证。证据不足的单元格保留「待确认」，不写推断为结论。
 
 ## 列含义
 
@@ -15,14 +15,14 @@
 | 用户级 Skill | 全局 Skill 的发现目录 |
 | 验证状态 | 实测 / 文档 / 推断 / 待确认，按最高证据级别填 |
 
-## 总表（2026-12-11 核对）
+## 总表（2026-12-16 核对 Antigravity，其余 2026-12-11）
 
 | 宿主 | 用户级入口 | 项目约定入口 | 能否读项目根之上 | 项目 Skill | 用户级 Skill | 验证状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Claude Code 2.1.337 | `~/.claude/CLAUDE.md`；managed 策略另行加载 | 逐级 `CLAUDE.md`、`.claude/CLAUDE.md`、`CLAUDE.local.md`；以上都无时读 `AGENTS.md` | 能（会话开始读 cwd 及全部上级） | `.claude/skills/` | `~/.claude/skills/` | 文档 + 实测 |
 | Codex 0.175.0 | `$CODEX_HOME/AGENTS.override.md` 优先，否则 `AGENTS.md` | Git 根 → cwd 每层 `AGENTS.override.md` → `AGENTS.md`，合计 32 KiB | 不能（Git 根为界） | `.agents/skills/`（文档口径） | `$CODEX_HOME/skills/` 与插件缓存 | 实测（prompt-input） |
 | dsh 0.2.2-rc.5 | `$DSH_HOME/AGENTS.md` → `$DSH_AGENTS_HOME/AGENTS.md`（默认 `~/.dsh`、`~/.agents`），各 64 KiB | `.git` 标记的项目根 → cwd 每层 `AGENTS.md`、`CLAUDE.md`，另加 `.local.md` overlay | 不能（项目根为界） | `<repo>/.dsh/skills`、`<repo>/.agents/skills` | `$DSH_HOME/skills`、`$DSH_AGENTS_HOME/skills` | 实测（包内文档） |
-| Antigravity 2.39 | 无独立全局规则文件；全局定制根 `~/.gemini/config/` | cwd → repo 根逐层 `GEMINI.md` 或 `AGENTS.md`，整目录生效、去重 | 不能（repo 根为界） | `.agents/skills/`（cwd → repo 根每层） | `~/.gemini/config/skills/` | 文档（宿主内建） |
+| Antigravity 2.41.1 | `~/.gemini/AGENTS.md`（standalone，无需 frontmatter；另支持 `~/.gemini/GEMINI.md`、`~/.gemini/config/AGENTS.md`、`~/.gemini/config/GEMINI.md` 与 modular `~/.gemini/config/rules/*.md`） | cwd → repo 根逐层 `GEMINI.md` 或 `AGENTS.md`，整目录生效、去重 | 不能（repo 根为界） | `.agents/skills/`（cwd → repo 根每层） | `~/.gemini/config/skills/` | 实测（全局规则） |
 | ZCode 4.1.2 | `~/.zcode/AGENTS.md`（`/init` 明示不写用户默认） | `<workspace>/AGENTS.md` | 待确认，证据指向 workspace 根为界 | `<ws>/.zcode/skills`、`<ws>/.agents/skills` | `~/.zcode/skills`、`~/.agents/skills` | 推断（安装包符号）+ 文档 |
 | Xcode 27.2 | 无通用全局指令文件；集成 Codex/Claude Code/Gemini 会话时各用其全局配置 | 项目 `AGENTS.md`（`/init` 生成，已存在则跳过） | 待确认 | Xcode 插件内的 `skills/` | 插件市场 / 导入其它宿主用户级 Skill | 推断（二进制字符串） |
 | Cursor / Grok Build | Cursor User Rules 在应用内（无公开文件路径）；Grok 另读 `~/.grok/rules` 等 | `.cursor/rules/*.mdc`；根与子目录 `AGENTS.md` 合并、子目录优先 | 待确认（Grok Terminal UI 以含 `.git` 目录为项目根） | `.cursor/skills`、`.agents/skills`；Grok 另有 `.grok/skills` | `~/.cursor/skills`、`~/.agents/skills`；Grok 另有 `~/.grok/skills` | 文档 + 本机观察 |
@@ -56,12 +56,14 @@
 - Skill 只认根层：`<name>/SKILL.md` 或顶层 `<name>.md`，不递归发现；目录被监听，frontmatter 改动即刷新目录。
 - 结论：dsh 是少数同时读 `AGENTS.md` 与 `CLAUDE.md` 的宿主，也是用户级 `.agents` 目录的实际消费者之一。
 
-## Antigravity（2026-12-11 读宿主内建文档，2.39）
+## Antigravity（2026-12-16 复核 2.41.1，全局规则实测）
 
-- 定制根两处：项目内 `.agents/`（cwd → repo 根每层都认）、全局 `~/.gemini/config/`；Skill 放定制根下 `skills/`。
+- 定制根两处：项目内 `.agents/`（cwd → repo 根每层都认）、全局 `~/.gemini/config/`；Skill 放定制根下 `skills/`。Personal 作用域还包括 `~/.gemini/AGENTS.md`、`~/.gemini/GEMINI.md` 与 `~/.agents/skills/`。
 - `skills.json`、`plugins.json` 可注册外部目录：`entries` 直接列路径（目录只扫一层），`inherits` 继承其它配置文件；路径支持绝对、`~/` 与 workspace 相对。
 - 规则：目录级 `GEMINI.md` 或 `AGENTS.md`，cwd → repo 根逐层加载并对子目录生效，自动去重；单文件上限 24,000 字节（按展开后的 `@` 文件引用计算），always-on 与全局规则共享 20,000 token 预算，超预算降级为路径指针。
-- 无独立全局规则文件：文档只给目录级规则与全局定制根，全局层要承载规则只能放在项目或 `skills.json` 指向的位置。
+- 全局规则（[Rules 文档](https://antigravity.google/docs/rules/)，2026-12-16 访问）：standalone global files 为 `~/.gemini/AGENTS.md`、`~/.gemini/GEMINI.md`、`~/.gemini/config/AGENTS.md`、`~/.gemini/config/GEMINI.md`，无需 YAML frontmatter、始终生效（可加 `description`）；modular `~/.gemini/config/rules/*.md` 须以合法 YAML frontmatter `trigger` 开头（`always_on` / `model_decision` / `glob` / `manual`）。官方原文建议“Prefer placing `always_on` rules directly in `AGENTS.md` when you do not need frontmatter.” `~/.gemini/config/rules.json` 可加载共享规则。
+- 2.41.1 实测：`~/.gemini/config/rules/global.md`（`trigger: always_on`）能加载，UI 的 Skills & Rules 52→53，标 `Global: Installed in ~/.gemini/config/rules`。把同一正文改投 `~/.gemini/AGENTS.md`（standalone、无 frontmatter）后同样被识别为 `Global: Installed in ~/.gemini/AGENTS.md`，计数仍 53，新会话只回复了规则中的优先级链原文；整份 always-on 用 standalone 入口，不再往 modular rules 放。缺 frontmatter 的 `rules/*.md` 会报 `Invalid rule trigger: CORTEX_MEMORY_TRIGGER_UNSPECIFIED`，standalone 无此要求。
+- [Customization discovery 文档](https://antigravity.google/docs/customization-discovery/)把 rules、skills、custom agents、plugins、hooks、MCP 统称为 customizations，分为 Workspace 与 Personal 两个 scope；规则全部累计，同名冲突优先级只适用于 skills/agents。项目 `.agents/rules/*.md` 已列明，本机未单独实测。
 - MCP 全局配置：`~/.gemini/config/mcp_config.json`。
 
 ## ZCode（2026-12-11 解码安装包，4.1.2）
@@ -105,7 +107,7 @@
 ## 结论
 
 1. `AGENTS.md` 是事实上的跨宿主项目入口；项目级再加一个 `.agents/skills/` 即可覆盖多数宿主，Claude 项目 Skill 需补 `.claude/skills`，Xcode 走导入。
-2. 用户级没有统一入口：全局正本必须生成到各宿主私有入口（Claude、Codex、dsh、ZCode 至少四个，Antigravity 无规则文件入口），不能只建一个目录。
+2. 用户级没有统一入口：全局正本必须生成到各宿主私有入口（Claude、Codex、dsh、ZCode、Antigravity 至少五个；Antigravity 的整份 always-on 用 standalone `~/.gemini/AGENTS.md`，modular `~/.gemini/config/rules/*.md` 需要 `trigger` frontmatter），不能只建一个目录。
 3. 组织层不能靠上级目录：Codex 不读 Git 根之上、dsh/Antigravity 以项目根为界、ZCode 以 workspace 根为界，靠上级目录必有多宿主失效。个人侧默认放本机 `org-<name>.md`，用户级入口只放「当前组织 + 路径 + 适用条件」指针；团队级强制分发（每仓生成块 + CI）属组织职责，不作为个人侧默认方案。
 
 ## 待确认
@@ -116,6 +118,7 @@
 | Xcode skills 固定默认路径 | 二进制只暴露设置项名称 | 在 Xcode 设置与插件目录中实际配置一次并观察落点 |
 | ZCode workspace 根之上与扫描层级 | 仅符号证据 | 在仓库内建 Skill 后观察目录刷新 |
 | Grok Build 独立安装形态 | 未见独立应用包 | 确认官方安装方式与本机进程来源 |
+| Antigravity 项目级 `.agents/rules/*.md` | 官方文档列明，本机未单测 | 在仓库放一条带 frontmatter 的规则，开新会话观察是否生效 |
 | rulesync、Ruler 是否支持用户级输出 | 未核对 | 读项目文档与 CLI 参数 |
 
 核对方法统一原则：查官方文档并记录版本与访问日期；在设置里找 Rules/Instructions 类入口；用一次最小任务观察新会话是否读到约定文件；需要「被调用」证据时看宿主调用记录或产物，不靠模型自述。
@@ -139,8 +142,10 @@
 - Cursor Skills 文档：https://cursor.com/docs/skills
 - Codex AGENTS.md 文档：https://learn.chatgpt.com/docs/agent-configuration/agents-md
 - Codex Skills 文档：https://learn.chatgpt.com/docs/build-skills
+- Antigravity Rules 文档：https://antigravity.google/docs/rules/
+- Antigravity Customization discovery 文档：https://antigravity.google/docs/customization-discovery/
 - rulesync：https://github.com/dyoshikawa/rulesync
 - Ruler：https://github.com/intellectronica/ruler
-- dsh、Antigravity、ZCode、Xcode 条目来自宿主内建文档、安装包解码与二进制符号；无公开文档 URL，证据级别见条目内标注。
+- dsh、ZCode、Xcode 条目来自宿主内建文档、安装包解码与二进制符号；无公开文档 URL，证据级别见条目内标注。
 
-以上文档均为 2026-12-10 至 2026-12-11 抓取或核对；文档改版或宿主升级后重新核对，不把旧结论当现行事实。
+以上文档均为 2026-12-10 至 2026-12-16 抓取或核对；文档改版或宿主升级后重新核对，不把旧结论当现行事实。
