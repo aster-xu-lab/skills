@@ -1,8 +1,8 @@
 ---
 name: desktop-runtime
-description: 实现或排查桌面应用的主进程、preload、IPC 与 Python/其他侧车进程协作，覆盖协议、任务生命周期、取消、崩溃恢复、背压和资源释放；纯页面样式或打包发布使用对应工程 Skill。触发词：Electron IPC、preload、侧车进程、Python worker、桌面进程、取消任务、进程泄漏、主进程崩溃、窗口未响应、白屏、卡死、render-process-gone、崩溃无恢复、desktop runtime、sidecar。
+description: 实现或排查桌面应用的主进程、preload、IPC 与 Python/其他侧车进程协作，覆盖协议、任务生命周期、取消、崩溃恢复、背压和资源释放；纯前端页面样式走 frontend-engineering，打包签名与自动更新走 desktop-release。触发词：Electron IPC、preload、侧车进程、Python worker、桌面进程、取消任务、进程泄漏、主进程崩溃、窗口未响应、白屏、卡死、render-process-gone、崩溃无恢复、desktop runtime、sidecar。
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # 桌面进程与 IPC
@@ -25,6 +25,12 @@ metadata:
 
 ## 交付
 
-报告实际链路、协议/状态变化、验证的进程与环境、取消/重启结果、资源证据和未验证项。打包产物、签名与更新发布使用 `desktop-release`，不把启动脚本成功当作安装完成。
+报告实际链路、协议/状态变化、验证的进程与环境、取消/重启结果、资源证据和未验证项。
+
+## 不适用与不做什么
+
+- 纯界面布局、表单状态、样式或浏览器端交互走 `frontend-engineering`；纯服务端接口或数据库走 `backend-engineering`。
+- 应用打包产物、签名公证、安装验收与自动更新走 `desktop-release`；CI/CD 流水线与灰度晋级走 `ci-cd-delivery`。
+- 不把渲染层或开发脚本启动成功当作打包后主进程或侧车行为验证通过。
 
 本 Skill 为本库自编：从已有桌面集成、异步任务与产物边界经验提炼，2026-10-31；未复制某个业务项目或第三方的进程实现。

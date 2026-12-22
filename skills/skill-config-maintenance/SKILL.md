@@ -1,9 +1,9 @@
 ---
 name: skill-config-maintenance
-description: 审计并安全清理公开分发 Skill 留下的外置配置；默认只读，删除需显式指定文件、备份与确认。仅处理 macOS/Linux `${XDG_CONFIG_HOME:-~/.config}/aster-xu-lab` 或 Windows `%APPDATA%\aster-xu-lab` 下的 Skill 配置，不清理 Skill 管理工具的数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计外置配置时使用；泛化的“看看/顺便清理”不自动触发，未显式调用时不要读取配置目录、不运行脚本，也不绕过审计约定直接读取。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
+description: 审计并安全清理公开分发 Skill 留在 aster-xu-lab 外置配置目录的文件；默认只读，删除需逐文件指定、先归档并确认。不清理管理工具数据库、应用缓存或 dotfiles。仅在用户显式点名或明确要求审计时触发，泛化请求不读取配置或运行脚本。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
 disable-model-invocation: true
 metadata:
-  version: "0.0.7"
+  version: "0.1.0"
 ---
 
 # Skill 外置配置审计与清理
@@ -43,99 +43,9 @@ $ARGUMENTS
 
 ## 流程
 
-> 以下命令以本 Skill 所在目录为工作目录（脚本位于 `scripts/`、注册表位于 `references/`）；通用路径、读写、隐私与删除规则以仓库 `DISTRIBUTION.md` 的“Skill 外置配置约定”为权威，修改时同步。
-
-### 1. 定位
-
-- macOS / Linux：`${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab`
-- Windows：`%APPDATA%\aster-xu-lab`
-
-目录不存在时直接报告“没有配置”，不创建目录。注册表在 `references/config-registry.json`。
-
-### 2. 审计
-
-运行：
-
-```bash
-python3 scripts/audit-configs.py --json
-```
-
-默认不检查安装目录；需要判断孤立残留时，把所用管理工具的安装目录传给 `--installed-root`。需要显式指定路径时：
-
-```bash
-python3 scripts/audit-configs.py --root <配置目录> --installed-root <已安装 Skill 目录> --json
-```
-
-把脚本状态映射为报告标签：
-
-| 脚本状态 | 报告标签 | 处理 |
-| --- | --- | --- |
-| `ok` | 传了 `--installed-root`：已登记且已安装；未传：已登记（未检查安装） | 默认保留；未检查安装时不能据此判断孤立与否 |
-| `orphan` | 孤立候选 | 可能是卸载残留；用户确认后可清理 |
-| `unknown` | 未登记 | 只报告，不自动删除 |
-| `invalid` | JSON 损坏 | 报告；用户决定备份后删除或修复 |
-| `schema-mismatch` | schema 不匹配 | 报告；先确认版本迁移 |
-| `symlink` | 软链 | 报告；不自动删除 |
-
-权限不是 `0600` 时单独提示，不改变文件状态。
-
-### 3. 报告
-
-按文件输出：文件名、状态、权限、原因。汇总总数、孤立数、未登记数、损坏数与权限告警。明确区分“未发现问题”和“没有检查”。
-
-### 4. 清理（仅在用户明确要求时）
-
-1. 让用户逐项选择要删除的文件；不默认全选。
-2. 确认目标文件不在已安装 Skill 的有效配置中；如果是，先说明影响并要求再次确认。
-3. 先归档，再删除：
-
-```bash
-python3 scripts/audit-configs.py \
-  --installed-root <已安装 Skill 目录> \
-  --archive-dir <归档目录> \
-  --delete --file <文件名> --yes
-```
-
-   必须传 `--installed-root`：不传时脚本无法区分孤立配置，会把所有已登记文件按“已安装”拒删；不要为此改用 `--force`。归档目录使用独立目录；同名文件已存在时脚本拒绝移动，不会覆盖旧备份。
-4. 已安装 Skill 的配置需要额外加 `--force`，并在命令前再次向用户确认。
-5. 软链配置不自动删除；提示用户用 dotfiles 管理方式处理。
-6. 删除后复跑审计，输出清理记录与剩余状态。
-
-## 输出格式
-
-```markdown
-## 配置审计
-
-- 配置目录：<路径>
-- 注册表：<路径>
-- 安装目录：<路径或「未检查」>
-- 扫描文件：<N>
-
-| 文件 | 状态 | 权限 | 说明 |
-| --- | --- | --- | --- |
-| <name>.json | 已登记且已安装 / 已登记（未检查安装） / 孤立候选 / 未登记 / JSON 损坏 / schema 不匹配 / 软链 | 600 / 其他 | <原因> |
-
-## 清理记录
-
-| 文件 | 原状态 | 归档位置 |
-| --- | --- | --- |
-| <name>.json | <状态> | <归档路径> |
-
-## 未处理
-
-<未登记、软链、schema 不匹配或用户未选择的文件；没有则写「无」。>
-```
-
-## 配置注册表
-
-`references/config-registry.json` 是公开分发 Skill 的配置清单，字段：
-
-- `file`：配置文件名。
-- `schema_version`：期望版本。
-- `description`：存什么。
-- `reset`：删除后的影响与重新配置方式。
-
-新增公开 Skill 写外置配置时，同步登记；未登记文件会被报告为“未登记”，不会被自动处理。
+1. **定位**：macOS / Linux 为 `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab`，Windows 为 `%APPDATA%\aster-xu-lab`。目录不存在时直接报告“没有配置”，不创建目录。注册表见 `references/config-registry.json`。
+2. **审计与报告**：读取 `references/audit-and-cleanup.md` 的命令与状态映射表，运行 `scripts/audit-configs.py --json`（判断孤立残留时传 `--installed-root`），按其中的输出格式报告文件名、状态、权限与原因，明确区分“未发现问题”和“没有检查”。
+3. **清理（仅在用户明确要求时）**：按 `references/audit-and-cleanup.md` 的清理步骤逐文件确认、先归档再删除，并在删除后复跑审计。
 
 ## 不做什么
 
@@ -147,4 +57,4 @@ python3 scripts/audit-configs.py \
 
 ## 与公开分发的关系
 
-本 Skill 随公开分发提供，供使用已发布 Skill 的用户审计配置。它只读取本机 `aster-xu-lab` 配置目录和注册表，不依赖私有资产库、业务项目或远端服务。
+本 Skill 随公开分发提供，供使用已发布 Skill 的用户审计配置。它只读取本机 `aster-xu-lab` 配置目录和注册表（`references/config-registry.json`），不依赖私有资产库、业务项目或远端服务。

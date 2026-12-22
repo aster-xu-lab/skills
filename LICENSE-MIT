@@ -3,6 +3,7 @@ MIT License
 本许可适用于以下目录及其内容：
 
 - skills/ai-eval-and-cost/
+- skills/ai-review-and-adjudication/
 - skills/backend-engineering/
 - skills/ci-cd-delivery/
 - skills/codebase-quality/
@@ -13,9 +14,13 @@ MIT License
 - skills/desktop-runtime/
 - skills/doc-governance/
 - skills/engineering-writing/
+- skills/frontend-engineering/
+- skills/hexo-blog-post/
 - skills/java-code-review/
 - skills/java-tutor/
 - skills/memory-governance/
+- skills/project-evidence-mining/
+- skills/requirement-delivery-planning/
 - skills/skill-config-maintenance/
 - skills/systematic-debugging/
 

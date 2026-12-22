@@ -2,7 +2,7 @@
 name: backend-engineering
 description: 后端工程通用规范与自适应工作流，覆盖模块与 API/RPC/事件契约设计、数据库与事务、缓存、外部集成、运行时安全、可观测性和故障恢复，以及 Spring 测试和 Spring AI 生产接入。用于设计、实现或审查服务端变更。纯前端页面、组件、状态与样式问题不适用。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、线上故障恢复、Spring AI 生产接入、Spring 测试先行、backend、Spring TDD。
 metadata:
-  version: "0.3.6"
+  version: "0.3.7"
 ---
 
 # 后端工程
@@ -48,7 +48,7 @@ metadata:
 | 需要独立编写单元测试 | `references/roles/test-writer.md` |
 | 公开 API 完成后补 JavaDoc | `references/roles/doc-writer.md` |
 
-不要默认读完所有参考。小改动只读直接相关的一份；常规改动通常再加测试参考；高风险改动只读被风险触及的参考。
+不要默认读完所有参考。小改动只读直接相关的一份；常规改动通常再加测试参考；高风险改动只读被风险触及的参考。高频组合可一次共读以减少轮次：涉及 HTTP/错误响应时并读 `references/api-contracts.md` 与 `references/problem-details.md`；涉及有行为变更的 Spring 测试时并读 `references/testing-delivery.md` 与 `references/spring-test-selection.md`。
 
 需要独立编写单元测试或 JavaDoc 时，读取 `references/roles/` 的简报，由通用子 Agent 执行；宿主有同名原生 Agent 时优先使用。
 

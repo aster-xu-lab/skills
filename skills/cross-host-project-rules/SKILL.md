@@ -2,7 +2,7 @@
 name: cross-host-project-rules
 description: 跨宿主（Claude Code、Cursor、Codex 等）维护 Agent 约定：判定个人全局、组织、单仓库或设备四层归属，区分定义层（正本 + 生成）与能力层（统一安装），并验证实际生效。单宿主单设备、纯文档漂移或个人 Skill 分发不适用。触发词：跨宿主、跨设备、跨端、多 Agent 约定、全局规则、组织规则、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
 metadata:
-  version: "0.2.4"
+  version: "0.2.5"
 ---
 
 # 跨宿主与跨设备的项目约定

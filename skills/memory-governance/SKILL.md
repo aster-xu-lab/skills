@@ -2,7 +2,7 @@
 name: memory-governance
 description: 安全地决定什么该记住、什么该忘记、什么不能记录，以及如何把重复出现的经验升级为规则。用户明确说不需要记忆、只需从文件读取事实或配置时不适用；修改或发布 Skill 内容本身不适用。触发词：记住这个、忘记、更新记忆、检索记忆、沉淀经验、记忆冲突、规则进化、经验升级为规则、memory。
 metadata:
-  version: "0.0.6"
+  version: "0.1.0"
 ---
 
 # 记忆治理
@@ -83,14 +83,9 @@ metadata:
 
 升级前给出：触发信号、证据、置信度、最小落点、验证方式、回滚方式，并获得确认。不要因单个弱信号自动改写 Skill。
 
-## Claude Code 示例（仅适用该宿主）
+## 宿主格式
 
-当目标环境确实使用 Claude Code 项目记忆时，可按其实际目录约定处理，例如 `~/.claude/projects/<project-slug>/memory/`。Codex、Cursor 或其他宿主优先使用该环境提供的记忆机制与写入规则，不复制目录假装已接入：
-
-- 每条记忆一个 Markdown 文件，文件名使用短横线小写
-- 文件头包含 `name`、`description`、`metadata.type`
-- `MEMORY.md` 只放一行索引，不放正文
-- 项目记忆是机器本地的；需要跨设备传播的耐久决策应同时写入仓库文档
+Codex、Cursor 等宿主优先使用该环境提供的记忆机制；需要按 Claude Code 项目记忆目录格式落盘时，再读取 `references/claude-code-example.md`。
 
 ## 不适用
 

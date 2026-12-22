@@ -2,7 +2,7 @@
 name: java-code-review
 description: 审查 Java/Spring 后端代码的正确性、安全、并发、事务、资源与可维护性；用于编写或修改后端代码后、提交前、交付前审查。只审查 Java/Spring 后端代码，不替代运行时验证；单个 diff 或单文件用本 Skill，全库或模块级质量审查走 codebase-quality，已提交历史的窗口或增量回顾走 commit-history-review；纯前端、文档或 SQL 设计审查不适用。触发词：Java 代码审查、Spring review、code review、审查 diff、Java 代码有没有问题、review 我的改动。
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Java/Spring 代码审查
@@ -20,7 +20,7 @@ metadata:
 
 严重度按下表定级；括号里是各审查项常见的级别，最终按实际影响判断。
 
-<!-- 修改时同步 codebase-quality 的 review-rubric.md 严重度表（权威位置） -->
+<!-- 修改时同步 codebase-quality 的 review-rubric.md（权威位置）与 commit-history-review 的 state-and-output.md -->
 
 | 级别 | 含义 |
 | --- | --- |

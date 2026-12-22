@@ -2,7 +2,7 @@
 name: codebase-quality
 description: 全库或模块级的代码质量审查、重复逻辑判断、边界拆分与分步重构。审查时只读并给出证据；明确授权重构时在指定范围内实施，保留验证基线。适用于整个仓库或多个模块；单个 diff、单文件审查、具体 bug 修复与纯格式化走 java-code-review 或宿主代码审查。触发词：全面review、代码质量审查、代码库审查、复用、重复代码、模块拆分、架构审查、codebase audit。
 metadata:
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # 代码库质量审查与安全重构
@@ -62,7 +62,7 @@ $ARGUMENTS
 
 读取 `references/boundary-and-reuse.md`，输出重构候选：收益 / 风险 / 影响面 / 验证方式。
 
-技术栈相关判断：读取 `references/profiles/` 中匹配的文件；没有匹配文件时按通用判据并结合步骤 0 探测到的项目约定。
+技术栈相关判断：读取 `references/profiles/` 中匹配的文件（当前已内置 `references/profiles/electron-vue.md`）；没有匹配文件时按通用判据并结合步骤 0 探测到的项目约定。
 
 ### 步骤 4：按授权分批重构
 

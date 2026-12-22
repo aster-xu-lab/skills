@@ -84,7 +84,7 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 ## 许可证
 
-除 `hexo-blog-post` 外，本仓库的 Skill 均以 [MIT 许可](LICENSE-MIT) 发布。`hexo-blog-post` 尚未指定开放源代码许可证，公开可读不代表授权第三方再分发。
+本仓库全部已发布 Skill 均以 [MIT 许可](LICENSE-MIT) 发布。
 
 ## 验证边界
 

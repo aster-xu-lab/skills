@@ -1,8 +1,8 @@
 ---
 name: hexo-blog-post
-description: 将当前项目或对话中的经验、技术分析和复盘整理成 Hexo 博客文章，支持文章草稿、构建预览与按授权发布；先定位目标站点并读取其 AGENTS.md 与配置，不硬编码具体站点规则。触发词：写博客、发到我的博客、Hexo 博客、blog post
+description: 将当前项目或对话中的经验、技术分析和复盘整理成 Hexo 博客文章，支持草稿、构建预览与按授权发布；先定位目标站点并读其 AGENTS.md。工程设计文档走 engineering-writing，不适用非 Hexo 博客或项目内部文档治理。触发词：写博客、发到我的博客、Hexo 博客、blog post
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Hexo 博客投稿入口
@@ -19,8 +19,12 @@ metadata:
 
 写前配图判断、外部研究或主笔/审校交接时读取 `references/research-and-visuals.md`。它提供配图清单、证据表与第三方能力选择，不重复本站格式或发布时间规则。站点已固定的配图方案与已有工具优先；读取第三方入口不代表已安装、已生成或获准上传。
 
-需要独立主笔或审校视角时，按 `references/roles/` 的简报委派：主笔只写指定草稿，审校只读并输出可定位意见；宿主有同名原生 Agent 时优先使用。
+需要独立主笔或审校视角时，按 `references/roles/` 的简报委派（`references/roles/technical-blog-writer.md` 负责只写指定草稿，`references/roles/blog-editor.md` 负责只读并输出可定位意见）；宿主有同名原生 Agent 时优先使用。
 
 站点定位、配置字段、询问与写回规则见 `references/configuration.md`。配置放在用户级目录，不写入 Skill 安装目录。
 
-工程设计文档、RFC、ADR、复盘、runbook 等工程文档不走本入口，使用 `engineering-writing`。
+## 不适用与不做什么
+
+- 工程设计文档、RFC、ADR、事故复盘、runbook 等内部工程文档不走本入口，使用 `engineering-writing`；多文档漂移治理走 `doc-governance`。
+- 履历或项目经历取证走 `project-evidence-mining`。
+- 未获发布授权时不自动提交源码、上传图床或部署公网；站点不存在时不自行创建或克隆博客。
