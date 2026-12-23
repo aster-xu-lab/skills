@@ -7,17 +7,15 @@
 | 宿主 | 实际在用 | 生效范围 | 用户级入口 | 组织层入口 | 项目约定入口 | 规则目录 | 项目 Skill 可见 | 用户级 Skill | 设备 | 验证级别 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Claude Code | 是 / 否 | 个人全局 / 组织 / 项目 / 设备 | `~/.claude/CLAUDE.md` | managed 策略（单宿主） | `CLAUDE.md`，或 `AGENTS.md`（v2.1.277+ 默认回退，见宿主参考） | `.claude/rules/` | 是 / 否 / 未验证 | `~/.claude/skills/` | macOS / Windows | 可读 / 被发现 / 被调用 / 待确认 |
-| Cursor | 是 / 否 | 同上 | 应用内 User Rules（无公开文件路径） | — | `AGENTS.md`（根与子目录合并） | `.cursor/rules/*.mdc` | 是 / 否 / 未验证 | `~/.cursor/skills/`、`~/.agents/skills/` | | |
 | Codex | 是 / 否 | 同上 | `$CODEX_HOME/AGENTS.md` | — | `AGENTS.md`（逐层合并） | — | 是 / 否 / 未验证 | `$CODEX_HOME/skills/` | | |
 | DeepSeek Harness | 是 / 否 | 同上 | `$DSH_HOME/AGENTS.md`、`$DSH_AGENTS_HOME/AGENTS.md` | — | `AGENTS.md`、`CLAUDE.md`（项目根到 cwd） | — | 是 / 否 / 未验证 | `$DSH_HOME/skills/`、`$DSH_AGENTS_HOME/skills/` | | |
 | Antigravity | 是 / 否 | 同上 | `~/.gemini/AGENTS.md`（standalone，无需 frontmatter；另有 `GEMINI.md` 同路径、`~/.gemini/config/AGENTS.md` / `GEMINI.md` 与 modular `~/.gemini/config/rules/*.md`） | — | `GEMINI.md` 或 `AGENTS.md`（目录级） | `.agents/rules/*.md`（文档，未单测） | 是 / 否 / 未验证 | `~/.gemini/config/skills/` | | |
 | ZCode | 是 / 否 | 同上 | `~/.zcode/AGENTS.md` | — | `<workspace>/AGENTS.md` | — | 是 / 否 / 未验证 | `~/.zcode/skills/`、`~/.agents/skills/` | | |
 | Xcode | 是 / 否 | 同上 | 无通用全局指令文件 | — | 项目 `AGENTS.md` | — | 导入插件 Skill | 导入其它宿主 | | |
-| Grok Build | 是 / 否 | 同上 | `~/.grok/rules`（Terminal UI） | — | `.cursor/rules` 或 `AGENTS.md` | `.grok/rules/`、`.cursor/rules/` | 是 / 否 / 未验证 | `~/.grok/skills/`、`~/.agents/skills/` | | |
 
 只填项目实际使用的宿主。「理论上支持」不算在用；不确定时标「待确认」，不默认纳入，也不默认「没有」。
 
-「项目 Skill 可见」按该宿主实际扫描的目录判定：兼容读取是单向的（Cursor 读 `.claude/skills`，不代表 Claude Code 读 `.cursor/skills`）；项目级 `.agents/skills/` 覆盖面最广，但 Claude 仍需 `.claude/skills`。具体路径与证据级别见 `hosts.md`。
+「项目 Skill 可见」按该宿主实际扫描的目录判定：兼容读取通常是单向的（某宿主兼容读另一宿主目录，不代表反向同样可读）；项目级 `.agents/skills/` 覆盖面最广，但 Claude 仍需 `.claude/skills`。具体路径与证据级别见 `hosts.md`。
 
 ## 二、能力层清单
 

@@ -2,7 +2,7 @@
 
 用于步骤 3 与流程 A。本表是**核对线索，不是规则**：发现路径与字段会随版本变化，执行前按当前宿主实际行为复核。
 
-核对日期：2026-12-16（Antigravity 2.41.1 全局规则实测；其余条目为 2026-12-11）。证据级别：**[实测]** 本机导出模型可见 prompt、解码安装包、读取宿主内建文档或观察实际目录；**[文档]** 厂商官方文档；**[推断]** 二进制字符串或代码符号，未运行验证。证据不足的单元格保留「待确认」，不写推断为结论。
+核对日期：2026-12-23（移除 Cursor；Antigravity 2.41.1 全局规则为 2026-12-16 实测，其余条目为 2026-12-11）。证据级别：**[实测]** 本机导出模型可见 prompt、解码安装包、读取宿主内建文档或观察实际目录；**[文档]** 厂商官方文档；**[推断]** 二进制字符串或代码符号，未运行验证。证据不足的单元格保留「待确认」，不写推断为结论。
 
 ## 列含义
 
@@ -15,7 +15,7 @@
 | 用户级 Skill | 全局 Skill 的发现目录 |
 | 验证状态 | 实测 / 文档 / 推断 / 待确认，按最高证据级别填 |
 
-## 总表（2026-12-16 核对 Antigravity，其余 2026-12-11）
+## 总表（2026-12-23 移除 Cursor；Antigravity 为 2026-12-16，其余 2026-12-11）
 
 | 宿主 | 用户级入口 | 项目约定入口 | 能否读项目根之上 | 项目 Skill | 用户级 Skill | 验证状态 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,6 @@
 | Antigravity 2.41.1 | `~/.gemini/AGENTS.md`（standalone，无需 frontmatter；另支持 `~/.gemini/GEMINI.md`、`~/.gemini/config/AGENTS.md`、`~/.gemini/config/GEMINI.md` 与 modular `~/.gemini/config/rules/*.md`） | cwd → repo 根逐层 `GEMINI.md` 或 `AGENTS.md`，整目录生效、去重 | 不能（repo 根为界） | `.agents/skills/`（cwd → repo 根每层） | `~/.gemini/config/skills/` | 实测（全局规则） |
 | ZCode 4.1.2 | `~/.zcode/AGENTS.md`（`/init` 明示不写用户默认） | `<workspace>/AGENTS.md` | 待确认，证据指向 workspace 根为界 | `<ws>/.zcode/skills`、`<ws>/.agents/skills` | `~/.zcode/skills`、`~/.agents/skills` | 推断（安装包符号）+ 文档 |
 | Xcode 27.2 | 无通用全局指令文件；集成 Codex/Claude Code/Gemini 会话时各用其全局配置 | 项目 `AGENTS.md`（`/init` 生成，已存在则跳过） | 待确认 | Xcode 插件内的 `skills/` | 插件市场 / 导入其它宿主用户级 Skill | 推断（二进制字符串） |
-| Cursor / Grok Build | Cursor User Rules 在应用内（无公开文件路径）；Grok 另读 `~/.grok/rules` 等 | `.cursor/rules/*.mdc`；根与子目录 `AGENTS.md` 合并、子目录优先 | 待确认（Grok Terminal UI 以含 `.git` 目录为项目根） | `.cursor/skills`、`.agents/skills`；Grok 另有 `.grok/skills` | `~/.cursor/skills`、`~/.agents/skills`；Grok 另有 `~/.grok/skills` | 文档 + 本机观察 |
 
 ## Claude Code（2026-12-10 文档核对，2026-12-11 复核 2.1.337）
 
@@ -84,24 +83,15 @@
 - 待确认：「Xcode skills directory」的固定默认路径（二进制只暴露设置项名称与插件模型）、是否存在全局规则文件入口。
 - 结论：Xcode 不读通用项目 Skill 目录，而是**导入**其它宿主或插件市场的 Skill 再下发；把它当「消费方」而不是「约定入口宿主」。
 
-## Cursor / Grok Build（2026-12-10 文档，2026-12-11 本机观察）
-
-- Cursor 项目约定：`.cursor/rules/` 只认 `.mdc` 且需 description、globs、alwaysApply frontmatter；项目根与子目录 `AGENTS.md` 合并，子目录优先。
-- Cursor User Rules：在应用内 Customize → Rules，无公开文件路径，属账号/应用内部存储，不是仓库文件；盘点时只能记「应用内设置」。
-- Cursor Skill：项目 `.cursor/skills`、`.agents/skills`；用户 `~/.cursor/skills`、`~/.agents/skills`；兼容读 `.claude/skills` 与 `.codex/skills`，兼容为单向。
-- Grok Build 文档口径：Project Rules 用 `.cursor/rules`；Terminal UI 读 `.grok/rules/*.md`、`.cursor/rules/*.md`、`.claude/rules/*.md` 全文，项目根为含 `.git` 目录；Skill 分两套（Agents Window：`.agents/skills`、`.cursor/skills` 与 `~/.agents/skills`、`~/.cursor/skills`；Terminal UI：`.grok/skills`、`~/.grok/skills`、`~/.agents/skills`）；subagent 分别 `.cursor/agents`/`~/.cursor/agents` 与 `.grok/agents`/`~/.grok/agents`。`~/.agents/skills` 是两界面唯一共读目录。
-- 本机观察：`~/.cursor` 下有用户 Skill 目录、内建 Skill 目录与 agent 状态；`~/.grok` 下有主机数据与按账号缓存的技能清单，但未见独立 Grok Build 应用包；Grok 主机进程由 Cursor 应用内的运行时代码启动。
-- 待确认：Cursor 是否读项目根之上；Grok Build 是否已独立发布、两者安装边界。
-
 ## 横切差异（决定「一套全局定义」能否成立）
 
 | 维度 | 差异 |
 | --- | --- |
-| 指令继承范围 | Claude 能读 cwd 以上全部；dsh、Antigravity 到项目/repo 根；Codex、ZCode 到 Git/workspace 根；Cursor 根加子目录 |
+| 指令继承范围 | Claude 能读 cwd 以上全部；dsh、Antigravity 到项目/repo 根；Codex、ZCode 到 Git/workspace 根 |
 | 大小限制 | Codex 32 KiB 合计；dsh 用户级 64 KiB、源 1 MiB；Antigravity 单文件 24 KB 且规则总预算 20K token；Claude 未设硬上限，靠分层 |
 | CLAUDE.md | 只有 Claude Code 与 dsh 读；其余宿主不认，不能当跨宿主入口 |
-| 共享 Skill 目录 | 项目级 `.agents/skills` 覆盖面最广（dsh、ZCode、Antigravity、Grok Agents Window、Cursor 单向）；Claude 需 `.claude/skills`；Codex 文档口径为 `.agents/skills` |
-| 用户级共读目录 | 只有 `~/.agents/skills` 被 dsh、ZCode、Grok Terminal UI 共同读取；Claude、Codex、Antigravity 各用私有目录，组织不了单一全局目录 |
+| 共享 Skill 目录 | 项目级 `.agents/skills` 覆盖面最广（dsh、ZCode、Antigravity、Codex 文档口径）；Claude 需 `.claude/skills` |
+| 用户级共读目录 | 只有 `~/.agents/skills` 被 dsh、ZCode 共同读取；Claude、Codex、Antigravity 各用私有目录，组织不了单一全局目录 |
 | 合并方式 | Codex 把用户级与项目文档合并进同一指令块；dsh 对重复内容只渲染一次；Antigravity 规则去重 |
 
 ## 结论
@@ -114,10 +104,8 @@
 
 | 项 | 现状 | 核对方法 |
 | --- | --- | --- |
-| Cursor 是否读项目根之上的 AGENTS.md | 文档未覆盖 | 在仓库子目录建会话，观察上级 AGENTS.md 是否生效 |
 | Xcode skills 固定默认路径 | 二进制只暴露设置项名称 | 在 Xcode 设置与插件目录中实际配置一次并观察落点 |
 | ZCode workspace 根之上与扫描层级 | 仅符号证据 | 在仓库内建 Skill 后观察目录刷新 |
-| Grok Build 独立安装形态 | 未见独立应用包 | 确认官方安装方式与本机进程来源 |
 | Antigravity 项目级 `.agents/rules/*.md` | 官方文档列明，本机未单测 | 在仓库放一条带 frontmatter 的规则，开新会话观察是否生效 |
 | rulesync、Ruler 是否支持用户级输出 | 未核对 | 读项目文档与 CLI 参数 |
 
@@ -138,8 +126,6 @@
 ## 来源
 
 - Claude Code memory 文档：https://code.claude.com/docs/en/memory
-- Cursor Rules 文档：https://cursor.com/docs/rules（2026-12-11 访问时重定向到 docs.grok.com，与 Grok Build 同族）
-- Cursor Skills 文档：https://cursor.com/docs/skills
 - Codex AGENTS.md 文档：https://learn.chatgpt.com/docs/agent-configuration/agents-md
 - Codex Skills 文档：https://learn.chatgpt.com/docs/build-skills
 - Antigravity Rules 文档：https://antigravity.google/docs/rules/
