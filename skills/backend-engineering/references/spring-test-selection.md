@@ -46,6 +46,8 @@ void cancel_rejects_shipped_order_without_releasing_stock() {
 
 核对 Surefire/Failsafe 或 Gradle task 的 include/exclude、profile 与实际测试数。Maven 常见单测在 `test`、Failsafe 集测在 `integration-test`/`verify`，只有项目真实绑定时才成立；零测试、skip 或只编译不可报告测试通过。
 
+Gradle 构建缓存（`FROM-CACHE` / `UP-TO-DATE`）叠加 `@Testcontainers(disabledWithoutDocker = true)` 时，Docker 不可用可能跳过集测却让构建成功并把跳过结果写入缓存。对必选集成测试，先确认 Docker 可用，必要时禁用构建缓存（如 `--no-build-cache` 并清理该任务输出）重跑，再核对本次生成的 JUnit XML 报告，明确区分 required skips（任一即判未通过）与项目允许的 optional skips。（来源：ECC `springboot-verification` 2026-12-24 巡检吸收）
+
 JaCoCo `report` 生成报告，`check` 或项目等价任务才执行覆盖门禁；阈值来自项目约定。记录目标类/分支覆盖和关键行为断言。针对小步红绿复测，保留同一命令及目标断言结果。
 
 方法参考：ECC [springboot-tdd](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-tdd/SKILL.md)、[springboot-verification](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-verification/SKILL.md)，commit `b38be6a7f6350964d59328b52f0624e1d1d552d1`，2026-10-31 中文重写；修正测试类型、发现和覆盖门禁的边界，未移植上游构建配置。

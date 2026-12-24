@@ -2,7 +2,7 @@
 name: ci-cd-delivery
 description: 设计、审查或排查 CI/CD 交付流水线，覆盖质量门禁、测试分层、制品晋级、灰度回滚、发布证据及流水线未触发或跳过。适用于 Java/Spring 与桌面产物；不替代目标项目配置、运维、桌面签名打包细节（走 desktop-release）或 CI 失败根因调试（走 systematic-debugging）。触发词：CI/CD、Jenkinsfile、Jenkins pipeline、流水线、流水线没跑、质量门禁、制品、灰度、回滚、ci pipeline、delivery pipeline。
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # CI/CD 交付流水线
