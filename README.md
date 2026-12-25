@@ -84,7 +84,7 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 ## 许可证
 
-本仓库全部已发布 Skill 均以 [MIT 许可](LICENSE-MIT) 发布。
+本仓库以 [MIT 许可](LICENSE) 发布。
 
 ## 验证边界
 
