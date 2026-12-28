@@ -2,7 +2,7 @@
 name: backend-engineering
 description: 后端工程通用规范与自适应工作流，覆盖模块与 API/RPC/事件契约设计、数据库与事务、缓存、外部集成、运行时安全、可观测性和故障恢复，以及 Spring 测试和 Spring AI 生产接入。用于设计、实现或审查服务端变更。纯前端页面、组件、状态与样式问题不适用。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、线上故障恢复、Spring AI 生产接入、Spring 测试先行、backend、Spring TDD。
 metadata:
-  version: "0.3.8"
+  version: "0.3.9"
 ---
 
 # 后端工程
@@ -11,7 +11,7 @@ metadata:
 
 ## 工作流
 
-1. 定位请求入口、规则归属模块、数据/配置真值、必须保持的不变量、信任边界和失败模式。
+1. 定位请求入口、规则归属模块和数据/配置真值，并明确必须保持的不变量、信任边界和失败模式。
 2. 明确输入输出、边界校验、鉴权、错误语义、幂等性、兼容性和运行时期望。
 3. 选择能保持模块边界与数据正确性的最小方案；复杂改动先形成可确认的计划。
 4. 复用项目既有模式，实现一个可测试的垂直切片。
@@ -43,7 +43,7 @@ metadata:
 | Spring AI 模型、检索、工具调用的生产接入与安全验收 | `references/spring-ai-production.md` |
 | 新增/修改 Spring Boot 接口、CRUD、分页、导出 | `references/springboot-generation.md` |
 | Spring 测试先行、单元/切片/真实数据库测试、测试发现与覆盖率 | `references/spring-test-selection.md` |
-| 慢请求、吞吐下降、GC/线程池/数据库/RPC/消息积压 | `references/performance-diagnosis.md` |
+| 慢请求、吞吐下降、GC/线程池/数据库/RPC 瓶颈或消息积压 | `references/performance-diagnosis.md` |
 | 有实际行为的变更 | `references/testing-delivery.md` |
 | 需要独立编写单元测试 | `references/roles/test-writer.md` |
 | 公开 API 完成后补 JavaDoc | `references/roles/doc-writer.md` |
@@ -65,6 +65,6 @@ metadata:
 - 对外契约与持久化模型分离；Controller / RPC provider 保持薄，只做协议转换、校验、鉴权和响应映射。（来源：分层架构通用约定）
 - 事务边界围绕一个业务一致性单元，而不是 Controller 或工具方法边界。（来源：Spring 事务语义）
 - 远端调用必须有明确超时；只对瞬时且幂等的操作重试，避免多层叠加重试。（来源：分布式调用通用实践）
-- 密钥、令牌、个人数据不得进入源码、日志、错误、测试夹具或报告。（来源：`references/runtime-security-observability.md`）
+- 密钥、令牌、个人数据不得进入源码、日志、错误响应/错误信息、测试夹具或报告。（来源：`references/runtime-security-observability.md`）
 - 兼容性、性能或“恰好一次”等结论，没有证据支持时不得写成已确认。（来源：诚实汇报原则）
 - 行为变更必须能对应到验证证据；无法执行时标注 `blocked`，已执行但存在非阻断缺口时标注 `verified_with_risk`，不得把未完成验证写成通过。（来源：`references/testing-delivery.md` 结果状态）
