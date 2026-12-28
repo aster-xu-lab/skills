@@ -2,7 +2,7 @@
 name: cross-host-project-rules
 description: 跨宿主（Claude Code、Codex、Antigravity 等）维护 Agent 约定：判定个人全局、组织、单仓库或设备四层归属，区分定义层（正本 + 生成）与能力层（统一安装），并验证实际生效。单宿主单设备、纯文档漂移或个人 Skill 分发不适用。触发词：跨宿主、跨设备、跨端、多 Agent 约定、全局规则、组织规则、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
 ---
 
 # 跨宿主与跨设备的项目约定
@@ -95,6 +95,7 @@ $ARGUMENTS
 2. 缺失入口的规则补登记，不复制正文。
 3. 同一能力的正本只留一份；需要宿主特化时在适配层写，不改正本。
 4. 只读审计时到此交付；已授权修改时先报告范围再动手。
+5. 项目文档按「仓内标准共享入口 + 实际维护的适配格式」描述，不绑定开发者个人使用的宿主清单；单仓库退场某个宿主适配时，按 `references/layering.md` 的「单仓库退场宿主清单」收尾。（来源：2026-12-28 单仓库去 Claude/Cursor 改造与用户纠偏）
 
 ### 步骤 4：逐宿主验证
 
