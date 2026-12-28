@@ -2,7 +2,7 @@
 name: cross-host-project-rules
 description: 跨宿主（Claude Code、Codex、Antigravity 等）维护 Agent 约定：判定个人全局、组织、单仓库或设备四层归属，区分定义层（正本 + 生成）与能力层（统一安装），并验证实际生效。单宿主单设备、纯文档漂移或个人 Skill 分发不适用。触发词：跨宿主、跨设备、跨端、多 Agent 约定、全局规则、组织规则、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
 metadata:
-  version: "0.3.2"
+  version: "0.3.4"
 ---
 
 # 跨宿主与跨设备的项目约定
@@ -26,7 +26,7 @@ $ARGUMENTS
 | 任务特征 | 走哪条线 | 先读 |
 | --- | --- | --- |
 | 问全局规则、组织规则、多个产品或多台机器怎么统一 | A 个人全局与组织层 | `references/global-and-capability-layers.md` |
-| 问某一个仓库里多个宿主的规则怎么写、怎么迁移 | B 单仓库项目 | 本文件流程 B，按需读 `references/layering.md` |
+| 问某一个仓库里多个宿主的规则怎么写、怎么迁移 | B 单仓库项目 | 本文件流程 B，按需读 `references/layering.md`；涉及项目 Skill / 对外产出 Skill 目录隔离或命名冲突时，同时读 `references/global-and-capability-layers.md` 的「能力层」 |
 | 两者都有（先全局后项目，或反之） | C | 先 A 后 B，共用一张覆盖矩阵与一次留痕 |
 
 判定不清时按 B 处理，并在收尾说明理由。涉及「停用/增减宿主」或同时可能命中个人全局正本与当前仓库的变更时，落盘前先明确作用范围（个人全局正本 / 当前仓库与资产 / 其它仓库），不凭猜测只改其中一层并静默跳过另一层。分支只决定读哪个参考，不改变硬规则。
@@ -87,7 +87,7 @@ $ARGUMENTS
 
 ### 步骤 2：判定归属层
 
-读 `references/layering.md` 的判定表，把每条规则标为个人全局 / 组织 / 单仓库项目 / 设备，并写出理由。有争议的条目先标记待确认，不强行归类。
+读 `references/layering.md` 的判定表，把每条规则标为个人全局 / 组织 / 单仓库项目 / 设备，并写出理由；涉及项目 Skill 与对外产出 Skill 目录布局或命名隔离时，同步核对 `references/global-and-capability-layers.md` 的「能力层」一节。有争议的条目先标记待确认，不强行归类。
 
 ### 步骤 3：最小改动落地
 
