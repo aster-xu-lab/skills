@@ -2,7 +2,7 @@
 name: hexo-blog-post
 description: 将当前项目或对话中的经验、技术分析和复盘整理成 Hexo 博客文章，支持草稿、构建预览与按授权发布；先定位目标站点并读其 AGENTS.md。工程设计文档走 engineering-writing，不适用非 Hexo 博客或项目内部文档治理。触发词：写博客、发到我的博客、Hexo 博客、blog post
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Hexo 博客投稿入口
