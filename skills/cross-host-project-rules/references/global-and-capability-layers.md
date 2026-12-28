@@ -23,9 +23,15 @@
 - **正本位置**：优先沿用使用者已有位置（dotfiles、资产库、笔记库），其次由用户明确指定；都没有才建议一个默认目录并询问一次。正文用 `<source_root>` 占位符，绝对路径只进本机留痕或配置指针。
 - **位置指针**：本流程不默认在 `~/.config/aster-xu-lab/` 下新建规则正本目录；仅当某个独立工具或公开 Skill 确实需要跨会话缓存路径指针且经用户确认时，才按 DISTRIBUTION 的外置配置约定保存（macOS/Linux `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab/<skill-name>.json`，Windows `%APPDATA%\aster-xu-lab\<skill-name>.json`），并在 `skill-config-maintenance` 的 `config-registry.json` 登记 `file`、`schema_version`、`description` 与 `reset`；该文件只存指针，不存规则正文。
 - **个人全局**：一份 `global.md`，生成到各宿主用户级入口；头部记录源路径、内容哈希、生成日期与 `current_org`；不手改生成物。
-- **组织**：按组织一份 `org-<name>.md`，标 `status: current | historical`；本机保存，不进 git，不逐仓复制。用户级入口只写「当前组织 + 组织文件路径 + 适用条件」。
+- **组织**：按组织一份 `org-<name>.md`，标 `status: current | historical`；本机保存，不进业务仓与远端 Git，不逐仓复制。用户级入口只写「当前组织 + 组织文件路径 + 适用条件」。
 - **项目层**：项目根 `AGENTS.md` 是唯一权威；宿主专属机制放适配文件，只写指针与差异。
 - **校验**：生成脚本比对哈希并返回非零；入口指针的适用条件、历史组织文件的处理要能被复查。
+- **本机正本历史与 diff（双路线降级）**：
+  - 契约：`<source_root>` 中的 `global.md` 与 `org-<name>.md` 须具备本机前后 diff 与回滚能力，不能只依赖覆写宿主入口前的临时备份；含组织或个人隐私的正本不得推送到业务仓或未经授权的外部远端。
+  - 三档探测与一次确认：
+    1. 沿用既有版本机制（如私有 dotfiles、带历史版本的笔记库）：不新建嵌套 `.git`，仅提醒勿外推组织文件；
+    2. 检测到 `git` 可用且目录未纳入版本控制：推荐纯本机无远端 Git 仓（`.gitignore` 忽略临时 `backup/`、`pre-push` 钩子永久返回非零禁推、校验脚本检查无 `remote`），落盘前向用户确认一次；
+    3. 未检测到 `git` 或用户明确拒绝 `.git`：降级为按内容哈希留存 `global.md` 与 `org-<name>.md` 的时间戳快照，配合生成脚本同语言的内置 diff（如 Python `difflib`）比对，零额外外部依赖。
 
 ### 组织层怎么生效
 
