@@ -1,6 +1,6 @@
 # 建表标准模板
 
-以下为 MySQL 新表示例，主键及关联字段均用有符号 bigint；宿主使用 unsigned、UUID 或其他策略时同步调整关联类型。已有表使用增量 migration，不套用新表模板。默认不生成 DROP，不关闭外键检查。（来源：2026-10-26 资产治理评审；MySQL DDL 语义）
+以下为 MySQL 新表示例，主键及关联字段均用有符号 bigint；宿主使用 unsigned、UUID 或其他策略时同步调整关联类型。已有表使用增量 migration，不套用新表模板。默认不生成 DROP，不关闭外键检查。
 
 ## 业务表模板
 
@@ -9,7 +9,6 @@ CREATE TABLE `{前缀}xxx` (
   `id`          bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
 
   -- ===== 业务字段 =====
-
 
   -- ===== 通用字段 =====
   `deleted`     tinyint(1)  NOT NULL DEFAULT '0'                 COMMENT '是否删除（0-未删除、1-已删除）',

@@ -2,7 +2,7 @@
 name: systematic-debugging
 description: 对测试失败、构建中断、运行时异常、偶发回归、跨组件配置异常做系统化调试与故障恢复，沿实际路径定位偏差并用探针区分假设。同时存在英文 debugging-and-error-recovery 时优先本 Skill。纯审查、已知根因的指定修改、需求澄清与一般询问不适用。触发词：排查报错、为什么失败、测试失败、构建失败、以前能用、故障复现、根因定位、报错是什么情况、怎么排查、偶现、debugging、root cause。
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # 系统化调试

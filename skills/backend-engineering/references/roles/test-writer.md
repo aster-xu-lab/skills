@@ -33,4 +33,4 @@
 
 生成完整测试文件，顶部一行说明覆盖范围；运行测试并报告实际测试数与跳过情况，无法运行时说明原因。测试发现与覆盖门禁按 [测试选择参考](../spring-test-selection.md#测试发现与覆盖率) 核对，零测试、skip 或只编译不可报告测试通过。
 
-（来源：2026-10-26 资产治理评审与通用单元测试原则；方法参考 ECC `springboot-tdd` / `springboot-verification`，固定版本见第三方来源登记，未复制正文）
+（方法参考 ECC `springboot-tdd` / `springboot-verification`，固定版本见第三方来源登记，未复制正文）

@@ -41,5 +41,3 @@
 - 纯解释、文档任务、前端任务与表结构设计。
 - 未使用 MyBatis 系的 JPA 项目，不直接套用 Mapper 模板。
 - 已有表生成全链路使用外部生成能力，本参考不抢占该流程。
-
-（来源：`springboot-backend-generator` 个人快照的生成流程与特殊场景，2026-11-30 融合进本 Skill；分层、事务、MyBatis 与验证判断以 `java-spring.md` 为准）

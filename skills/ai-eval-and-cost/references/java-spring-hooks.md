@@ -59,5 +59,3 @@
 - 降级开关读取失败时默认放开，放大风险。
 - 评测脚本依赖本地模型或缓存，CI 中结果不可复现。
 - 把 Spring AI 的默认重试与业务重试叠加，放大故障。
-
-（来源：Spring AI / LangChain4j 的通用接入结构；本库 `ai-observability` 与 `multi-tenancy` 的边界；具体 API 以目标项目版本为准）

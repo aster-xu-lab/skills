@@ -73,6 +73,4 @@
 
 具体插件、域名、提交入口和验证命令以站点 `AGENTS.md` 与配置为准，不写入本 Skill。SEO 检查不等于收录成功，也不承诺排名。
 
-（来源：2026-11-30 从博客发布流程提炼；站点 SEO 与收录检查的通用顺序）
-
 来源：[Content Research Writer](https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md) 的提纲/引用方法（中文自编交接表，未复制正文）；[Baoyu Skills](https://github.com/jimliu/baoyu-skills/tree/1567581c26ec29f4216c6e6835415bf30343b0e3/skills) 作为外部执行能力。核对日期：2026-10-31。
