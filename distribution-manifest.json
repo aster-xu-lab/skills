@@ -24,7 +24,7 @@
     "skill:systematic-debugging"
   ],
   "source_files": {
-    "skills/hexo-blog-post/SKILL.md": "ef71d9b4b90e8e6ae29220769b1fa6f7239981ecf7a58c712d6dc1db625a3cb9",
+    "skills/hexo-blog-post/SKILL.md": "9c69fa9640c3a02125d43e504977f7b206d3f3e4ab498fa3ac6cb50cb0991326",
     "skills/hexo-blog-post/references/research-and-visuals.md": "84893605d52f6c74d6a3bb4d9159ef0823e50fae76250faca37812f84c1799b3",
     "skills/codebase-quality/SKILL.md": "ae0a39bb6fcc5079f9ce1c73790b2fd5851787fc45cd840372e3353ef0867524",
     "skills/codebase-quality/references/boundary-and-reuse.md": "3933112a09bc029b128b92ba66c825db73989745a674c998874774c4b707910c",
@@ -37,8 +37,8 @@
     "skills/doc-governance/references/checks.md": "2b1d17f8c90fe923eaa2b9971a7700ba006786528379a71b9bdb185f5aa652a1",
     "skills/hexo-blog-post/references/configuration.md": "1702d69406bbf35a73b3f37d70e6f48e91edec51e05f92875c75ce83df8e0dca",
     "skills/codebase-quality/references/roles/auditor.md": "6f89958c7449ac5a529f2d4a9cc400fdaf180ef214607dc3afa8ec0fe0868e46",
-    "skills/hexo-blog-post/references/roles/blog-editor.md": "ff6e503e71e65de123f7beaaf5daadb8c03f7a959430c27ad9b7f9f1f3460e83",
-    "skills/hexo-blog-post/references/roles/technical-blog-writer.md": "9baf4a8ed1c43fbbe57ff5b2b8f6b5fd9f49dc61f3cac0b30dae40f6fb82160f",
+    "skills/hexo-blog-post/references/roles/blog-editor.md": "4b433466790fd785ae2e68f1eb463ed6fabd5332457d5433ae731cdac02e76b0",
+    "skills/hexo-blog-post/references/roles/technical-blog-writer.md": "b9e023e5bc778fea8b9c57677fdc3830670e20e7f76b52fc6a5a47b3cabf4f3f",
     "skills/commit-history-review/SKILL.md": "7af7647268620fdb27a335deca019e5a5047d5771b9f6f28f801251ec926a65b",
     "skills/commit-history-review/references/review-axes.md": "5e9fde30eac6346cffea005360d7ebcb85fd72b1643d5bedddc39294f34937eb",
     "skills/commit-history-review/references/state-and-output.md": "0fe4681158dc9ac280cd2fff471fa1d21807db3ef579c63a119e77912c19bcd1",
@@ -123,7 +123,7 @@
     "skills/skill-config-maintenance/references/audit-and-cleanup.md": "fda834c76439b1045dc7a0d65e8a4114054849b480bf49a1f1fb8266e089f6a4"
   },
   "files": {
-    "skills/hexo-blog-post/SKILL.md": "ef71d9b4b90e8e6ae29220769b1fa6f7239981ecf7a58c712d6dc1db625a3cb9",
+    "skills/hexo-blog-post/SKILL.md": "9c69fa9640c3a02125d43e504977f7b206d3f3e4ab498fa3ac6cb50cb0991326",
     "skills/hexo-blog-post/references/research-and-visuals.md": "b55a72d437a2fa580471a589c45644a5ea83c7483894f355da8179023458bcea",
     "skills/codebase-quality/SKILL.md": "7a91f8c0f836157f5773db2fc6256e9242572a79f03c973a05c0c5d06d4b15e2",
     "skills/codebase-quality/references/boundary-and-reuse.md": "3933112a09bc029b128b92ba66c825db73989745a674c998874774c4b707910c",
@@ -136,8 +136,8 @@
     "skills/doc-governance/references/checks.md": "2b1d17f8c90fe923eaa2b9971a7700ba006786528379a71b9bdb185f5aa652a1",
     "skills/hexo-blog-post/references/configuration.md": "1702d69406bbf35a73b3f37d70e6f48e91edec51e05f92875c75ce83df8e0dca",
     "skills/codebase-quality/references/roles/auditor.md": "6f89958c7449ac5a529f2d4a9cc400fdaf180ef214607dc3afa8ec0fe0868e46",
-    "skills/hexo-blog-post/references/roles/blog-editor.md": "ff6e503e71e65de123f7beaaf5daadb8c03f7a959430c27ad9b7f9f1f3460e83",
-    "skills/hexo-blog-post/references/roles/technical-blog-writer.md": "9baf4a8ed1c43fbbe57ff5b2b8f6b5fd9f49dc61f3cac0b30dae40f6fb82160f",
+    "skills/hexo-blog-post/references/roles/blog-editor.md": "4b433466790fd785ae2e68f1eb463ed6fabd5332457d5433ae731cdac02e76b0",
+    "skills/hexo-blog-post/references/roles/technical-blog-writer.md": "b9e023e5bc778fea8b9c57677fdc3830670e20e7f76b52fc6a5a47b3cabf4f3f",
     "skills/commit-history-review/SKILL.md": "8ea9df868c3271a199cf83c3e940af1524ac8058445d46f2ab9db109570be777",
     "skills/commit-history-review/references/review-axes.md": "7de04224d876b7e0a512f01fae4766a1c5f9ca60ca2374850c12fa1d7988043a",
     "skills/commit-history-review/references/state-and-output.md": "e92f8cbc0e6c3fb5329084c4cd40f4016a4ee06747787bde2bc0a321d9db8df7",
@@ -255,7 +255,7 @@
   "source_packages": {
     "skill:codebase-quality": "8bbb9e552ae46fc61e3675b19c3ed125733c906769604676b32a23d8a248a525",
     "skill:doc-governance": "1d391c20867d9ffa7a2632fda130f38a57f9a34865d4e66a2784a9c26211caa1",
-    "skill:hexo-blog-post": "ded4915fe56326f78912c09c8ee043c0efe4e9f7b2518d262b177d811bc0044e",
+    "skill:hexo-blog-post": "7c92cae6ee843c410add8b9d959907e2698b833460147f53ebfffca14ac6a71b",
     "skill:commit-history-review": "13f5ddcbe1808fcc15b0bea0045f8713399933f6ddabbeb8fab4666cded7a886",
     "skill:skill-config-maintenance": "72d3f373b2150d40b7103175ef588e3bab7c261ac136e837b4a8a4d51257e6be",
     "skill:ai-eval-and-cost": "3ce2fd2fba3bf94d933fc5f5de7abc657fc630ddc45710bdc2c7ce9cbe15d7e9",
@@ -302,7 +302,7 @@
     "skill:codebase-quality": "0.2.7",
     "skill:commit-history-review": "0.1.3",
     "skill:doc-governance": "0.2.5",
-    "skill:hexo-blog-post": "0.1.7",
+    "skill:hexo-blog-post": "0.1.8",
     "skill:skill-config-maintenance": "0.1.1",
     "skill:ai-eval-and-cost": "0.1.6",
     "skill:ci-cd-delivery": "0.2.4",
