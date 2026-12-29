@@ -26,12 +26,12 @@
   "source_files": {
     "skills/hexo-blog-post/SKILL.md": "162eae56a15983a224aa6850b90a6ac3e1ef94a12c10df8f29629da574fa605e",
     "skills/hexo-blog-post/references/research-and-visuals.md": "303c4bb19beeaf7635ea757c911a025a5ca13d223ca0addbc640e9ef03ce0026",
-    "skills/codebase-quality/SKILL.md": "69bc693f6d92ac2cdb665bed681e58cf51fbe6c1320a679a69d04a3f917b1d39",
+    "skills/codebase-quality/SKILL.md": "82c05fcf922b1e1f3563e1de559451fd5702f329caa04ce263117365ca8eb2d3",
     "skills/codebase-quality/references/boundary-and-reuse.md": "3933112a09bc029b128b92ba66c825db73989745a674c998874774c4b707910c",
     "skills/codebase-quality/references/evaluation.md": "7d06a060506140eb18e622c7582678b024493545d58ca441764999f373dcc60d",
     "skills/codebase-quality/references/profiles/electron-vue.md": "e00428c631e9babb16baf1cdcf5e189a5da13d06a8e279506787c52ed6c8355d",
     "skills/codebase-quality/references/refactor-playbook.md": "b8519d0dc6f0885f77527cc321e048eb2639a6e428056485abaf11373e3bb153",
-    "skills/codebase-quality/references/review-rubric.md": "cb742071c3c8054e79eeb41427382dba80bd0932a13aac2d1f93d28e3c9460bb",
+    "skills/codebase-quality/references/review-rubric.md": "82a507e474320eb3712f638a5ed5e24ec6cd0b9ff903e5b4c9553631d4d72a05",
     "skills/doc-governance/SKILL.md": "70081fae7cb565aac76f786ce2931c6d757a8bbc03948378d51e14de8040b6db",
     "skills/doc-governance/references/authority-and-verification.md": "7e2058123e37a751da3f6f559811350ace446f88d35552313a7766a693c9f569",
     "skills/doc-governance/references/checks.md": "98dfccb5894ad5701bba6af2a96140961f9b471d107f81c0a0d847ac2bd2106e",
@@ -125,12 +125,12 @@
   "files": {
     "skills/hexo-blog-post/SKILL.md": "162eae56a15983a224aa6850b90a6ac3e1ef94a12c10df8f29629da574fa605e",
     "skills/hexo-blog-post/references/research-and-visuals.md": "f77fc5eb94218c981e427e04490402112d775d09e6b9517d8936371b2541f932",
-    "skills/codebase-quality/SKILL.md": "21e35f4e254ac406f5556435de5a98c99e0b3da7e640b9c5d9fdf0d47c004df3",
+    "skills/codebase-quality/SKILL.md": "1cb2ed084a7723da772e4227874399fd40b359ea531564ffd23fb2e9463ee5c9",
     "skills/codebase-quality/references/boundary-and-reuse.md": "3933112a09bc029b128b92ba66c825db73989745a674c998874774c4b707910c",
     "skills/codebase-quality/references/evaluation.md": "7d06a060506140eb18e622c7582678b024493545d58ca441764999f373dcc60d",
     "skills/codebase-quality/references/profiles/electron-vue.md": "e00428c631e9babb16baf1cdcf5e189a5da13d06a8e279506787c52ed6c8355d",
     "skills/codebase-quality/references/refactor-playbook.md": "b8519d0dc6f0885f77527cc321e048eb2639a6e428056485abaf11373e3bb153",
-    "skills/codebase-quality/references/review-rubric.md": "cb742071c3c8054e79eeb41427382dba80bd0932a13aac2d1f93d28e3c9460bb",
+    "skills/codebase-quality/references/review-rubric.md": "82a507e474320eb3712f638a5ed5e24ec6cd0b9ff903e5b4c9553631d4d72a05",
     "skills/doc-governance/SKILL.md": "70081fae7cb565aac76f786ce2931c6d757a8bbc03948378d51e14de8040b6db",
     "skills/doc-governance/references/authority-and-verification.md": "7e2058123e37a751da3f6f559811350ace446f88d35552313a7766a693c9f569",
     "skills/doc-governance/references/checks.md": "98dfccb5894ad5701bba6af2a96140961f9b471d107f81c0a0d847ac2bd2106e",
@@ -253,7 +253,7 @@
     "中文自有调试方法，参照固定版本核对覆盖面"
   ],
   "source_packages": {
-    "skill:codebase-quality": "0fc10422140fff42861f16791c38cbc532d9823cae8144f84102b1ade94dd0f1",
+    "skill:codebase-quality": "7bc34e3b5353d77622003a523e809d70666862dd48dabe9692cd1bc8254cca2c",
     "skill:doc-governance": "14acfd1f8a4bb944ceb94a76dfa6b341a015881264e2f839effe2d62245ef25a",
     "skill:hexo-blog-post": "644702dfa2c16c7de44e4622afb230f44db34d51363a44ac20cb142e62a04936",
     "skill:commit-history-review": "c1c483a8a32e1edea168144cbda277df62a5aee6dfa1bbab3afd0c7d8881a86b",
@@ -299,7 +299,7 @@
     "skill:requirement-delivery-planning": "2ed4fb1d38403d8cee5fb333eed36b736c3ae58892e54c49a3a6dd9988cd78ee"
   },
   "versions": {
-    "skill:codebase-quality": "0.2.8",
+    "skill:codebase-quality": "0.2.9",
     "skill:commit-history-review": "0.1.4",
     "skill:doc-governance": "0.2.7",
     "skill:hexo-blog-post": "0.1.10",
