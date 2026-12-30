@@ -2,7 +2,7 @@
 name: desktop-release
 description: 准备并验证桌面应用的打包产物、平台资源与签名，验证安装启动与自动更新，区分构建、上传、版本发布和撤回，按目标项目真实发布链端到端验收；进程/IPC 排查走 desktop-runtime，通用流水线走 ci-cd-delivery。触发词：桌面打包、安装包、Electron 发布、自动更新、签名、公证、升级验证、安装后冒烟、desktop release、auto update。
 metadata:
-  version: "0.3.6"
+  version: "0.3.7"
 ---
 
 # 桌面打包与更新发布
@@ -16,7 +16,7 @@ metadata:
 3. 按 [发布证据矩阵](references/artifact-and-update.md) 验证安装、启动、核心能力与更新。验收整条用户路径时执行其中的“端到端验收”，报告被测产物与平台。
 4. 将产物信息与版本/feed 发布分开审阅；只按用户授权完成上传或激活。准备撤回/前滚措施，不把版本撤回等同于已安装客户端降级；需要通知相关方时，按 [发布证据矩阵](references/artifact-and-update.md) 的“发布通知与凭据有效期”核对内容与时机。
 
-需要独立复核发布证据时，读取 `references/roles/release-verifier.md` 并由通用子 Agent 执行；宿主有同名原生 Agent 时优先使用。复核只读，上传与发布仍按授权执行。
+进入正式上传、feed 激活或跨平台正式发布前，按 `references/roles/release-verifier.md` 委派只读子 Agent；只传产物元数据与验证记录等交接包，不传主会话完整历史。若宿主已注册名称、职责及只读权限均一致的原生 Agent 则优先调用；不支持子 Agent 时由主流程在独立复核阶段按简报逐条自检并标注“同会话自检，未经独立上下文复核”。复核只读，上传与发布仍按授权执行。
 
 ## 保持的不变量
 
@@ -34,5 +34,3 @@ metadata:
 - 主进程、preload、IPC 协议与侧车进程生命周期开发或排障走 `desktop-runtime`；纯界面实现走 `frontend-engineering`。
 - 通用 CI/CD 门禁、制品晋级与灰度回滚走 `ci-cd-delivery`；服务端打包与发布不适用本 Skill。
 - 未获发布授权时不执行上传、feed 激活或公网发布；不把构建成功等同于签名、安装或升级完成。
-
-本 Skill 为本库自编，2026-10-31；提炼已有桌面更新与产物验证经验，未复制上游或绑定具体业务发布服务。

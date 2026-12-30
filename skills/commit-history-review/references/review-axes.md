@@ -23,7 +23,7 @@
 - 历史提交中新增或改动的密钥、令牌、内网地址；发现时只报告位置与处置建议，不复述完整值。
 - 路径穿越须核对规范化路径（canonicalization）与允许根目录 containment，而非仅靠字符串替换；CSRF 须覆盖依赖浏览器自动携带凭据（Cookie、HTTP 认证、客户端证书）的状态变更接口以及登录/建会话接口（login CSRF）。
 
-Java/Spring 的专项检查交给目标项目或已安装的专用 Java 审查能力，本文件不重复。
+Java/Spring 的专项检查交给 `java-code-review`，本文件不重复。
 
 ## B 契约与意图
 
@@ -82,8 +82,8 @@ Java/Spring 的专项检查交给目标项目或已安装的专用 Java 审查�
 
 ## 来源与取舍
 
-- 固定基点、三点 diff、分轴不混排、项目约定覆盖通用基线、跳过工具已强制项：借鉴 Matt Pocock 的 `code-review`（固定版本与许可见公开仓库来源说明）。
-- `BASE_SHA`/`HEAD_SHA` 范围模板、只读审查、给审查者精炼上下文：借鉴 Superpowers 的 `requesting-code-review`（固定版本与许可见公开仓库来源说明）。
-- 五轴审查、严重度分级、结构性问题给出迁移方向：借鉴 Addy Osmani 的 `code-review-and-quality`（固定版本与许可见公开仓库来源说明）。
-- 无 diff 即停、读完整文件、历史内容按不可信数据处理、混合关注点拆分：借鉴 ECC 的 `commit-reviewer` 与 `code-review`（固定版本与许可见公开仓库来源说明）。
+- 固定基点、三点 diff、分轴不混排、项目约定覆盖通用基线、跳过工具已强制项：借鉴 Matt Pocock 的 `code-review`（来源与许可见公开仓库说明）。
+- `BASE_SHA`/`HEAD_SHA` 范围模板、只读审查、给审查者精炼上下文：借鉴 Superpowers 的 `requesting-code-review`（来源与许可见公开仓库说明）。
+- 五轴审查、严重度分级、结构性问题给出迁移方向：借鉴 Addy Osmani 的 `code-review-and-quality`（来源与许可见公开仓库说明）。
+- 无 diff 即停、读完整文件、历史内容按不可信数据处理、混合关注点拆分：借鉴 ECC 的 `commit-reviewer` 与 `code-review`（来源与许可见公开仓库说明）。
 - 不采用固定数值阈值、强制 Spec 轴、默认多 Agent 编排、自动修复或自动提交。

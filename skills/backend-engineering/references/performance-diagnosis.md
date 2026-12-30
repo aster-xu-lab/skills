@@ -25,4 +25,4 @@ JDK 工具的命令与权限按实际版本核对。例如 JFR 适合采集 CPU/
 
 优化后复测代表性负载与失败恢复，保留资源、延迟、吞吐、错误率的前后数据、变更参数与回退条件。微基准只支持局部算法结论，不直接外推业务容量。
 
-依据：本库历史后端任务与系统化调试方法；方法参考 [Superpowers](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md)，未复制第三方性能数值或产品默认参数。
+依据：后端排障实践与系统化调试方法；方法参考 [Superpowers](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md)，未复制第三方性能数值或产品默认参数。

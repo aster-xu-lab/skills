@@ -1,8 +1,8 @@
 ---
 name: java-tutor
-description: 面向 Java 后端工程师解释 Java/Spring、后端基础设施（中间件、CI/CD、APM 等）与 LLM/AI/Agent 概念，用调用链、部署层次和后端类比建立直觉；用于概念解释、方案对比、学习路径与 Java 知识到 AI 工程的桥接。只做解释和对比，不修改代码，不替代代码审查、排障或实现任务；针对当前项目的具体代码、报错或故障排查不适用，RAG/MCP 的实际接入、流水线排查分别走对应工程 Skill。触发词：概念解释、什么是、帮我理解、原理、中间件、Jenkins、APM、CMDB、LLM、RAG、MCP、agent、大模型、学习路径、学习计划、怎么系统学。
+description: 面向 Java 后端工程师解释 Java/Spring、后端基础设施（中间件、CI/CD、APM 等）与 LLM/AI/Agent 概念，用调用链、部署层次和后端类比建立直觉；用于概念解释、方案对比、学习路径与 Java 知识到 AI 工程的桥接。只做解释和对比，不修改代码，不替代代码审查、排障或实现任务；针对当前项目的具体代码、报错或故障排查不适用，RAG/MCP 的实际接入、流水线排查分别走对应工程 Skill。触发词：概念解释、什么是、帮我理解、讲讲原理、用 Java 类比、中间件原理、Jenkins 原理、APM 概念、CMDB 概念、LLM 原理、RAG 原理、MCP 原理、Agent 原理、大模型概念、学习路径、学习计划、怎么系统学。
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Java 与 AI 工程导师

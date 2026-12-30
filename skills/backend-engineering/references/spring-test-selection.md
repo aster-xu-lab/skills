@@ -50,4 +50,4 @@ Gradle 构建缓存（`FROM-CACHE` / `UP-TO-DATE`）叠加 `@Testcontainers(disa
 
 JaCoCo `report` 生成报告，`check` 或项目等价任务才执行覆盖门禁；阈值来自项目约定。记录目标类/分支覆盖和关键行为断言。针对小步红绿复测，保留同一命令及目标断言结果。
 
-方法参考：ECC [springboot-tdd](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-tdd/SKILL.md)、[springboot-verification](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-verification/SKILL.md)，commit `b38be6a7f6350964d59328b52f0624e1d1d552d1`，2026-10-31 中文重写；修正测试类型、发现和覆盖门禁的边界，未移植上游构建配置。
+方法参考：ECC [springboot-tdd](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-tdd/SKILL.md)、[springboot-verification](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/springboot-verification/SKILL.md)；修正测试类型、发现和覆盖门禁的边界，未移植上游构建配置。

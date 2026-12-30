@@ -103,4 +103,4 @@
 - 开放问题没有归属，文档永远停在草稿。
 - 复制其他文档的事实，制造第二权威源。
 
-（来源：riekelt/technical-writer 的 technical-writing 与 writing-design-docs 方法，固定版本见资产清单；本库事实与提议分离原则）
+（来源：riekelt/technical-writer 的 technical-writing 与 writing-design-docs 方法，来源与许可见公开仓库说明；结合事实与提议分离原则提炼）

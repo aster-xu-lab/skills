@@ -2,7 +2,7 @@
 name: commit-history-review
 description: 回顾审查已提交的 Git 历史，支持时间窗口、距上次审查的增量和单个提交；输出质量评估、证据化问题、启示与延伸动作。只读，不修改代码。不适用于未提交 diff、PR、全库或模块质量审查、单个 Java 文件深度审查。触发词：看看最近提交、昨天的提交、今天提交了什么、上个会话之后的提交、最新提交质量、提交回顾、增量审查、commit review、review recent commits。
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # 提交历史回顾审查
@@ -26,7 +26,7 @@ $ARGUMENTS
 
 - 未提交的工作区改动、暂存区 diff、PR 或 branch 对比：走目标项目评审或宿主 `/code-review`。
 - 全库或模块级质量、重复代码与模块边界：走 `codebase-quality`。
-- 单个 Java/Spring 文件或类的深度正确性审查：走目标项目或已安装的专用 Java 审查能力。
+- 单个 Java/Spring 文件或类的深度正确性审查：走 `java-code-review`。
 - 具体缺陷修复、格式化、提交信息代写。
 
 ## 三种模式
@@ -83,7 +83,9 @@ $ARGUMENTS
 - D 提交卫生
 - E 聚合与趋势
 
-Java/Spring 的逐文件深度检查按需使用目标项目或已安装的专用 Java 审查能力；本 Skill 不重复其检查清单，只负责历史范围、聚合与交付格式。
+Java/Spring 的逐文件深度检查按需使用 `java-code-review`；本 Skill 不重复其检查清单，只负责历史范围、聚合与交付格式。
+
+大型提交窗口超过单次上下文可读范围时，按 `references/roles/commit-batch-reviewer.md` 分批委派只读子 Agent；只传本批范围、项目约定与 diff 命令，不传主会话完整历史。若宿主已注册名称、职责及只读权限均一致的原生 Agent 则优先调用；不支持子 Agent 时由主流程按逻辑批次串行审查并标注“同会话分批审查，未经独立上下文复核”。
 
 ### 步骤 4：输出
 
@@ -117,8 +119,8 @@ Java/Spring 的逐文件深度检查按需使用目标项目或已安装的专�
 | 场景 | 使用 |
 | --- | --- |
 | 未提交 diff、暂存区、PR、branch/path 对比 | 目标项目评审或宿主 `/code-review` |
-| 单个 Java/Spring 文件或类的深度正确性 | 目标项目或已安装的专用 Java 审查能力 |
+| 单个 Java/Spring 文件或类的深度正确性 | `java-code-review` |
 | 全库或模块级质量、复用与重构 | `codebase-quality` |
 | 已提交历史的窗口、增量、单提交回顾与趋势 | 本 Skill |
 
-同时命中多个能力时，以目标项目约定和最小适用集合为准；不把本 Skill 和专用 Java 审查能力同时展开成两套重复清单。
+同时命中多个能力时，以目标项目约定和最小适用集合为准；不把本 Skill 和 `java-code-review` 同时展开成两套重复清单。

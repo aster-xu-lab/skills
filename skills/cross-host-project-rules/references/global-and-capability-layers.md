@@ -21,7 +21,7 @@
 
 - **正本**：工具无关的 Markdown，按上面四层分别维护；一层一个正本，正文不复制。
 - **正本位置**：优先沿用使用者已有位置（dotfiles、资产库、笔记库），其次由用户明确指定；都没有才建议一个默认目录并询问一次。正文用 `<source_root>` 占位符，绝对路径只进本机留痕或配置指针。
-- **位置指针**：本流程不默认在 `~/.config/aster-xu-lab/` 下新建规则正本目录；仅当某个独立工具或公开 Skill 确实需要跨会话缓存路径指针且经用户确认时，才按 DISTRIBUTION 的外置配置约定保存（macOS/Linux `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab/<skill-name>.json`，Windows `%APPDATA%\aster-xu-lab\<skill-name>.json`），并在 `skill-config-maintenance` 的 `config-registry.json` 登记 `file`、`schema_version`、`description` 与 `reset`；该文件只存指针，不存规则正文。
+- **位置指针**：本流程不默认在 `~/.config/aster-xu-lab/` 下新建规则正本目录；仅当某个独立工具或公开 Skill 确实需要跨会话缓存路径指针且经用户确认时，才按公开 Skill 的外置配置约定保存（macOS/Linux `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab/<skill-name>.json`，Windows `%APPDATA%\aster-xu-lab\<skill-name>.json`），并在 `skill-config-maintenance` 的 `config-registry.json` 登记 `file`、`schema_version`、`description` 与 `reset`；该文件只存指针，不存规则正文。
 - **个人全局**：一份 `global.md`，生成到各宿主用户级入口；头部记录源路径、内容哈希、生成日期与 `current_org`；不手改生成物。
 - **组织**：按组织一份 `org-<name>.md`，标 `status: current | historical`；本机保存，不进业务仓与远端 Git，不逐仓复制。用户级入口只写「当前组织 + 组织文件路径 + 适用条件」。
 - **项目层**：项目根 `AGENTS.md` 是唯一权威；宿主专属机制放适配文件，只写指针与差异。
@@ -53,7 +53,7 @@
 - **正本**：Skill/Agent 内容只维护一处（资产库），版本以 `metadata.version` 或提交号记录。
 - **安装**：统一安装源保存安装副本，各宿主发现目录放软链或副本；不手改同步目录。
 - **启用**：按宿主独立启用；各宿主条目数量不同是设计差异，不是漂移。
-- **项目能力**：项目私有 Skill 正文放在项目内共享目录（如 `.agents/skills`），仅对实际在用且不扫描该目录的宿主按需补指针或软链，不为已停用或非主力宿主强建适配；通用流程继续用全局安装，不在项目里维护无法回流的孤本。若仓库本身同时维护「对外产出的通用 Skill 正本」（如 `skills/`）与「仅供本仓运作的维护 Skill」，二者必须目录隔离：产出正本不作自动加载源，本仓维护 Skill 放 `.agents/skills/` 且不纳入对外分发清单或通用自动加载验收。
+- **项目能力**：项目私有 Skill 正文放在项目内共享目录（如 `.agents/skills`），仅对实际在用且不扫描该目录的宿主按需补指针或软链，不为已停用或非主力宿主强建适配；通用流程继续用全局安装，不在项目里维护无法回流的孤本。若仓库本身同时维护「对外产出的通用 Skill 正本」（如 `skills/`）与「仅供仓内运作的维护 Skill」，二者必须目录隔离：产出正本不作自动加载源，仓内维护 Skill 放 `.agents/skills/` 且不纳入对外分发清单或通用自动加载验收。
 - **项目与通用 Skill 命名隔离**：项目专属 Skill 应使用项目或业务领域前缀（如 `<project>-*`），避免与用户级通用 Skill 同名或复用泛用领域前缀（多宿主通常按「项目级 > 用户级」优先级覆盖，同名会静默遮蔽通用能力或引发误路由）。若已发生同名冲突，优先重命名单项目内部 Skill 并清理旧宿主薄入口，不修改跨仓复用或已公开分发的通用 Skill 名称。
 - **角色**：需要独立上下文或工具权限隔离时才注册原生子 Agent；角色正文写工具无关的说明，模型字段与工具名不跨宿主照抄。
 

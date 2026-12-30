@@ -2,7 +2,7 @@
 name: ai-eval-and-cost
 description: 设计或审查 LLM/AI 功能的评测体系与运行成本约束，覆盖评测集与基线、采纳率与成功率、回归门禁、token 成本与租户配额、降级与回退。适用于 Spring AI、LangChain4j 等 Java 服务；不做通用 prompt 调优、模型训练、单次 demo 效果确认、普通业务性能优化或非 AI 服务的降级；转人工后的复核与裁决走 ai-review-and-adjudication。触发词：AI 评测、LLM eval、评测集、采纳率、AI 成本管控、token 预算、租户配额、LLM 降级、模型回退、LLM 回归、ai eval、cost control。
 metadata:
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # AI 评测与成本治理
@@ -27,7 +27,7 @@ metadata:
 - 模型训练、微调、推理引擎调优。
 - 单次 demo、人工试用或主观感受确认；这些不是评测。
 - 普通业务接口的延迟与吞吐优化（走 `backend-engineering` / 性能诊断）。
-- 替代 `ai-observability` 的采集接入，或 `multi-tenancy` 的隔离实现。
+- 替代指标采集与追踪接入，或租户隔离的底层实现。
 
 ## 硬规则
 
@@ -96,17 +96,17 @@ metadata:
 
 - 不把 prompt 调优、模型榜单或主观体验当作评测结论。
 - 不训练、微调模型，也不替目标项目选云厂商。
-- 不替代 `ai-observability` 的指标采集与追踪接入。
-- 不替代 `multi-tenancy` 的隔离实现；本 Skill 只定义配额与成本边界。
+- 不替代指标采集与追踪接入的实现。
+- 不替代租户解析与库/schema 隔离实现；本 Skill 只定义配额与成本边界。
 - 不把一次离线评测通过写成生产可用；发布仍需单独授权。
 
 ## 与现有能力边界
 
 | 场景 | 使用 |
 | --- | --- |
-| token 用量、延迟、成本字段的采集与追踪 | `ai-observability` |
-| 租户解析、库/schema 隔离、租户上下文 | `multi-tenancy` |
-| 重试、退避、熔断的通用实现 | `resilience-retry` |
+| token 用量、延迟、成本字段的采集与追踪 | 项目既有观测规范或专用遥测采集能力 |
+| 租户解析、库/schema 隔离、租户上下文 | 项目既有租户隔离实现或专用多租户能力 |
+| 重试、退避、熔断的通用框架实现 | 项目既有弹性容错实现或通用重试机制 |
 | CI/CD 流水线门禁、制品晋级、灰度与发布回滚 | `ci-cd-delivery` |
 | 降级进入人工队列后的复核分流、字段级裁决与采纳记录 | `ai-review-and-adjudication` |
 | 评测判定、回归门禁、预算与业务降级 | 本 Skill |

@@ -2,7 +2,7 @@
 name: desktop-runtime
 description: 实现或排查桌面应用的主进程、preload、IPC 与 Python/其他侧车进程协作，覆盖协议、任务生命周期、取消、崩溃恢复、背压和资源释放；纯前端页面样式走 frontend-engineering，打包签名与自动更新走 desktop-release。触发词：Electron IPC、preload、侧车进程、Python worker、桌面进程、取消任务、进程泄漏、主进程崩溃、窗口未响应、白屏、卡死、render-process-gone、崩溃无恢复、desktop runtime、sidecar。
 metadata:
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # 桌面进程与 IPC
@@ -33,4 +33,4 @@ metadata:
 - 应用打包产物、签名公证、安装验收与自动更新走 `desktop-release`；CI/CD 流水线与灰度晋级走 `ci-cd-delivery`。
 - 不把渲染层或开发脚本启动成功当作打包后主进程或侧车行为验证通过。
 
-本 Skill 为本库自编：从已有桌面集成、异步任务与产物边界经验提炼，2026-10-31；未复制某个业务项目或第三方的进程实现。
+本 Skill 从已有桌面集成、异步任务与产物边界经验提炼，未复制某个业务项目或第三方的进程实现。

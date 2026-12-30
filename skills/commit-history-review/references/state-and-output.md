@@ -2,9 +2,7 @@
 
 ## 外置配置
 
-路径按本 Skill 的外置配置约定：
-
-> 通用读写、隐私、跨设备与清理规则以仓库 `DISTRIBUTION.md` 的“Skill 外置配置约定”为权威，修改时同步；本文件只维护本 Skill 的字段结构与差异。
+外置配置目录默认使用 `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab`（Windows 为 `%APPDATA%\aster-xu-lab`），权限与隐私约束见本节规则：
 
 - macOS / Linux：`${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab/commit-history-review.json`
 - Windows：`%APPDATA%\aster-xu-lab\commit-history-review.json`
@@ -57,9 +55,8 @@
 按严重度排序；同一提交内按文件排序。每条包含：
 
 - 严重度：P0–P3；无证据写“待确认”。
-<!-- 级别与含义同步 codebase-quality 的 review-rubric.md（权威位置）与 java-code-review -->
   - `P0 致命`：数据损坏或丢失、安全破坏、必然发生的故障、不可回滚的契约破坏。
-  - `P1 重要`：高概率正确性缺陷；明显的事务、并发、资源问题；高风险边界错误；改动触及关键路径却缺测试。
+  - `P1 重要`：高概率的正确性缺陷；明显的事务、并发、资源问题；高风险边界错误；本次改动触及关键路径却没有测试。
   - `P2 一般`：可维护性问题（重复、职责混杂、浅模块、边界不清）；非关键路径的测试缺口。
   - `P3 建议`：命名、注释、局部可读性、可选优化。
 - 提交：短 SHA + 提交标题。
@@ -145,5 +142,5 @@
 ## 大型窗口
 
 - 提交数或 diff 规模超过一次可读范围时，按逻辑变更分批，并在报告中列出批次与未覆盖部分。
-- 需要独立视角时，可派发只读子 Agent；给它范围、项目约定、diff 命令和输出格式，不给整个会话历史。
+- 需要独立视角时，按 `roles/commit-batch-reviewer.md` 派发只读子 Agent；只传范围、项目约定、diff 命令和输出格式，不给整个会话历史。
 - 子 Agent 的结论仍是建议；主流程负责核对证据、去重和最终交付。

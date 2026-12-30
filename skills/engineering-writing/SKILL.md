@@ -2,7 +2,7 @@
 name: engineering-writing
 description: 撰写工程设计文档、RFC、ADR/决策记录、事故复盘、runbook、变更日志与契约文档，强调结论先行、事实与提议分离、成本与收益并列、可执行动作与留痕。不用于文档漂移修复、冗余精简或既有文档审计（走 doc-governance），也不替代博客写作、PRD/需求规格或需求任务拆分。触发词：设计文档、RFC、ADR、决策记录、事故复盘、postmortem、runbook、变更日志、技术写作、design doc、tech writing。
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # 工程文档写作
@@ -24,7 +24,7 @@ metadata:
 不适用：
 
 - 文档漂移修复、冗余精简、权威边界治理（走 `doc-governance`）。
-- PRD、需求规格（走上游 spec-kit 或全局 Spec 能力）；需求到多仓库的方案对比与任务拆分（走 `requirement-delivery-planning`）。
+- PRD、需求规格（走专用需求规格流程或项目既有规范）；需求到多仓库的方案对比与任务拆分（走 `requirement-delivery-planning`）。
 - 博客、公众号等对外内容（走 `hexo-blog-post`）。
 - 营销文案、UI 文案、纯翻译。
 

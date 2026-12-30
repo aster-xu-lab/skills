@@ -1,8 +1,8 @@
 ---
 name: systematic-debugging
-description: 对测试失败、构建中断、运行时异常、偶发回归、跨组件配置异常做系统化调试与故障恢复，沿实际路径定位偏差并用探针区分假设。同时存在英文 debugging-and-error-recovery 时优先本 Skill。纯审查、已知根因的指定修改、需求澄清与一般询问不适用。触发词：排查报错、为什么失败、测试失败、构建失败、以前能用、故障复现、根因定位、报错是什么情况、怎么排查、偶现、debugging、root cause。
+description: 对测试失败、构建中断、运行时异常、偶发回归、跨组件配置异常做系统化调试与故障恢复，沿实际路径定位偏差并用探针区分假设。纯审查、已知根因的指定修改、需求澄清与一般询问不适用。触发词：排查报错、为什么失败、测试失败、构建失败、以前能用、故障复现、根因定位、报错是什么情况、怎么排查、偶现、debugging、root cause。
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
 # 系统化调试
@@ -37,4 +37,4 @@ metadata:
 
 交付写明结论、可定位证据、修复或止损、实际复测和剩余未知项。将结论标为已证实原因、有证据的假设或待定位。小问题可用几句话交付。
 
-（来源：本库配置传播与故障恢复实践，参考 Superpowers 的 [系统化调试](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md)，并与现装 [debugging-and-error-recovery 固定版本](https://github.com/addyosmani/agent-skills/blob/9097b64fa76d34df1800c7343e9bfb985e208d88/skills/debugging-and-error-recovery/SKILL.md) 对照覆盖面。）
+（方法参考：Superpowers 与 Addy Osmani 的系统化调试实践，来源与许可见公开仓库说明。）

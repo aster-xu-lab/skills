@@ -1,6 +1,6 @@
 # 审计命令、清理步骤与输出模板
 
-> 以下命令以本 Skill 所在目录为工作目录（脚本位于 `scripts/`、注册表位于 `references/`）；通用路径、读写、隐私与删除规则以仓库 `DISTRIBUTION.md` 的“Skill 外置配置约定”为权威，修改时同步。
+> 以下命令以本 Skill 所在目录为工作目录（脚本位于 `scripts/`、注册表位于 `references/`）；外置配置目录默认使用 `${XDG_CONFIG_HOME:-$HOME/.config}/aster-xu-lab`（Windows 为 `%APPDATA%\aster-xu-lab`），默认只读、删除前须逐文件确认并先归档。
 
 ## 1. 审计命令与状态映射
 
@@ -20,12 +20,14 @@ python3 scripts/audit-configs.py --root <配置目录> --installed-root <已安�
 
 | 脚本状态 | 报告标签 | 处理 |
 | --- | --- | --- |
-| `ok` | 传了 `--installed-root`：已登记且已安装；未传：已登记（未检查安装） | 默认保留；未检查安装时不能据此判断孤立与否 |
+| `ok` | 已登记且已安装 | 默认保留 |
+| `unverified` | 已登记（未检查安装） | 默认保留；未传 `--installed-root` 时无法判断是否孤立 |
 | `orphan` | 孤立候选 | 可能是卸载残留；用户确认后可清理 |
 | `unknown` | 未登记 | 只报告，不自动删除 |
 | `invalid` | JSON 损坏 | 报告；用户决定备份后删除或修复 |
 | `schema-mismatch` | schema 不匹配 | 报告；先确认版本迁移 |
 | `symlink` | 软链 | 报告；不自动删除 |
+| `non-file` | 非普通文件 | 如同名目录；报告且拒绝自动删除 |
 
 权限不是 `0600` 时单独提示，不改变文件状态。
 
@@ -42,7 +44,7 @@ python3 scripts/audit-configs.py \
   --delete --file <文件名> --yes
 ```
 
-   必须传 `--installed-root`：不传时脚本无法区分孤立配置，会把所有已登记文件按“已安装”拒删；不要为此改用 `--force`。归档目录使用独立目录；同名文件已存在时脚本拒绝移动，不会覆盖旧备份。
+   必须传 `--installed-root`：不传时已登记文件会被标为 `unverified` 并拒绝删除，需传 `--installed-root` 判断孤立候选，不要为此改用 `--force`。归档目录使用独立目录；同名文件或悬空软链已存在时脚本拒绝移动，不会覆盖旧备份。
 4. 已安装 Skill 的配置需要额外加 `--force`，并在命令前再次向用户确认。
 5. 软链配置不自动删除；提示用户用 dotfiles 管理方式处理。
 6. 删除后复跑审计，输出清理记录与剩余状态。
@@ -59,7 +61,7 @@ python3 scripts/audit-configs.py \
 
 | 文件 | 状态 | 权限 | 说明 |
 | --- | --- | --- | --- |
-| <name>.json | 已登记且已安装 / 已登记（未检查安装） / 孤立候选 / 未登记 / JSON 损坏 / schema 不匹配 / 软链 | 600 / 其他 | <原因> |
+| <name>.json | 已登记且已安装 / 已登记（未检查安装） / 孤立候选 / 未登记 / JSON 损坏 / schema 不匹配 / 软链 / 非普通文件 | 600 / 其他 | <原因> |
 
 ## 清理记录
 

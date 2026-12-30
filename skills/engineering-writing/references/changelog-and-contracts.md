@@ -77,4 +77,4 @@
 - 破坏性变更不标迁移步骤。
 - 把内部实现重构写成对外变更。
 
-（来源：riekelt/technical-writer 的 writing-changelogs 与 documenting-contracts 方法，固定版本见资产清单；本库契约与事实唯一原则）
+（来源：riekelt/technical-writer 的 writing-changelogs 与 documenting-contracts 方法，来源与许可见公开仓库说明；结合契约与事实唯一原则提炼）

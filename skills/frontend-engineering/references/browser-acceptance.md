@@ -33,4 +33,4 @@ await expect(page.getByRole('status')).toContainText('创建成功');
 
 完整 E2E 套件可按需读取 ECC `e2e-testing`；多服务启动参考可读取 Awesome `webapp-testing`，但其端口就绪、未消费输出与子进程清理需先复核，不能直接作为可靠启动器。
 
-方法参考：[ECC E2E](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/e2e-testing/SKILL.md)、[Awesome webapp-testing](https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/webapp-testing/SKILL.md)，2026-10-31 中文提炼；未复制或执行第三方启动脚本。
+方法参考：[ECC E2E](https://github.com/affaan-m/everything-claude-code/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/e2e-testing/SKILL.md)、[Awesome webapp-testing](https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/webapp-testing/SKILL.md)；未复制或执行第三方启动脚本。

@@ -116,4 +116,4 @@
 - runbook 没有回滚和失败处理。
 - 把“加强意识”“注意检查”当成行动项。
 
-（来源：riekelt/technical-writer 的 writing-postmortems 与 writing-runbooks 方法，固定版本见资产清单；本库证据分级与无责复盘原则）
+（来源：riekelt/technical-writer 的 writing-postmortems 与 writing-runbooks 方法，来源与许可见公开仓库说明；结合证据分级与无责复盘原则提炼）

@@ -65,4 +65,4 @@
 - 键删得太早，重试窗口内已经失效。
 - 把幂等键当缓存键，忽略请求体差异。
 
-（来源：rrezartprebreza/spring-boot-skills 的 idempotency-patterns 方法，固定版本见资产清单；PostgreSQL 唯一约束与事务隔离语义；本库 `data-consistency.md` 的事务边界）
+（来源：rrezartprebreza/spring-boot-skills 的 idempotency-patterns 方法，来源与许可见公开仓库说明；PostgreSQL 唯一约束与事务隔离语义；结合 `data-consistency.md` 的事务边界）

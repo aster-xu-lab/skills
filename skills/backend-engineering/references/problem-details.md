@@ -72,4 +72,4 @@ WebFlux 使用对应属性与响应式异常处理；Servlet 模板不能直接�
 - 依赖 Advice 处理过滤器异常。
 - 500 响应里返回内部异常消息。
 
-（来源：RFC 9457；Spring MVC/WebFlux 错误响应文档；rrezartprebreza/spring-boot-skills 的 problem-details-rfc9457 方法，固定版本见资产清单）
+（来源：RFC 9457；Spring MVC/WebFlux 错误响应文档；rrezartprebreza/spring-boot-skills 的 problem-details-rfc9457 方法，来源与许可见公开仓库说明）

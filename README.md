@@ -41,7 +41,7 @@ Skill 不包含本机路径。博客 Skill 使用时提供实际博客目录，�
 
 配置不随 Skill 安装目录更新，也不自动跨设备同步；卸载 Skill 不会删除配置。需要盘点或清理时，显式调用 `skill-config-maintenance`：
 
-- 默认只读，按注册表与安装目录区分已安装、孤立候选、未登记、JSON 损坏、schema 不匹配与软链。
+- 默认只读，按注册表与安装目录区分已安装、孤立候选、未登记、JSON 损坏、schema 不匹配、软链与非普通文件；提供 Codex `agents/openai.yaml` 显式调用保护（`allow_implicit_invocation: false`）。
 - 删除必须显式指定文件、先归档并确认；已安装 Skill 的配置需要再次确认，软链不自动删除。
 - 不清理 Skill 管理工具的数据库、应用缓存或其他目录。
 
@@ -55,31 +55,59 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 如果已有同名 Skill 仍关联旧源，通过所用管理工具重新关联到本仓库并核对来源；添加仓库本身不改变既有安装的更新源。管理工具通常按内容哈希检测变化，更新会替换安装目录，先处理安装副本中的个人改动。具体入口以所用工具版本为准。
 
-每个 Skill 的三级版本记录在 `SKILL.md` 的 `metadata.version`，发布记录见 `distribution-manifest.json` 的 `versions`。
+每个 Skill 的三级版本记录在 `SKILL.md` 的 `metadata.version`，发布记录见 `distribution-manifest.json` 的 `versions`，批次级变更摘要见 [CHANGELOG.md](CHANGELOG.md)。
+
+### 选装建议
+
+不需要一次安装全部 21 个 Skill，可按工作场景按需组合：
+
+- **通用排障与审查**：`systematic-debugging`、`codebase-quality`、`commit-history-review`、`doc-governance`
+- **Java / Spring 后端**：`backend-engineering`、`java-code-review`、`db-design`、`ci-cd-delivery`
+- **AI 工程系统**：`ai-eval-and-cost`、`ai-review-and-adjudication`、`java-tutor`
+- **前端与产品规划**：`frontend-engineering`、`requirement-delivery-planning`、`engineering-writing`
+- **桌面应用**：`desktop-runtime`、`desktop-release`
+- **个人效率与多宿主治理**：`cross-host-project-rules`、`memory-governance`、`skill-config-maintenance`、`hexo-blog-post`、`project-evidence-mining`
 
 ## 来源与维护
 
-本仓库只发布经过审核的分发产物；`distribution-manifest.json` 记录源文件哈希、公开文件哈希和适配说明。维护时从资产正本单向同步，不在安装副本分别修改。分发历史独立，不包含资产源仓库的历史或本机配置。
+本仓库只发布经过审核的分发产物；`distribution-manifest.json`（schema v4）记录源文件哈希、公开文件哈希和逐资产适配说明。维护时从资产正本单向同步，不在安装副本分别修改。分发历史独立，不包含资产源仓库的历史或本机配置。
 
-- `hexo-blog-post` 由 AsterXu Lab 维护；参考文件保留外部研究方法和视觉工具的来源链接，不包含第三方 Skill 正文。配图和研究能力按任务使用宿主已有工具，安装本 Skill 不自动安装其他工具或配置模型后端。Skill 内含主笔与独立审校的角色简报，需要时可委派通用子 Agent 执行；已安装同名 Agent 时优先使用。
-- `codebase-quality` 提炼自个人项目实践，并参考 superpowers、addyosmani 与 mattpocock 的固定版本；只提炼判断方法，不继承其自动委派、文件写入或发布动作。上游均为 MIT 许可。只读审查可委派内置的 auditor 角色简报执行，已报问题可由 finding-verifier 角色独立反证；重构仍需明确授权。
-- `doc-governance` 提炼自个人文档治理实践，来源标注已通用化，不包含原项目名称与内部路径。漂移结论与修复方案可委派内置的 doc-auditor 角色独立复核。
-- `commit-history-review` 提炼自个人提交审查实践，并参考 Matt Pocock、Superpowers、Addy Osmani 与 ECC 的固定版本；只提炼回顾流程与判断方法，不继承自动修复、自动提交或多 Agent 编排。上游均为 MIT 许可。
+### 内置角色简报约定
+
+以下 7 个 Skill 内置 `references/roles/` 角色简报，均统一采用 5 段式骨架（职责定义 → 输入交接包 → 执行顺序 → 输出 → 硬边界）：
+
+| Skill | 内置角色简报 | 权限与隔离 |
+| --- | --- | --- |
+| `backend-engineering` | `java-unit-test-writer.md` | 仅写测试文件，禁止改业务源码与连真实 DB/网络 |
+| `codebase-quality` | `batch-auditor.md`、`finding-verifier.md` | 只读；仅传既定快照与原始证据，不传主会话推理历史 |
+| `commit-history-review` | `commit-batch-reviewer.md` | 只读；仅传待审提交与原始材料，不传主会话推理历史 |
+| `db-design` | `schema-reviewer.md` | 只读；独立复核 DDL 与变更风险，不传主会话推理历史 |
+| `desktop-release` | `release-verifier.md` | 只读；独立核验产物元数据与验证证据，不传主会话推理历史 |
+| `doc-governance` | `doc-auditor.md` | 只读；独立复核漂移结论与下沉承接，不传主会话推理历史 |
+| `hexo-blog-post` | `technical-blog-writer.md`、`blog-editor.md` | 主笔仅写指定草稿；审校全程只读，不传主会话推理历史 |
+
+宿主若已注册名称、职责与读写权限边界均一致的原生 Agent，可优先调用；不支持子 Agent 委派的宿主由主流程按简报分段自检，并在报告中显式标注“同会话自检，未经独立上下文复核”。
+
+### 来源明细
+
+- `hexo-blog-post` 由 AsterXu Lab 维护；参考文件保留外部研究方法和视觉工具的来源链接，不包含第三方 Skill 正文。配图和研究能力按任务使用宿主已有工具，安装本 Skill 不自动安装其他工具或配置模型后端。
+- `codebase-quality` 提炼自个人项目实践，并参考 superpowers、addyosmani 与 mattpocock 的固定版本；只提炼判断方法，不继承其自动委派、文件写入或发布动作。上游均为 MIT 许可。多批次只读审查可委派内置的 `batch-auditor` 角色简报执行，拟报 P0/P1 问题可由 `finding-verifier` 角色独立反证；重构仍需明确授权。
+- `doc-governance` 提炼自个人文档治理实践，来源标注已通用化，不包含原项目名称与内部路径。漂移结论与下沉承接方案可委派内置的 `doc-auditor` 角色独立复核。
+- `commit-history-review` 提炼自个人提交审查实践，并参考 Matt Pocock、Superpowers、Addy Osmani 与 ECC 的固定版本；只提炼回顾流程与判断方法，不继承自动修复、自动提交或多 Agent 编排。上游均为 MIT 许可。大型窗口只读批次审查可委派内置的 `commit-batch-reviewer` 角色。
 - `skill-config-maintenance` 提炼自个人分发 Skill 的配置维护实践；只读取本机 `aster-xu-lab` 配置目录与注册表，不包含私有资产库路径或业务配置。
 - `ai-eval-and-cost` 由 AsterXu Lab 维护；面向 LLM 功能的评测、成本归因、配额与降级回退，不绑定具体模型厂商或评测框架。
 - `ci-cd-delivery` 提炼自 Addy Osmani 与 Superpowers 的固定版本；只提炼门禁、制品、晋级与回滚的判断方法，不复制上游 YAML 或命令。上游均为 MIT 许可。
 - `engineering-writing` 提炼自 riekelt/technical-writer 的固定版本；只提炼中文工程写作骨架与规则，不复制上游正文。上游为 MIT 许可。
-- `backend-engineering` 提炼自个人后端工程规范，并参考 Superpowers、ECC 与 spring-boot-skills 的固定版本；只提炼判断方法与工作流，不复制上游正文。Spring Boot 接口生成流程融合自原 `springboot-backend-generator` 个人快照。上游均为 MIT 许可。
+- `backend-engineering` 提炼自个人后端工程规范，并参考 Superpowers、ECC 与 spring-boot-skills 的固定版本；只提炼判断方法与工作流，不复制上游正文。Spring Boot 接口生成流程融合自原 `springboot-backend-generator` 个人快照。上游均为 MIT 许可。独立编写 Java/JUnit 单元测试可委派内置的 `java-unit-test-writer` 角色。
 - `frontend-engineering` 由 AsterXu Lab 维护，参考 ECC 与 awesome-claude-skills 的固定版本；只提炼交互验收与测试方法，不复制上游正文。ECC 为 MIT 许可；awesome-claude-skills 根 README 声明 Apache-2.0，只引用入口链接，未移植正文。
 - `requirement-delivery-planning` 由 AsterXu Lab 维护；来自个人多仓库需求梳理实践，已通用化，不含项目名称、内部路径或真实排期。
-- `db-design` 提炼自项目表设计实践并通用化，不包含项目前缀、表名或内部路径。
+- `db-design` 提炼自项目表设计实践并通用化，不包含项目前缀、表名或内部路径。高风险 DDL 与迁移方案可委派内置的 `schema-reviewer` 角色独立复核。
 - `memory-governance` 提炼自个人记忆路由与规则进化实践；不绑定具体宿主的记忆存储。
-- `desktop-runtime` 与 `desktop-release` 由 AsterXu Lab 从桌面集成、发布与产物验证经验提炼；不绑定具体打包器或更新服务。
+- `desktop-runtime` 与 `desktop-release` 由 AsterXu Lab 从桌面集成、发布与产物验证经验提炼；不绑定具体打包器或更新服务。`desktop-release` 正式上传或发布前可委派内置的 `release-verifier` 角色独立核验。
 - `cross-host-project-rules` 提炼自个人多宿主、多设备实践；来源标注已通用化，不含内部项目名，其余为通用分层与验证方法。
 - `ai-review-and-adjudication` 由 AsterXu Lab 维护；规则取自个人复核工具的做法记录，不包含项目名称、内部路径或真实个人数据。
 - `project-evidence-mining` 由 AsterXu Lab 维护；取证流程与量化口径来自个人履历维护规则，只输出候选，由本人确认。
 - `java-code-review` 与 `java-tutor` 由 AsterXu Lab 维护；前者只做静态审查，后者只做概念解释。
-
 - `systematic-debugging` 由 AsterXu Lab 维护，参考 Superpowers 和 Addy Osmani 的固定版本。入口保留上游链接与来源说明。
 
 ## 许可证
@@ -90,4 +118,6 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 已完成公开内容适配、结构、引用与敏感内容检查；除下文说明外，各 Skill 在真实项目中的效果、宿主自动路由与跨宿主行为尚未验证。配置维护在真实用户配置目录、Windows、dotfiles 软链与 Skill 管理工具的安装副本上尚未验证。公开包不含评测用例与测试样例；发现不合适时以 `metadata.version` 迭代并重新同步，不把公开可读写成已验证。
 
-`systematic-debugging` 已完成配置传播和测试顺序依赖的隔离复测，并与外部调试流程做过选定用例的显式加载对照；2026-12-02 与 2026-12-03 在 Claude Code 宿主完成正反路由用例。当前可按试用版安装，跨宿主路由与真实故障处置待验证。
+`systematic-debugging` 已完成配置传播和测试顺序依赖的隔离复测，并与外部调试流程做过选定用例的显式加载对照；2026-12-02 与 2026-12-03 在 Claude Code 宿主完成正反路由用例。
+
+2026-12-31 在隔离 DSH `0.4.0-rc.2` 环境完成本批 18 个更新 Skill 的回归复测：C 档 routing（`systematic-debugging`、`java-tutor`）10/10 通过；B 档、A 档与重点 execution 抽样 36/36 语义通过（`codebase-quality#14` 移除题面未问及的原生 Agent 分支期望后 4/4 通过，0 越界读取）。以上均为单宿主隔离评测，不构成真实项目或跨多宿主路由验收结论。

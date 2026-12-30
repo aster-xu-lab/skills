@@ -2,7 +2,7 @@
 name: backend-engineering
 description: 后端工程通用规范与自适应工作流，覆盖模块与 API/RPC/事件契约设计、数据库与事务、缓存、外部集成、运行时安全、可观测性和故障恢复，以及 Spring 测试和 Spring AI 生产接入。用于设计、实现或审查服务端变更。纯前端页面、组件、状态与样式问题不适用。触发词：后端、接口、服务、定时任务、事件、数据库、事务、缓存、集成、运行时配置、线上故障恢复、Spring AI 生产接入、Spring 测试先行、backend、Spring TDD。
 metadata:
-  version: "0.3.10"
+  version: "0.3.11"
 ---
 
 # 后端工程
@@ -30,6 +30,8 @@ metadata:
 
 ## 参考路由
 
+### 通用后端层
+
 | 场景 | 读取 |
 | --- | --- |
 | 新模块、跨模块调用、重构、领域归属、同步/异步边界及影响实现的需求澄清 | `references/architecture-boundaries.md` |
@@ -39,18 +41,22 @@ metadata:
 | RFC 9457 错误体、异常映射、稳定错误码 | `references/problem-details.md` |
 | Flyway 迁移命名、安全变更、兼容与回滚 | `references/flyway-migrations.md` |
 | 鉴权、密钥、外部系统、重试、任务、性能、配置、日志/指标/追踪、线上故障恢复 | `references/runtime-security-observability.md` |
-| Java、Spring、MyBatis、Dubbo 等项目栈 | `references/java-spring.md` |
+| 慢请求、吞吐下降、GC/线程池/数据库/RPC 瓶颈或消息积压 | `references/performance-diagnosis.md` |
+| 有实际行为的变更 | `references/testing-delivery.md` |
+
+### Java / Spring 扩展层
+
+| 场景 | 读取 |
+| --- | --- |
+| Java、Spring、MyBatis、Dubbo 等项目栈约定（含公开 API JavaDoc 规则） | `references/java-spring.md` |
 | Spring AI 模型、检索、工具调用的生产接入与安全验收 | `references/spring-ai-production.md` |
 | 新增/修改 Spring Boot 接口、CRUD、分页、导出 | `references/springboot-generation.md` |
 | Spring 测试先行、单元/切片/真实数据库测试、测试发现与覆盖率 | `references/spring-test-selection.md` |
-| 慢请求、吞吐下降、GC/线程池/数据库/RPC 瓶颈或消息积压 | `references/performance-diagnosis.md` |
-| 有实际行为的变更 | `references/testing-delivery.md` |
-| 需要独立编写单元测试 | `references/roles/test-writer.md` |
-| 公开 API 完成后补 JavaDoc | `references/roles/doc-writer.md` |
+| 需要独立编写 Java/JUnit 单元测试 | `references/roles/java-unit-test-writer.md` |
 
 不要默认读完所有参考。小改动只读直接相关的一份；常规改动通常再加测试参考；高风险改动只读被风险触及的参考。高频组合可一次共读以减少轮次：涉及 HTTP/错误响应时并读 `references/api-contracts.md` 与 `references/problem-details.md`；涉及有行为变更的 Spring 测试时并读 `references/testing-delivery.md` 与 `references/spring-test-selection.md`。
 
-需要独立编写单元测试或 JavaDoc 时，读取 `references/roles/` 的简报，由通用子 Agent 执行；宿主有同名原生 Agent 时优先使用。
+角色委派：仅在需要独立编写或补齐非平凡 Java/JUnit 单元测试（涉及复杂不变量、边界或回归用例）时，按 `references/roles/java-unit-test-writer.md` 委派子 Agent 执行；只传该简报要求的输入包。若宿主已注册名称、职责及“仅写测试”权限边界均一致的原生 Agent 则优先调用；若不支持子 Agent 委派，由主流程按该简报约束执行并标注“同会话执行”。
 
 本 Skill 可独立复制。安全敏感改动读取 `references/runtime-security-observability.md`，验证策略与结果状态读取 `references/testing-delivery.md`，并遵循目标项目约定。
 

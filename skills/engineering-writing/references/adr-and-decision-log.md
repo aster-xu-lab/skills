@@ -97,4 +97,4 @@
 - 新建第二套编号，与现有 ADR 冲突。
 - 把提议写成已接受。
 
-（来源：riekelt/technical-writer 的 recording-decisions 与 Nygard ADR 格式，固定版本见资产清单；本库历史留痕原则）
+（来源：riekelt/technical-writer 的 recording-decisions 与 Nygard ADR 格式，来源与许可见公开仓库说明；结合历史留痕原则提炼）

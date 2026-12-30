@@ -2,7 +2,7 @@
 name: requirement-delivery-planning
 description: 把迭代说明、PRD 或原型转成可执行的多仓库改动计划：盘点涉及的端与仓库、核对分支与在途改动、对比最小与完整方案、拆任务与依赖、区分内部计划与对外汇报。用于需求评审后、开发开始前的方案梳理与任务拆分。不替代接口实现、前端实现、代码审查、需求歧义访谈或独立的汇报材料撰写。触发词：需求梳理、需求评审、PRD 拆解、迭代说明、原型、影响面、涉及哪些项目、多仓库、改动计划、任务拆分、开发排期、开发计划、requirement planning。
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # 需求落地计划
@@ -34,7 +34,7 @@ metadata:
 
 - 后端接口与服务实现用 `backend-engineering`；前端页面与联调用 `frontend-engineering`。
 - 只写设计文档、RFC、ADR 或复盘用 `engineering-writing`。
-- 需求本身有歧义、需要访谈澄清时，按目标项目约定或全局 `grilling` 处理，本 Skill 只承接澄清后的计划。
+- 需求本身有歧义、需要访谈澄清时，先按目标项目约定或专用需求访谈流程完成澄清，本 Skill 只承接澄清后的计划。
 - 全库质量审查用 `codebase-quality`；已提交历史回顾用 `commit-history-review`。
 
 ## 硬规则

@@ -63,4 +63,4 @@ PostgreSQL 的 `NOT VALID` + 后续 `VALIDATE CONSTRAINT` 可以把加约束与�
 - 生产手工改结构，迁移历史与实际不一致。
 - 把回滚脚本当成一定能用；从未演练。
 
-（来源：rrezartprebreza/spring-boot-skills 的 flyway-migrations 方法，固定版本见资产清单；Flyway 命名与 PostgreSQL 约束/索引文档；本库 `db-design` 的表设计边界）
+（来源：rrezartprebreza/spring-boot-skills 的 flyway-migrations 方法，来源与许可见公开仓库说明；Flyway 命名与 PostgreSQL 约束/索引文档；结合 `db-design` 的表设计边界）

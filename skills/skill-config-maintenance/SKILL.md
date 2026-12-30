@@ -3,7 +3,7 @@ name: skill-config-maintenance
 description: 审计并安全清理公开分发 Skill 留在 aster-xu-lab 外置配置目录的文件；默认只读，删除需逐文件指定、先归档并确认。不清理管理工具数据库、应用缓存或 dotfiles。仅在用户显式点名，或明确要求审计/删除 aster-xu-lab 外置配置时触发，泛化请求既不读取配置，也不运行脚本。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
 disable-model-invocation: true
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Skill 外置配置审计与清理

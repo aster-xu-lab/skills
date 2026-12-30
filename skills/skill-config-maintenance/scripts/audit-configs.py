@@ -71,6 +71,10 @@ def inspect(path, entry, installed_root):
         info['status'] = 'symlink'
         info['reason'] = '软链配置不自动处理；先确认 dotfiles 归属'
         return info
+    if not stat.S_ISREG(result.st_mode):
+        info['status'] = 'non-file'
+        info['reason'] = '不是普通文件（如同名目录）；不自动处理'
+        return info
     try:
         data = json.loads(path.read_text(encoding='utf-8'))
     except Exception as exc:
@@ -91,8 +95,8 @@ def inspect(path, entry, installed_root):
         info['reason'] = f'schema_version={schema!r}，注册表期望 {expected!r}'
         return info
     if installed_root is None or not Path(installed_root).is_dir():
-        info['status'] = 'ok'
-        info['reason'] = '已登记；未检测到安装目录，未判断是否孤立'
+        info['status'] = 'unverified'
+        info['reason'] = '已登记；未检查安装目录，无法判断是否孤立'
         return info
     info['installed'] = (Path(installed_root) / entry['skill']).is_dir()
     if not info['installed']:
@@ -147,7 +151,12 @@ def main():
             if not args.archive_dir:
                 raise ValueError('删除需要 --archive-dir 保存备份')
             archive_root = Path(args.archive_dir).expanduser()
+            seen = set()
+            planned = []
             for name in args.file:
+                if name in seen:
+                    raise ValueError(f'重复指定文件名：{name}')
+                seen.add(name)
                 if not safe_name(name):
                     raise ValueError(f'文件名不安全：{name!r}')
                 item = next((row for row in results if row['name'] == name), None)
@@ -155,15 +164,21 @@ def main():
                     raise ValueError(f'文件不在审计结果中：{name}')
                 if item['status'] == 'symlink':
                     raise ValueError(f'拒绝自动删除软链配置：{name}')
+                if item['status'] == 'non-file':
+                    raise ValueError(f'拒绝删除非普通文件：{name}')
+                if item['status'] == 'unverified' and not args.force:
+                    raise ValueError(f'未检查安装目录，无法确认 {name} 是否孤立；请传 --installed-root，或确认后加 --force')
                 if item['status'] == 'ok' and not args.force:
                     raise ValueError(f'拒绝删除已安装 Skill 的配置：{name}；如确认，加 --force')
                 source = root / name
-                if source.is_symlink() or source.resolve().parent != root:
-                    raise ValueError(f'文件越出配置目录：{name}')
-                archive_root.mkdir(parents=True, exist_ok=True)
+                if source.is_symlink() or not stat.S_ISREG(source.lstat().st_mode) or source.resolve().parent != root:
+                    raise ValueError(f'文件越出配置目录或不是普通文件：{name}')
                 target = archive_root / name
-                if target.exists():
+                if target.exists() or target.is_symlink():
                     raise ValueError(f'归档目标已存在：{target}')
+                planned.append((name, item, source, target))
+            archive_root.mkdir(parents=True, exist_ok=True)
+            for name, item, source, target in planned:
                 shutil.move(str(source), str(target))
                 deleted.append({'name': name, 'status': item['status'], 'archive': str(target)})
             results = audit(root, by_file, installed_root)
