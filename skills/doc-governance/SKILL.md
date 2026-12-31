@@ -2,7 +2,7 @@
 name: doc-governance
 description: 仓库文档与宿主全局规则的漂移修复、冗余精简与治理体系检查。适用于 README、docs/、AGENTS.md、CLAUDE.md 及全局上下文之间的事实不一致、重复内容与失效引用；默认只读审计，取得授权后按最小改动修复。单个错别字、单篇或单段文字的润色精简、代码质量审查不走此流程。触发词：文档治理、文档漂移、文档审计、文档精简、文档体系冗余、上下文精简、钩子优化、冗余清理、文档一致性、非必要不读取、doc governance、docs audit、docs drift
 metadata:
-  version: "0.2.9"
+  version: "0.2.10"
 ---
 
 # 文档治理与精简
