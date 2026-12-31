@@ -29,4 +29,4 @@
 
 MySQL 文本优先 utf8mb4。排序规则按版本支持、大小写/重音语义、唯一性和既有数据选择；不预设 general_ci 一定更快，不禁止 unicode_ci 或版本默认规则。变更排序规则前检查重复值、索引和比较语义。
 
-依据：MySQL Reference Manual（Data Types、Optimization and Indexes、Character Sets and Collations）；2026-10-26 资产治理评审。性能结论需要实际执行计划或测量。
+依据：MySQL Reference Manual（Data Types、Optimization and Indexes、Character Sets and Collations）。性能结论需要实际执行计划或测量。

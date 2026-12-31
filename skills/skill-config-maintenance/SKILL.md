@@ -3,16 +3,10 @@ name: skill-config-maintenance
 description: 审计并安全清理公开分发 Skill 留在 aster-xu-lab 外置配置目录的文件；默认只读，删除需逐文件指定、先归档并确认。不清理管理工具数据库、应用缓存或 dotfiles。仅在用户显式点名，或明确要求审计/删除 aster-xu-lab 外置配置时触发，泛化请求既不读取配置，也不运行脚本。触发词：清理 skill 配置、外置配置目录、配置审计、config cleanup、skill config maintenance。
 disable-model-invocation: true
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Skill 外置配置审计与清理
-
-用户需求：
-
-$ARGUMENTS
-
-若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
 本 Skill 只在用户显式调用时使用，不自动扫描，也不自动删除配置。只有用户明确点名 `skill-config-maintenance`，或明确要求审计/删除 `aster-xu-lab` 外置配置时才进入流程；“看看配置目录、顺便清理”这类泛化请求不视为显式调用，先询问是否要执行审计，不读取配置目录、不运行脚本、不删除。Skill 调用被宿主拒绝时同样停止，不绕过审计约定直接读取。
 
@@ -21,7 +15,7 @@ $ARGUMENTS
 适用：
 
 - 公开分发的 Skill 在 `aster-xu-lab` 配置目录留下文件，需要盘点或清理。
-- 需要区分：已安装 Skill 的配置、卸载后的孤立配置、未登记文件、损坏 JSON、权限异常、软链。
+- 需要区分：已安装 Skill 的配置、卸载后的孤立配置、未登记文件、损坏 JSON、权限异常、软链、非普通文件。
 - 用户明确要求删除某个配置文件，并希望先备份。
 
 不适用：

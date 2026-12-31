@@ -65,8 +65,6 @@ def inspect(path, entry, installed_root):
         'symlink': path.is_symlink(),
         'registered': entry is not None,
     }
-    if os.name != 'nt':
-        info['permission_warning'] = info['mode'] != '600'
     if path.is_symlink():
         info['status'] = 'symlink'
         info['reason'] = '软链配置不自动处理；先确认 dotfiles 归属'
@@ -75,6 +73,8 @@ def inspect(path, entry, installed_root):
         info['status'] = 'non-file'
         info['reason'] = '不是普通文件（如同名目录）；不自动处理'
         return info
+    if os.name != 'nt':
+        info['permission_warning'] = info['mode'] != '600'
     try:
         data = json.loads(path.read_text(encoding='utf-8'))
     except Exception as exc:
@@ -141,6 +141,8 @@ def main():
         root = resolve_root(args.root)
         by_file, registry_path = load_registry(args.registry)
         installed_root = Path(args.installed_root).expanduser() if args.installed_root else None
+        if installed_root is not None and not installed_root.is_dir():
+            raise ValueError(f'安装目录不存在或不是目录：{installed_root}')
         results = audit(root, by_file, installed_root)
         deleted = []
         if args.delete:

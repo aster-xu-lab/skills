@@ -2,6 +2,31 @@
 
 本文件按发布批次记录 `aster-xu-lab/skills` 的公开版本变化与破坏性/结构性调整。逐文件哈希与完整适配说明见 [distribution-manifest.json](distribution-manifest.json)。
 
+## 2026-12-31（复核收尾补丁）
+
+完成外部复核报告中 2 处脚本边界 Bug 修复、7 处文案与内部词清理、全库 `$ARGUMENTS` 写法统一、`cross-host-project-rules` 参考按需读取提示及 `frontend-engineering` 上游外链清理；本批共更新 **8** 个 Skill（`hexo-blog-post` 仅同步审核规则哈希，文件无变更）。
+
+### 重点变更
+
+- **配置维护脚本边界修复（`skill-config-maintenance`）**：`scripts/audit-configs.py` 将 `0600` 权限检查移到软链与非普通文件早退之后，避免目录与软链误报权限告警；显式传入不存在或非目录的 `--installed-root` 时直接报错返回非零退出码；`SKILL.md` 适用清单补上“非普通文件”。
+- **清理历史迁移痕迹与内部维护用语**：移除 `backend-engineering`、`frontend-engineering`、`codebase-quality`、`commit-history-review` 正文中的历史迁移说明与跨 Skill 同步备忘；移除 `db-design/references/fields.md` 内部评审日期，并将其 `SKILL.md` 底部角色读取时机对齐步骤 6。
+- **统一移除 `$ARGUMENTS` 占位块**：移除 `codebase-quality`、`commit-history-review`、`cross-host-project-rules`、`db-design`、`doc-governance`、`skill-config-maintenance` 中的单宿主 `$ARGUMENTS` 占位块，全库 21/21 统一直接以对话上下文作为需求输入。
+- **按需读取与来源清理**：`cross-host-project-rules` 流程 B 第 4 步补充 `hosts.md` 按在用宿主章节读取提示；`frontend-engineering` 移除 `awesome-claude-skills` 外链引用。
+- **公开说明卫生与验证边界**：`distribution-manifest.json` 清理私有仓文件名表述；`README.md` 同步 `frontend-engineering` 来源明细，并精简验证边界表述（补充本轮 9/9 单宿主回归抽样结果）。
+
+### 更新 Skill 版本表（8 个）
+
+| Skill | 版本变化 |
+| --- | --- |
+| `backend-engineering` | `0.3.11` → `0.3.12` |
+| `codebase-quality` | `0.2.10` → `0.2.11` |
+| `commit-history-review` | `0.1.5` → `0.1.6` |
+| `cross-host-project-rules` | `0.3.11` → `0.3.12` |
+| `db-design` | `0.1.9` → `0.1.10` |
+| `doc-governance` | `0.2.8` → `0.2.9` |
+| `frontend-engineering` | `0.1.12` → `0.1.14` |
+| `skill-config-maintenance` | `0.1.2` → `0.1.3` |
+
 ## 2026-12-31
 
 集中完成角色简报架构统一、公开文本卫生清理、配置维护脚本边界修复、`cross-host-project-rules` 入口精简、`java-tutor` 触发词收敛与 `distribution-manifest.json` 升级至 schema v4；本批共更新 **18** 个 Skill（其余 3 个保持不变）。

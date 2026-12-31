@@ -99,7 +99,7 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 - `ci-cd-delivery` 提炼自 Addy Osmani 与 Superpowers 的固定版本；只提炼门禁、制品、晋级与回滚的判断方法，不复制上游 YAML 或命令。上游均为 MIT 许可。
 - `engineering-writing` 提炼自 riekelt/technical-writer 的固定版本；只提炼中文工程写作骨架与规则，不复制上游正文。上游为 MIT 许可。
 - `backend-engineering` 提炼自个人后端工程规范，并参考 Superpowers、ECC 与 spring-boot-skills 的固定版本；只提炼判断方法与工作流，不复制上游正文。Spring Boot 接口生成流程融合自原 `springboot-backend-generator` 个人快照。上游均为 MIT 许可。独立编写 Java/JUnit 单元测试可委派内置的 `java-unit-test-writer` 角色。
-- `frontend-engineering` 由 AsterXu Lab 维护，参考 ECC 与 awesome-claude-skills 的固定版本；只提炼交互验收与测试方法，不复制上游正文。ECC 为 MIT 许可；awesome-claude-skills 根 README 声明 Apache-2.0，只引用入口链接，未移植正文。
+- `frontend-engineering` 由 AsterXu Lab 维护，参考 ECC 的固定版本；只提炼交互验收与测试方法，不复制上游正文。ECC 为 MIT 许可。
 - `requirement-delivery-planning` 由 AsterXu Lab 维护；来自个人多仓库需求梳理实践，已通用化，不含项目名称、内部路径或真实排期。
 - `db-design` 提炼自项目表设计实践并通用化，不包含项目前缀、表名或内部路径。高风险 DDL 与迁移方案可委派内置的 `schema-reviewer` 角色独立复核。
 - `memory-governance` 提炼自个人记忆路由与规则进化实践；不绑定具体宿主的记忆存储。
@@ -120,4 +120,4 @@ Skill 采用标准 `SKILL.md` 目录格式，可放入宿主的 Skill 目录（�
 
 `systematic-debugging` 已完成配置传播和测试顺序依赖的隔离复测，并与外部调试流程做过选定用例的显式加载对照；2026-12-02 与 2026-12-03 在 Claude Code 宿主完成正反路由用例。
 
-2026-12-31 在隔离 DSH `0.4.0-rc.2` 环境完成本批 18 个更新 Skill 的回归复测：C 档 routing（`systematic-debugging`、`java-tutor`）10/10 通过；B 档、A 档与重点 execution 抽样 36/36 语义通过（`codebase-quality#14` 移除题面未问及的原生 Agent 分支期望后 4/4 通过，0 越界读取）。以上均为单宿主隔离评测，不构成真实项目或跨多宿主路由验收结论。
+2026-12-31 在隔离 DSH `0.4.0-rc.2` 环境完成公开仓库回归复测：路由用例 10/10 通过、核心执行抽样 36/36 通过；随后对复核修复涉及的 8 个 Skill 补跑核心执行抽样 9/9 通过（0 越界读取）。以上均为单宿主隔离评测，不构成真实项目或跨多宿主路由验收结论。

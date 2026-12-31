@@ -2,16 +2,10 @@
 name: db-design
 description: 数据库表设计规范。当需要设计或变更表结构、编写 DDL/migration、确定字段/索引/注释，或为某类业务数据落库建模时使用。覆盖业务表与关系表，包含命名、字段、索引、注释与初始化数据；落盘需当前任务单独确认。根据已有表生成 Java 全链路代码不适用，走外部生成能力。触发词：建表、DDL、表结构设计、Schema 设计、数据库设计、migration、字段设计、索引设计、db design。
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
 # 数据库表设计规范
-
-用户需求：
-
-$ARGUMENTS
-
-若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
 先适配项目现状，再设计。不要默认项目使用某一种目录、前缀或数据库。
 
@@ -115,4 +109,4 @@ $ARGUMENTS
 | `references/templates.md` | 业务表 / 关系表模板 | 步骤 3 |
 | `references/fields.md` | 字段类型、索引、字符集 | 步骤 5 |
 | `references/file-output.md` | 落盘、初始化数据、数据库执行 | 步骤 7、8 |
-| `references/roles/schema-reviewer.md` | 独立数据模型审校角色 | 需要第二视角复核 SQL 时 |
+| `references/roles/schema-reviewer.md` | 独立数据模型审校角色 | 存量表破坏性变更、多表核心建模或高并发索引复核时 |

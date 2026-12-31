@@ -76,7 +76,7 @@ Java/Spring 的专项检查交给 `java-code-review`，本文件不重复。
 | P2 一般 | 可维护性问题（重复、职责混杂、浅模块、边界不清）；非关键路径的测试缺口 | 排期处理 |
 | P3 建议 | 命名、注释、局部可读性、可选优化 | 视成本处理 |
 
-级别与含义两列修改时同步 codebase-quality 的 review-rubric.md 严重度表（权威位置）与 java-code-review 的副本；转用 java-code-review 深审时沿用同一套级别。
+严重度级别与含义与 `codebase-quality`、`java-code-review` 保持一致；转用 `java-code-review` 深审时沿用同一套级别。
 
 没有证据的条目写“待确认”，不给严重度。
 

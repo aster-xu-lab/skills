@@ -2,16 +2,10 @@
 name: cross-host-project-rules
 description: 跨宿主（Claude Code、Codex、Antigravity 等）维护 Agent 约定：判定个人全局、组织、单仓库或设备四层归属，区分定义层（正本 + 生成）与能力层（统一安装），并验证实际生效。单宿主单设备、纯文档漂移或个人 Skill 分发不适用。触发词：跨宿主、跨设备、跨端、多 Agent 约定、全局规则、组织规则、AGENTS.md 分层、宿主适配、规则漂移、cross-host、multi-agent rules
 metadata:
-  version: "0.3.11"
+  version: "0.3.12"
 ---
 
 # 跨宿主与跨设备的项目约定
-
-用户需求：
-
-$ARGUMENTS
-
-若 `$ARGUMENTS` 未被替换或为空，以当前对话中的需求为准。
 
 先判定问题属于个人全局、组织层还是单仓库项目，再按需读取参考。不假设项目已有 `AGENTS.md`，不把某个宿主的目录结构当成通用布局。
 
@@ -56,7 +50,7 @@ $ARGUMENTS
 1. **盘点三轴**：读 `references/coverage-audit.md`，产出宿主/设备/入口覆盖矩阵与引用图，识别零入口规则。
 2. **判定归属层**：读 `references/layering.md` 判定四层；涉及项目 Skill / 对外产出目录隔离或命名冲突时，并读 `references/global-and-capability-layers.md`「能力层」。
 3. **最小改动落地**：共享事实写权威文件、适配层只留指针与差异；项目文档按“仓内标准共享入口 + 实际维护的适配格式”描述，不写死个人宿主清单；单仓库退场宿主按 `references/layering.md`「单仓库退场宿主清单」收尾。
-4. **逐宿主验证**：读 `references/hosts.md`，逐一确认约定读取、Skill 发现与调用及差异陷阱，记录未验证项。
+4. **逐宿主验证**：读 `references/hosts.md`（只读取当前在用宿主对应的章节），逐一确认约定读取、Skill 发现与调用及差异陷阱，记录未验证项。
 5. **留痕**：记录核对日期、宿主版本、覆盖设备、改动与剩余缺口。
 
 ## 输出格式
